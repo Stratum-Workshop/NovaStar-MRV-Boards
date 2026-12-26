@@ -1,0 +1,2788 @@
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 8343.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_65/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_65/B0                   | SLICE |  955.2 | 10507.3 |      net      | R23C18C | spi/n_293           |     |
+| SLICE_65/F0                   | SLICE |    271 | 10778.3 |   CTOF_DEL    |         | spi/n_126           | 1   |
+| SLICE_65/DI0                  | SLICE |      0 | 10778.3 |      net      | R23C18C | spi/n_126           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7391.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4898.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_65/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C18C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7391.5     - 116        
+      = 8343.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 2
+********************
+Slack : 8343.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_30/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_30/B0                   | SLICE |  955.2 | 10507.3 |      net      | R23C18B | spi/n_293           |     |
+| SLICE_30/F0                   | SLICE |    271 | 10778.3 |   CTOF_DEL    |         | spi/n_124           | 1   |
+| SLICE_30/DI0                  | SLICE |      0 | 10778.3 |      net      | R23C18B | spi/n_124           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7391.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4898.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_30/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C18B | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7391.5     - 116        
+      = 8343.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 3
+********************
+Slack : 8349.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_74/DI1                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_74/B1                   | SLICE |  949.2 | 10501.3 |      net      | R22C19C | spi/n_293           |     |
+| SLICE_74/F1                   | SLICE |    271 | 10772.3 |   CTOF_DEL    |         | spi/n_132           | 1   |
+| SLICE_74/DI1                  | SLICE |      0 | 10772.3 |      net      | R22C19C | spi/n_132           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7385.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4892.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_74/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7385.5     - 116        
+      = 8349.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 4
+********************
+Slack : 8349.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_74/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_74/B0                   | SLICE |  949.2 | 10501.3 |      net      | R22C19C | spi/n_293           |     |
+| SLICE_74/F0                   | SLICE |    271 | 10772.3 |   CTOF_DEL    |         | spi/n_133           | 1   |
+| SLICE_74/DI0                  | SLICE |      0 | 10772.3 |      net      | R22C19C | spi/n_133           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7385.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4892.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_74/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7385.5     - 116        
+      = 8349.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 5
+********************
+Slack : 8409.7 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_68/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_68/A0                   | SLICE |    889 | 10441.1 |      net      | R23C17A | spi/n_293           |     |
+| SLICE_68/F0                   | SLICE |    271 | 10712.1 |   CTOF_DEL    |         | spi/n_123           | 1   |
+| SLICE_68/DI0                  | SLICE |      0 | 10712.1 |      net      | R23C17A | spi/n_123           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7325.3     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4832.3
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_68/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C17A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7325.3     - 116        
+      = 8409.7
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 6
+********************
+Slack : 8508.9 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_73/DI1                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_73/C1                   | SLICE |  789.8 | 10341.9 |      net      | R21C19A | spi/n_293           |     |
+| SLICE_73/F1                   | SLICE |    271 | 10612.9 |   CTOF_DEL    |         | spi/n_134           | 1   |
+| SLICE_73/DI1                  | SLICE |      0 | 10612.9 |      net      | R21C19A | spi/n_134           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7226.1     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4733.1
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_73/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R21C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7226.1     - 116        
+      = 8508.9
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 7
+********************
+Slack : 8508.9 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_73/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_73/C0                   | SLICE |  789.8 | 10341.9 |      net      | R21C19A | spi/n_293           |     |
+| SLICE_73/F0                   | SLICE |    271 | 10612.9 |   CTOF_DEL    |         | spi/n_138           | 1   |
+| SLICE_73/DI0                  | SLICE |      0 | 10612.9 |      net      | R21C19A | spi/n_138           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7226.1     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4733.1
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_73/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R21C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7226.1     - 116        
+      = 8508.9
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 8
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_40/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_40/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19B | spi/n_293           |     |
+| SLICE_40/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_136           | 1   |
+| SLICE_40/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19B | spi/n_136           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_40/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19B | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 9
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_36/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_36/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19D | spi/n_293           |     |
+| SLICE_36/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_137           | 1   |
+| SLICE_36/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19D | spi/n_137           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_36/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19D | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 10
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_46/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_46/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19A | spi/n_293           |     |
+| SLICE_46/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_135           | 1   |
+| SLICE_46/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19A | spi/n_135           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_46/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Hold
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 351.6 ps
+From  : SLICE_86/Q1       [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA7 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================
+|       NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_86/CLK      | SLICE |   1475 | 3078.6 |      net      | R23C14A    | core_clk |     |
+| --                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_86/Q1       | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[7]   | 3   |
+| explicit_ram/ADA7 |  EBR  |  397.6 | 3760.2 |      net      | EBR_R24C13 | a18[7]   |     |
+=============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 681.6      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 397.6
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 681.6      - 3496.8     - 71         
+      = 351.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 2
+********************
+Slack : 351.8 ps
+From  : SLICE_99/Q1                       [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA5 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_99/CLK                      | SLICE |   1475 | 3078.6 |      net      | R23C17B    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_99/Q1                       | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[13]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA5 |  EBR  |  403.8 | 3766.4 |      net      | EBR_R24C16 | d18[13]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 687.8      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 403.8
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 687.8      - 3496.8     - 77         
+      = 351.8
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 3
+********************
+Slack : 354.1 ps
+From  : SLICE_88/Q1        [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA11 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|        NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62        |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0       | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI    |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO    |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_88/CLK       | SLICE |   1475 | 3078.6 |      net      | R23C14D    | core_clk |     |
+| --                 |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_88/Q1        | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[11]  | 3   |
+| explicit_ram/ADA11 |  EBR  |  400.1 | 3762.7 |      net      | EBR_R24C13 | a18[11]  |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 684.1      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 400.1
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 684.1      - 3496.8     - 71         
+      = 354.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 4
+********************
+Slack : 358.6 ps
+From  : SLICE_85/Q0       [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA4 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================
+|       NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_85/CLK      | SLICE |   1475 | 3078.6 |      net      | R23C15B    | core_clk |     |
+| --                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_85/Q0       | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[4]   | 3   |
+| explicit_ram/ADA4 |  EBR  |  404.5 | 3767.1 |      net      | EBR_R24C13 | a18[4]   |     |
+=============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 688.5      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 404.5
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 688.5      - 3496.8     - 71         
+      = 358.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 5
+********************
+Slack : 408.5 ps
+From  : SLICE_100/Q0                      [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA6 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_100/CLK                     | SLICE |   1475 | 3078.6 |      net      | R22C17B    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_100/Q0                      | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[14]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA6 |  EBR  |  460.5 | 3823.1 |      net      | EBR_R24C16 | d18[14]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 744.5      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 460.5
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 744.5      - 3496.8     - 77         
+      = 408.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 6
+********************
+Slack : 430 ps
+From  : SLICE_126/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_131/M0 [capture clock : ref25, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |             NET             | FO# |
+==============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                         |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                  | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                  | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c                | 5   |
+| SLICE_126/CLK           |       SLICE        |  2444 |   3347 |      net      | R22C2D | clk_125mhz_c                |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                          | --  |
+| SLICE_126/Q0            |       SLICE        |   284 |   3631 |    REG_DEL    |        | clock_generator/rstm_reg[0] | 1   |
+| SLICE_131/M0            |       SLICE        |   283 |   3914 |      net      | R22C2C | clock_generator/rstm_reg[0] |     |
+==============================================================================================================================
+Clock Path Delay     = 3347       (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|          NODE           |        CELL        | DELAY |    AT     |     TYPE      |  LOC   |     NET      | FO# |
+==================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |         0 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |         0 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |         0 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |       903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_131/CLK           |       SLICE        |  2677 | Tcat:3580 |      net      | R22C2C | clk_125mhz_c |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 0          + 3347       + 567        - 3580       - -96        
+      = 430
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 7
+********************
+Slack : 430 ps
+From  : SLICE_113/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_127/M0 [capture clock : ref25, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |            NET             | FO# |
+=============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                        |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                 | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                 | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c               | 5   |
+| SLICE_113/CLK           |       SLICE        |  2444 |   3347 |      net      | R22C2A | clk_125mhz_c               |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                         | --  |
+| SLICE_113/Q0            |       SLICE        |   284 |   3631 |    REG_DEL    |        | clock_generator/rst_reg[0] | 1   |
+| SLICE_127/M0            |       SLICE        |   283 |   3914 |      net      | R22C2B | clock_generator/rst_reg[0] |     |
+=============================================================================================================================
+Clock Path Delay     = 3347       (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|          NODE           |        CELL        | DELAY |    AT     |     TYPE      |  LOC   |     NET      | FO# |
+==================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |         0 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |         0 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |         0 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |       903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_127/CLK           |       SLICE        |  2677 | Tcat:3580 |      net      | R22C2B | clk_125mhz_c |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 0          + 3347       + 567        - 3580       - -96        
+      = 430
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 8
+********************
+Slack : 465.6 ps
+From  : SLICE_98/Q1                       [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA3 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_98/CLK                      | SLICE |   1475 | 3078.6 |      net      | R23C17C    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_98/Q1                       | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[11]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA3 |  EBR  |  517.6 | 3880.2 |      net      | EBR_R24C16 | d18[11]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 801.6      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 517.6
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 801.6      - 3496.8     - 77         
+      = 465.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 9
+********************
+Slack : 509.7 ps
+From  : SLICE_130/Q0 [launch  clock : sys62, rising edge 1]
+To    : SLICE_104/CE [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |      NET       | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 | Tlat:0 |               |         | N/A            |     |
+| SLICE_116/Q0    | SLICE |      0 |      0 | clock_latency |         | divide         | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide         |     |
+| core_clock/CLKO |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk       | 145 |
+| SLICE_130/CLK   | SLICE |   1475 | 3078.6 |      net      | R28C16D | core_clk       |     |
+| --              |  --   |     -- |     -- |      --       | --      | --             | --  |
+| SLICE_130/Q0    | SLICE |    284 | 3362.6 |    REG_DEL    |         | spi/rd_pipe[2] | 4   |
+| SLICE_104/CE    | SLICE |  310.7 | 3673.3 |      net      | R28C16B | spi/rd_pipe[2] |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 594.7      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 310.7
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_104/CLK   | SLICE |   1624 | Tcat:3386.8 |      net      | R28C16B | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(CE_HLD)
+      = 0          + 159.2      + 3078.6     + 594.7      - 3386.8     - -64        
+      = 509.7
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 10
+********************
+Slack : 514 ps
+From  : SLICE_84/Q1  [launch  clock : sys62, rising edge 1]
+To    : SLICE_124/M0 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |      NET       | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 | Tlat:0 |               |         | N/A            |     |
+| SLICE_116/Q0    | SLICE |      0 |      0 | clock_latency |         | divide         | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide         |     |
+| core_clock/CLKO |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk       | 145 |
+| SLICE_84/CLK    | SLICE |   1475 | 3078.6 |      net      | R28C17C | core_clk       |     |
+| --              |  --   |     -- |     -- |      --       | --      | --             | --  |
+| SLICE_84/Q1     | SLICE |    284 | 3362.6 |    REG_DEL    |         | spi/rd_pipe[0] | 1   |
+| SLICE_124/M0    | SLICE |    283 | 3645.6 |      net      | R28C17B | spi/rd_pipe[0] |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_124/CLK   | SLICE |   1624 | Tcat:3386.8 |      net      | R28C17B | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 159.2      + 3078.6     + 567        - 3386.8     - -96        
+      = 514
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: ref25
+#  To      : clock: ref25
+#  Through : 
+#  Exclude :  
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 38907 ps
+From  : SLICE_126/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_131/M0 [capture clock : ref25, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |             NET             | FO# |
+==============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                         |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                  | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                  | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c                | 5   |
+| SLICE_126/CLK           |       SLICE        |  2677 |   3580 |      net      | R22C2D | clk_125mhz_c                |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                          | --  |
+| SLICE_126/Q0            |       SLICE        |   325 |   3905 |    REG_DEL    |        | clock_generator/rstm_reg[0] | 1   |
+| SLICE_131/M0            |       SLICE        |   327 |   4232 |      net      | R22C2C | clock_generator/rstm_reg[0] |     |
+==============================================================================================================================
+Clock Path Delay     = 3580       (Tclkp)
+Data Path Delay      = 652        (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 0
+    total wire delay = 327
+    logic Level      = 0
+
+[Data Capture Path]
+===================================================================================================================
+|          NODE           |        CELL        | DELAY |     AT     |     TYPE      |  LOC   |     NET      | FO# |
+===================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |      40000 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      40000 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      40000 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |      40903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_131/CLK           |       SLICE        |  2444 | Tcat:43347 |      net      | R22C2C | clk_125mhz_c |     |
+===================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(M_SET)
+      = 43347      + 0          - 0          - 3580       - 652        - 208        
+      = 38907
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 2
+********************
+Slack : 38907 ps
+From  : SLICE_113/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_127/M0 [capture clock : ref25, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+=============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |            NET             | FO# |
+=============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                        |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                 | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                 | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c               | 5   |
+| SLICE_113/CLK           |       SLICE        |  2677 |   3580 |      net      | R22C2A | clk_125mhz_c               |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                         | --  |
+| SLICE_113/Q0            |       SLICE        |   325 |   3905 |    REG_DEL    |        | clock_generator/rst_reg[0] | 1   |
+| SLICE_127/M0            |       SLICE        |   327 |   4232 |      net      | R22C2B | clock_generator/rst_reg[0] |     |
+=============================================================================================================================
+Clock Path Delay     = 3580       (Tclkp)
+Data Path Delay      = 652        (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 0
+    total wire delay = 327
+    logic Level      = 0
+
+[Data Capture Path]
+===================================================================================================================
+|          NODE           |        CELL        | DELAY |     AT     |     TYPE      |  LOC   |     NET      | FO# |
+===================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |      40000 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      40000 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      40000 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |      40903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_127/CLK           |       SLICE        |  2444 | Tcat:43347 |      net      | R22C2B | clk_125mhz_c |     |
+===================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(M_SET)
+      = 43347      + 0          - 0          - 3580       - 652        - 208        
+      = 38907
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Hold
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: ref25
+#  To      : clock: ref25
+#  Through : 
+#  Exclude :  
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 430 ps
+From  : SLICE_126/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_131/M0 [capture clock : ref25, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |             NET             | FO# |
+==============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                         |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                  | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                  | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c                | 5   |
+| SLICE_126/CLK           |       SLICE        |  2444 |   3347 |      net      | R22C2D | clk_125mhz_c                |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                          | --  |
+| SLICE_126/Q0            |       SLICE        |   284 |   3631 |    REG_DEL    |        | clock_generator/rstm_reg[0] | 1   |
+| SLICE_131/M0            |       SLICE        |   283 |   3914 |      net      | R22C2C | clock_generator/rstm_reg[0] |     |
+==============================================================================================================================
+Clock Path Delay     = 3347       (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|          NODE           |        CELL        | DELAY |    AT     |     TYPE      |  LOC   |     NET      | FO# |
+==================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |         0 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |         0 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |         0 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |       903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_131/CLK           |       SLICE        |  2677 | Tcat:3580 |      net      | R22C2C | clk_125mhz_c |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 0          + 3347       + 567        - 3580       - -96        
+      = 430
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 2
+********************
+Slack : 430 ps
+From  : SLICE_113/Q0 [launch  clock : ref25, rising edge 1]
+To    : SLICE_127/M0 [capture clock : ref25, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================================
+|          NODE           |        CELL        | DELAY |   AT   |     TYPE      |  LOC   |            NET             | FO# |
+=============================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 | Tlat:0 |               |        | N/A                        |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |      0 | clock_latency |        | clk_125mhz                 | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL12D  | clk_125mhz                 | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |        | clk_125mhz_c               | 5   |
+| SLICE_113/CLK           |       SLICE        |  2444 |   3347 |      net      | R22C2A | clk_125mhz_c               |     |
+| --                      |         --         |    -- |     -- |      --       | --     | --                         | --  |
+| SLICE_113/Q0            |       SLICE        |   284 |   3631 |    REG_DEL    |        | clock_generator/rst_reg[0] | 1   |
+| SLICE_127/M0            |       SLICE        |   283 |   3914 |      net      | R22C2B | clock_generator/rst_reg[0] |     |
+=============================================================================================================================
+Clock Path Delay     = 3347       (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|          NODE           |        CELL        | DELAY |    AT     |     TYPE      |  LOC   |     NET      | FO# |
+==================================================================================================================
+| CLOCK'ref25             |        N/A         |     0 |         0 |               |        | N/A          |     |
+| clk_125mhz              | mrv308_rebuild_top |     0 |         0 | clock_latency |        | clk_125mhz   | 1   |
+| clk_125mhz/PAD#bidir_in |        PIO         |     0 |         0 |      net      | PL12D  | clk_125mhz   | 1   |
+| clk_125mhz/PADDI        |        PIO         |   903 |       903 |   PADI_DEL    |        | clk_125mhz_c | 5   |
+| SLICE_127/CLK           |       SLICE        |  2677 | Tcat:3580 |      net      | R22C2B | clk_125mhz_c |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 0          + 3347       + 567        - 3580       - -96        
+      = 430
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: sys125
+#  To      : clock: sys125
+#  Through : 
+#  Exclude :  
+############################################################################
+Info: No paths found.
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Hold
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: sys125
+#  To      : clock: sys125
+#  Through : 
+#  Exclude :  
+############################################################################
+Info: No paths found.
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: sys62
+#  To      : clock: sys62
+#  Through : 
+#  Exclude :  
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 8343.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_65/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_65/B0                   | SLICE |  955.2 | 10507.3 |      net      | R23C18C | spi/n_293           |     |
+| SLICE_65/F0                   | SLICE |    271 | 10778.3 |   CTOF_DEL    |         | spi/n_126           | 1   |
+| SLICE_65/DI0                  | SLICE |      0 | 10778.3 |      net      | R23C18C | spi/n_126           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7391.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4898.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_65/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C18C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7391.5     - 116        
+      = 8343.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 2
+********************
+Slack : 8343.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_30/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_30/B0                   | SLICE |  955.2 | 10507.3 |      net      | R23C18B | spi/n_293           |     |
+| SLICE_30/F0                   | SLICE |    271 | 10778.3 |   CTOF_DEL    |         | spi/n_124           | 1   |
+| SLICE_30/DI0                  | SLICE |      0 | 10778.3 |      net      | R23C18B | spi/n_124           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7391.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4898.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_30/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C18B | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7391.5     - 116        
+      = 8343.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 3
+********************
+Slack : 8349.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_74/DI1                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_74/B1                   | SLICE |  949.2 | 10501.3 |      net      | R22C19C | spi/n_293           |     |
+| SLICE_74/F1                   | SLICE |    271 | 10772.3 |   CTOF_DEL    |         | spi/n_132           | 1   |
+| SLICE_74/DI1                  | SLICE |      0 | 10772.3 |      net      | R22C19C | spi/n_132           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7385.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4892.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_74/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7385.5     - 116        
+      = 8349.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 4
+********************
+Slack : 8349.5 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_74/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_74/B0                   | SLICE |  949.2 | 10501.3 |      net      | R22C19C | spi/n_293           |     |
+| SLICE_74/F0                   | SLICE |    271 | 10772.3 |   CTOF_DEL    |         | spi/n_133           | 1   |
+| SLICE_74/DI0                  | SLICE |      0 | 10772.3 |      net      | R22C19C | spi/n_133           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7385.5     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4892.5
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_74/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19C | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7385.5     - 116        
+      = 8349.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 5
+********************
+Slack : 8409.7 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_68/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_68/A0                   | SLICE |    889 | 10441.1 |      net      | R23C17A | spi/n_293           |     |
+| SLICE_68/F0                   | SLICE |    271 | 10712.1 |   CTOF_DEL    |         | spi/n_123           | 1   |
+| SLICE_68/DI0                  | SLICE |      0 | 10712.1 |      net      | R23C17A | spi/n_123           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7325.3     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4832.3
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_68/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R23C17A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7325.3     - 116        
+      = 8409.7
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 6
+********************
+Slack : 8508.9 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_73/DI1                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_73/C1                   | SLICE |  789.8 | 10341.9 |      net      | R21C19A | spi/n_293           |     |
+| SLICE_73/F1                   | SLICE |    271 | 10612.9 |   CTOF_DEL    |         | spi/n_134           | 1   |
+| SLICE_73/DI1                  | SLICE |      0 | 10612.9 |      net      | R21C19A | spi/n_134           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7226.1     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4733.1
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_73/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R21C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7226.1     - 116        
+      = 8508.9
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 7
+********************
+Slack : 8508.9 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_73/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_73/C0                   | SLICE |  789.8 | 10341.9 |      net      | R21C19A | spi/n_293           |     |
+| SLICE_73/F0                   | SLICE |    271 | 10612.9 |   CTOF_DEL    |         | spi/n_138           | 1   |
+| SLICE_73/DI0                  | SLICE |      0 | 10612.9 |      net      | R21C19A | spi/n_138           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7226.1     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4733.1
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_73/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R21C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7226.1     - 116        
+      = 8508.9
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 8
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_40/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_40/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19B | spi/n_293           |     |
+| SLICE_40/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_136           | 1   |
+| SLICE_40/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19B | spi/n_136           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_40/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19B | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 9
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_36/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_36/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19D | spi/n_293           |     |
+| SLICE_36/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_137           | 1   |
+| SLICE_36/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19D | spi/n_137           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_36/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19D | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+********************
+* Path 10
+********************
+Slack : 8520.1 ps
+From  : reset_counter/bitAdd_13/i/Q1 [launch  clock : sys62, rising edge 1]
+To    : SLICE_46/DI0                 [capture clock : sys62, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==================================================================================================================
+|             NODE              | CELL  | DELAY  |   AT    |     TYPE      |   LOC   |         NET         | FO# |
+==================================================================================================================
+| CLOCK'sys62                   |  N/A  |      0 |  Tlat:0 |               |         | N/A                 |     |
+| SLICE_116/Q0                  | SLICE |      0 |       0 | clock_latency |         | divide              | 2   |
+| core_clock/CLKI               |  DCC  | 1762.8 |  1762.8 |      net      | DCC7    | divide              |     |
+| core_clock/CLKO               |  DCC  |      0 |  1762.8 |    DCC_DEL    |         | core_clk            | 145 |
+| reset_counter/bitAdd_13/i/CLK | SLICE |   1624 |  3386.8 |      net      | R15C14C | core_clk            |     |
+| --                            |  --   |     -- |      -- |      --       | --      | --                  | --  |
+| reset_counter/bitAdd_13/i/Q1  | SLICE |    325 |  3711.8 |    REG_DEL    |         | reset_counter[13]   | 2   |
+| SLICE_109/B0                  | SLICE |  891.5 |  4603.3 |      net      | R15C15D | reset_counter[13]   |     |
+| SLICE_109/F0                  | SLICE |    271 |  4874.3 |   CTOF_DEL    |         | _i_1_rkd_10         | 1   |
+| SLICE_5/B1                    | SLICE |    621 |  5495.3 |      net      | R14C15B | _i_1_rkd_10         |     |
+| SLICE_5/F1                    | SLICE |    271 |  5766.3 |   CTOF_DEL    |         | _i_1_andor_decomp_1 | 1   |
+| SLICE_5/C0                    | SLICE |    239 |  6005.3 |      net      | R14C15B | _i_1_andor_decomp_1 |     |
+| SLICE_5/F0                    | SLICE |    271 |  6276.3 |   CTOF_DEL    |         | n_6                 | 12  |
+| SLICE_8/C1                    | SLICE |    880 |  7156.3 |      net      | R22C15A | n_6                 |     |
+| SLICE_8/F1                    | SLICE |    271 |  7427.3 |   CTOF_DEL    |         | rst                 | 6   |
+| SLICE_8/B0                    | SLICE |  437.4 |  7864.7 |      net      | R22C15A | rst                 |     |
+| SLICE_8/F0                    | SLICE |    271 |  8135.7 |   CTOF_DEL    |         | spi/n_146           | 21  |
+| SLICE_4/A1                    | SLICE |  635.4 |  8771.1 |      net      | R22C16B | spi/n_146           |     |
+| SLICE_4/F1                    | SLICE |    271 |  9042.1 |   CTOF_DEL    |         | spi/_i_192_dec_out  | 1   |
+| SLICE_4/C0                    | SLICE |    239 |  9281.1 |      net      | R22C16B | spi/_i_192_dec_out  |     |
+| SLICE_4/F0                    | SLICE |    271 |  9552.1 |   CTOF_DEL    |         | spi/n_293           | 16  |
+| SLICE_46/C0                   | SLICE |  778.6 | 10330.7 |      net      | R22C19A | spi/n_293           |     |
+| SLICE_46/F0                   | SLICE |    271 | 10601.7 |   CTOF_DEL    |         | spi/n_135           | 1   |
+| SLICE_46/DI0                  | SLICE |      0 | 10601.7 |      net      | R22C19A | spi/n_135           |     |
+==================================================================================================================
+Clock Path Delay     = 3386.8     (Tclkp)
+Data Path Delay      = 7214.9     (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 2168
+    total wire delay = 4721.9
+    logic Level      = 8
+
+[Data Capture Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |      AT      |     TYPE      |   LOC   |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |        16000 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |        16000 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 |      17603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      17603.6 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_46/CLK    | SLICE |   1475 | Tcat:19078.6 |      net      | R22C19A | core_clk |     |
+==============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 19078.6    + 159.2      - 0          - 3386.8     - 7214.9     - 116        
+      = 8520.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 13:24:28 2026
+############################################################################
+#  Analysis type                                               : Hold
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 10
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : clock: sys62
+#  To      : clock: sys62
+#  Through : 
+#  Exclude :  
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 351.6 ps
+From  : SLICE_86/Q1       [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA7 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================
+|       NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_86/CLK      | SLICE |   1475 | 3078.6 |      net      | R23C14A    | core_clk |     |
+| --                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_86/Q1       | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[7]   | 3   |
+| explicit_ram/ADA7 |  EBR  |  397.6 | 3760.2 |      net      | EBR_R24C13 | a18[7]   |     |
+=============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 681.6      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 397.6
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 681.6      - 3496.8     - 71         
+      = 351.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 2
+********************
+Slack : 351.8 ps
+From  : SLICE_99/Q1                       [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA5 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_99/CLK                      | SLICE |   1475 | 3078.6 |      net      | R23C17B    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_99/Q1                       | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[13]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA5 |  EBR  |  403.8 | 3766.4 |      net      | EBR_R24C16 | d18[13]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 687.8      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 403.8
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 687.8      - 3496.8     - 77         
+      = 351.8
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 3
+********************
+Slack : 354.1 ps
+From  : SLICE_88/Q1        [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA11 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|        NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+==============================================================================================
+| CLOCK'sys62        |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0       | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI    |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO    |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_88/CLK       | SLICE |   1475 | 3078.6 |      net      | R23C14D    | core_clk |     |
+| --                 |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_88/Q1        | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[11]  | 3   |
+| explicit_ram/ADA11 |  EBR  |  400.1 | 3762.7 |      net      | EBR_R24C13 | a18[11]  |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 684.1      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 400.1
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 684.1      - 3496.8     - 71         
+      = 354.1
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 4
+********************
+Slack : 358.6 ps
+From  : SLICE_85/Q0       [launch  clock : sys62, rising edge 1]
+To    : explicit_ram/ADA4 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================
+|       NODE        | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_85/CLK      | SLICE |   1475 | 3078.6 |      net      | R23C15B    | core_clk |     |
+| --                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_85/Q0       | SLICE |    284 | 3362.6 |    REG_DEL    |            | a18[4]   | 3   |
+| explicit_ram/ADA4 |  EBR  |  404.5 | 3767.1 |      net      | EBR_R24C13 | a18[4]   |     |
+=============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 688.5      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 404.5
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================
+|       NODE        | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================
+| CLOCK'sys62       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| explicit_ram/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C13 | core_clk |     |
+==================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(ADDR_HLD)
+      = 0          + 159.2      + 3078.6     + 688.5      - 3496.8     - 71         
+      = 358.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 5
+********************
+Slack : 408.5 ps
+From  : SLICE_100/Q0                      [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA6 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_100/CLK                     | SLICE |   1475 | 3078.6 |      net      | R22C17B    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_100/Q0                      | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[14]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA6 |  EBR  |  460.5 | 3823.1 |      net      | EBR_R24C16 | d18[14]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 744.5      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 460.5
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 744.5      - 3496.8     - 77         
+      = 408.5
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 6
+********************
+Slack : 465.6 ps
+From  : SLICE_98/Q1                       [launch  clock : sys62, rising edge 1]
+To    : ram_mem/part0_databit0/sp8kc/DIA3 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=============================================================================================================
+|               NODE                | CELL  | DELAY  |   AT   |     TYPE      |    LOC     |   NET    | FO# |
+=============================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 | Tlat:0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |      0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1603.6 | 1603.6 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 | 1603.6 |    DCC_DEL    |            | core_clk | 145 |
+| SLICE_98/CLK                      | SLICE |   1475 | 3078.6 |      net      | R23C17C    | core_clk |     |
+| --                                |  --   |     -- |     -- |      --       | --         | --       | --  |
+| SLICE_98/Q1                       | SLICE |    284 | 3362.6 |    REG_DEL    |            | d18[11]  | 5   |
+| ram_mem/part0_databit0/sp8kc/DIA3 |  EBR  |  517.6 | 3880.2 |      net      | EBR_R24C16 | d18[11]  |     |
+=============================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 801.6      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 517.6
+    logic Level      = 0
+
+[Data Capture Path]
+==================================================================================================================
+|               NODE                | CELL  | DELAY  |     AT      |     TYPE      |    LOC     |   NET    | FO# |
+==================================================================================================================
+| CLOCK'sys62                       |  N/A  |      0 |           0 |               |            | N/A      |     |
+| SLICE_116/Q0                      | SLICE |      0 |           0 | clock_latency |            | divide   | 2   |
+| core_clock/CLKI                   |  DCC  | 1762.8 |      1762.8 |      net      | DCC7       | divide   |     |
+| core_clock/CLKO                   |  DCC  |      0 |      1762.8 |    DCC_DEL    |            | core_clk | 145 |
+| ram_mem/part0_databit0/sp8kc/CLKA |  EBR  |   1734 | Tcat:3496.8 |      net      | EBR_R24C16 | core_clk |     |
+==================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(DATA_HLD)
+      = 0          + 159.2      + 3078.6     + 801.6      - 3496.8     - 77         
+      = 465.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 7
+********************
+Slack : 509.7 ps
+From  : SLICE_130/Q0 [launch  clock : sys62, rising edge 1]
+To    : SLICE_104/CE [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |      NET       | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 | Tlat:0 |               |         | N/A            |     |
+| SLICE_116/Q0    | SLICE |      0 |      0 | clock_latency |         | divide         | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide         |     |
+| core_clock/CLKO |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk       | 145 |
+| SLICE_130/CLK   | SLICE |   1475 | 3078.6 |      net      | R28C16D | core_clk       |     |
+| --              |  --   |     -- |     -- |      --       | --      | --             | --  |
+| SLICE_130/Q0    | SLICE |    284 | 3362.6 |    REG_DEL    |         | spi/rd_pipe[2] | 4   |
+| SLICE_104/CE    | SLICE |  310.7 | 3673.3 |      net      | R28C16B | spi/rd_pipe[2] |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 594.7      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 310.7
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_104/CLK   | SLICE |   1624 | Tcat:3386.8 |      net      | R28C16B | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(CE_HLD)
+      = 0          + 159.2      + 3078.6     + 594.7      - 3386.8     - -64        
+      = 509.7
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 8
+********************
+Slack : 514 ps
+From  : SLICE_84/Q1  [launch  clock : sys62, rising edge 1]
+To    : SLICE_124/M0 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+==============================================================================================
+|      NODE       | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |      NET       | FO# |
+==============================================================================================
+| CLOCK'sys62     |  N/A  |      0 | Tlat:0 |               |         | N/A            |     |
+| SLICE_116/Q0    | SLICE |      0 |      0 | clock_latency |         | divide         | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide         |     |
+| core_clock/CLKO |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk       | 145 |
+| SLICE_84/CLK    | SLICE |   1475 | 3078.6 |      net      | R28C17C | core_clk       |     |
+| --              |  --   |     -- |     -- |      --       | --      | --             | --  |
+| SLICE_84/Q1     | SLICE |    284 | 3362.6 |    REG_DEL    |         | spi/rd_pipe[0] | 1   |
+| SLICE_124/M0    | SLICE |    283 | 3645.6 |      net      | R28C17B | spi/rd_pipe[0] |     |
+==============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_124/CLK   | SLICE |   1624 | Tcat:3386.8 |      net      | R28C17B | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 159.2      + 3078.6     + 567        - 3386.8     - -96        
+      = 514
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 9
+********************
+Slack : 514 ps
+From  : _i_20/_i_20/muxf5_1/GATE/Q0 [launch  clock : sys62, rising edge 1]
+To    : SLICE_103/M0                [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+=====================================================================================================
+|             NODE             | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |   NET    | FO# |
+=====================================================================================================
+| CLOCK'sys62                  |  N/A  |      0 | Tlat:0 |               |         | N/A      |     |
+| SLICE_116/Q0                 | SLICE |      0 |      0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI              |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO              |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk | 145 |
+| _i_20/_i_20/muxf5_1/GATE/CLK | SLICE |   1475 | 3078.6 |      net      | R27C16C | core_clk |     |
+| --                           |  --   |     -- |     -- |      --       | --      | --       | --  |
+| _i_20/_i_20/muxf5_1/GATE/Q0  | SLICE |    284 | 3362.6 |    REG_DEL    |         | rd[0]    | 1   |
+| SLICE_103/M0                 | SLICE |    283 | 3645.6 |      net      | R27C16B | rd[0]    |     |
+=====================================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 567        (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 283
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_103/CLK   | SLICE |   1624 | Tcat:3386.8 |      net      | R27C16B | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 159.2      + 3078.6     + 567        - 3386.8     - -96        
+      = 514
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+
+
+********************
+* Path 10
+********************
+Slack : 517.6 ps
+From  : SLICE_22/Q0 [launch  clock : sys62, rising edge 1]
+To    : SLICE_22/M1 [capture clock : sys62, rising edge 1]
+Type  : Hold 
+
+[Data Launch Path]
+============================================================================================
+|      NODE       | CELL  | DELAY  |   AT   |     TYPE      |   LOC   |     NET      | FO# |
+============================================================================================
+| CLOCK'sys62     |  N/A  |      0 | Tlat:0 |               |         | N/A          |     |
+| SLICE_116/Q0    | SLICE |      0 |      0 | clock_latency |         | divide       | 2   |
+| core_clock/CLKI |  DCC  | 1603.6 | 1603.6 |      net      | DCC7    | divide       |     |
+| core_clock/CLKO |  DCC  |      0 | 1603.6 |    DCC_DEL    |         | core_clk     | 145 |
+| SLICE_22/CLK    | SLICE |   1475 | 3078.6 |      net      | R23C15A | core_clk     |     |
+| --              |  --   |     -- |     -- |      --       | --      | --           | --  |
+| SLICE_22/Q0     | SLICE |    284 | 3362.6 |    REG_DEL    |         | spi/sck_s[1] | 2   |
+| SLICE_22/M1     | SLICE |  286.6 | 3649.2 |      net      | R23C15A | spi/sck_s[1] |     |
+============================================================================================
+Clock Path Delay     = 3078.6     (Tclkp)
+Data Path Delay      = 570.6      (Tdatp)
+    clock-to-q Delay = 284
+    total cell delay = 0
+    total wire delay = 286.6
+    logic Level      = 0
+
+[Data Capture Path]
+=============================================================================================
+|      NODE       | CELL  | DELAY  |     AT      |     TYPE      |   LOC   |   NET    | FO# |
+=============================================================================================
+| CLOCK'sys62     |  N/A  |      0 |           0 |               |         | N/A      |     |
+| SLICE_116/Q0    | SLICE |      0 |           0 | clock_latency |         | divide   | 2   |
+| core_clock/CLKI |  DCC  | 1762.8 |      1762.8 |      net      | DCC7    | divide   |     |
+| core_clock/CLKO |  DCC  |      0 |      1762.8 |    DCC_DEL    |         | core_clk | 145 |
+| SLICE_22/CLK    | SLICE |   1624 | Tcat:3386.8 |      net      | R23C15A | core_clk |     |
+=============================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tlat       + Tckpm      + Tclkp      + Tdatp      - Tcat       - Thd(M_HLD)
+      = 0          + 159.2      + 3078.6     + 570.6      - 3386.8     - -96        
+      = 517.6
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+

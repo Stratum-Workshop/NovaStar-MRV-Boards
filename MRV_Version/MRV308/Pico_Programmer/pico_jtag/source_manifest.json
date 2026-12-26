@@ -1,0 +1,17 @@
+{
+  "version": "bridge-6.2",
+  "baseline": "bridge_4_baseline.c",
+  "baseline_sha256": "8997bbc6adaeba17a9b10df64e33967448d72a59496ef5f59216e39f8de8e8b5",
+  "jtag_extra_sha256": "6a82e2c56fcc5c103da0326fabf8e653dec2dcc6dd4a4bb9f01d48621b057b46",
+  "power_extra_sha256": "3332e7d59698404ad397d5cc59839be2d04c5004119154450ee55f033acb1aba",
+  "power_gpio": 14,
+  "power_active_high": true,
+  "bridge_c_sha256": "b1a2d127a7d30224468c953f11d417f41c15902501c7aa2a38a3e8cbd5fff472",
+  "jtag_pinout": {
+    "TDO": 18,
+    "TCK": 19,
+    "TMS": 20,
+    "TDI": 21
+  },
+  "hardware_verified": "See evidence/jtag_stability_2026-12-14 for this build; no burst acceptance implied"
+}

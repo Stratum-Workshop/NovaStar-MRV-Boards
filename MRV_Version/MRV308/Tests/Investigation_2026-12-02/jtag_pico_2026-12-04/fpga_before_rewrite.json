@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T12:00:17.044622+00:00",
+  "rows": 1125,
+  "bits_per_row": 2376,
+  "bytes": 334125,
+  "sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+  "matches_program_source": true,
+  "matching_rows": 1125,
+  "read_before_sram_erase": true,
+  "control_isc": "40000000"
+}

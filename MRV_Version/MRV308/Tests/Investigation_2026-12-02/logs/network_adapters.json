@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "Сетевое подключение Bluetooth",
+    "Status": "Disconnected",
+    "LinkSpeed": "3 Mbps",
+    "InterfaceDescription": "Bluetooth Device (Personal Area Network)"
+  },
+  {
+    "Name": "Ethernet 2",
+    "Status": "Up",
+    "LinkSpeed": "1 Gbps",
+    "InterfaceDescription": "Intel(R) I211 Gigabit Network Connection"
+  },
+  {
+    "Name": "Ethernet 3",
+    "Status": "Up",
+    "LinkSpeed": "1 Gbps",
+    "InterfaceDescription": "VirtualBox Host-Only Ethernet Adapter"
+  },
+  {
+    "Name": "Ethernet",
+    "Status": "Disconnected",
+    "LinkSpeed": "0 bps",
+    "InterfaceDescription": "Intel(R) Ethernet Connection (7) I219-V"
+  },
+  {
+    "Name": "AmneziaVPN",
+    "Status": "Up",
+    "LinkSpeed": "100 Gbps",
+    "InterfaceDescription": "WireGuard Tunnel"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "rows": 1125,
+  "bits_per_row": 2376,
+  "bits": 2673000,
+  "bytes": 334125,
+  "two_independent_reads_equal": true,
+  "unique_rows": 1103,
+  "nonzero_rows": 1102,
+  "raw_encoding": "row order 0..1124; each scan field integer encoded in 297 little-endian bytes; byte bit0 shifts first",
+  "raw_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+  "restore_svf_sha256": "473638161195594bab1c306e628c60bac401c23d2f2507f57d7dd6af2842ffe4",
+  "restore_svf_hardware_tested": true,
+  "external_flash_backed_up": true,
+  "mcu_flash_backed_up": true,
+  "matches_test_probe_rows": 23,
+  "restore_log": "logs/fpga_original_restore_test.txt",
+  "restore_commands": 4553,
+  "restore_svf_verified_sha256": "7877e2816f9617e34179334717298f38d12911058e9e440e82b35a18a97f6b9f",
+  "mcu_full_flash_sha256": "6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33",
+  "mcu_backup_reference": "dumps/mcu_pico_swd/MCU_backup_verified.json"
+}

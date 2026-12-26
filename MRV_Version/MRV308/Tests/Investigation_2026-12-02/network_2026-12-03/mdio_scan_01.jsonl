@@ -1,0 +1,46 @@
+{"kind": "swd_probe", "version": "network-1.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}
+{"kind": "probe", "dio": 10, "clk": 11, "khz_nominal": 1000, "method": 1, "reset_mode": 0, "turnaround": 1, "phase": 0, "pull": 1, "nrst_before": 1, "nrst_during": 1, "elapsed_us": 409, "stable_arm_dpidr": true, "ack": [1, 1, 1], "data": ["2ba01477", "2ba01477", "2ba01477"], "parity_ok": [1, 1, 1]}
+{"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}
+{"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}
+{"kind": "mdio_before", "dhcsr": "01010000", "vtor": "08000d00", "dbg_ctl0": "00000000", "mode": "0000014c", "type": "00000000", "pud": "00000940", "out": "00000000", "mdio_pin": 7, "mdc_pin": 4}
+{"kind": "phy_id", "phy": 0, "id1": "0039", "id2": "922d", "ta2": 0, "ta3": 1, "present": false}
+{"kind": "phy_id", "phy": 1, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 2, "id1": "0039", "id2": "922d", "ta2": 0, "ta3": 1, "present": false}
+{"kind": "phy_id", "phy": 3, "id1": "0039", "id2": "922d", "ta2": 0, "ta3": 1, "present": false}
+{"kind": "phy_id", "phy": 4, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 5, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 6, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 7, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 8, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 9, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 10, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 11, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 12, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 13, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 14, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 15, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 16, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 17, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 18, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 19, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 20, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 21, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 22, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 23, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 24, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 25, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 26, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 27, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 28, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 29, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 30, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "phy_id", "phy": 31, "id1": "ffff", "id2": "ffff", "ta2": 3, "ta3": 3, "present": false}
+{"kind": "mdio_finished", "transactions_ok": true, "watchdogs_frozen": true, "halted_for_test": true, "gpio_restored": true, "core_running": true, "debug_restored": true, "cleanup_ok": true, "elapsed_ms": 4771}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"error": "memory_arguments"}
+{"kind": "released", "gpio_oe": 0}

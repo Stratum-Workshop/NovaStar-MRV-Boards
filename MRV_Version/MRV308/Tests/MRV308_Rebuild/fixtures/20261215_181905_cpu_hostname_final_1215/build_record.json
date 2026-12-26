@@ -1,0 +1,186 @@
+{
+    "stamp_utc":  "20261215_181905",
+    "build_id":  "0x6B218499",
+    "hqfpga":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\HQFPGA\\build\\win_x64\\bin\\hqfpga.exe",
+    "stop":  "all",
+    "rtl_set":  "-infer_rom off",
+    "completed":  true,
+    "outdir":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261215_181905_cpu_hostname_final_1215",
+    "ebr_backend":  "byte9",
+    "ebr_backend_manifest_sha256":  "82546eefb9991050156a3e0c6cdc48f9e0c7c2401be9c6f940221f57f5015f5a",
+    "le":  10490,
+    "ebr":  47,
+    "pll":  1,
+    "routed":  true,
+    "timing":  {
+                   "domains":  [
+                                   {
+                                       "clock":  "ref25",
+                                       "period_ps":  40000,
+                                       "setup_wns_ps":  38991,
+                                       "hold_wns_ps":  514
+                                   },
+                                   {
+                                       "clock":  "sys125",
+                                       "period_ps":  8000,
+                                       "setup_wns_ps":  492,
+                                       "hold_wns_ps":  90
+                                   },
+                                   {
+                                       "clock":  "sys62",
+                                       "period_ps":  16000,
+                                       "setup_wns_ps":  525,
+                                       "hold_wns_ps":  264
+                                   },
+                                   {
+                                       "clock":  "rx0",
+                                       "period_ps":  8000,
+                                       "setup_wns_ps":  479,
+                                       "hold_wns_ps":  76
+                                   }
+                               ],
+                   "failed_messages":  [
+
+                                       ],
+                   "unconstrained_clock":  false,
+                   "internal_met":  true
+               },
+    "rgmii_io_constrained":  true,
+    "phy_timing":  {
+                       "tx_mask":  256,
+                       "tx_value":  256,
+                       "rx_mask":  8,
+                       "rx_value":  0,
+                       "rx_input_min_ns":  3.1,
+                       "rx_input_max_ns":  4.9
+                   },
+    "tx_pin_arrival_ps":  {
+                              "phy0_tx_clk":  2925,
+                              "phy0_tx_ctl":  2925,
+                              "phy0_txd[1]":  2925,
+                              "phy0_txd[3]":  2925,
+                              "phy0_txd[2]":  2925,
+                              "phy0_txd[0]":  2925
+                          },
+    "tx_skew_ps":  0,
+    "timing_accepted":  true,
+    "timing_accepted_with_waivers":  false,
+    "timing_waivers_applied":  [
+
+                               ],
+    "hold_failing_paths":  [
+
+                           ],
+    "hold_list_complete":  true,
+    "bit_rows":  1125,
+    "bit_ebr_init_lines":  360,
+    "svf_rows_only":  "mrv308_rebuild_vendor.svf",
+    "svf_rows_only_sha256":  "3806221a779e1f691c850071fde3079b764c1c1a1b5e108de233d195167fdc66",
+    "svf_rows_digest":  "ec88d66f87aab22ee5d536cd6ba92229d95d6eec48d686ac99cc93a10c79d98c",
+    "svf_burst":  "mrv308_rebuild_burst.svf",
+    "svf_burst_sha256":  "0f956f09c48711ea411269ec028296cfd527a74c04330403780685af006a13ca",
+    "ascii_bit_sha256":  "424f7df1e21d7dbeb4b06f15ac327398e4fa1e2087120f6f766b337f91eeeb06",
+    "bit_file":  "mrv308_rebuild_bin.bit",
+    "bit_bytes":  192603,
+    "bit_sha256":  "f2f14301e8dacab99fedff3763d929454ddd827f1b0f9d2fa2db60afb2fa943b",
+    "firmware":  [
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane0.hex",
+                         "sha256":  "218F2285B2569C6E1A2C7727501CE76AA9B4F545AF1944467DC09CA2CEEB1893"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane1.hex",
+                         "sha256":  "B0E4872AF4DFDFBB5DF243EEE64E6A2373FD7906DDD1E7AD6538EEA66CDEADF8"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane2.hex",
+                         "sha256":  "E7DBE9AC5250FE6E2B32C00BBD42D2B6CB73DFA6AA77EB7684F512AA0B888800"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane3.hex",
+                         "sha256":  "5368B3FB64C43CDD4AFDA82FC7F9C8951CBB8633EC91D6D98F0DCA0BF957700F"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane0b.hex",
+                         "sha256":  "0AFF187856CAC62137B61EE32F5108F5C4C3FAD439CDEF78CFC48D783AA8ED24"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane1b.hex",
+                         "sha256":  "A3A82CA5E7E636F1F7F037978563D88DD51FCE7D0C8408318E74CD3C9F9868BF"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane2b.hex",
+                         "sha256":  "A52AB5165DA6159C346F4A0F3592D8EE46012DE58ED5309A04E3E19BEFAF24CE"
+                     },
+                     {
+                         "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\fpga_fw\\build\\fw_lane3b.hex",
+                         "sha256":  "4A8DD866683BFF42B46212023882CC327B0DDFC6C53E56E23E244AAE15E1CE1D"
+                     }
+                 ],
+    "sources":  [
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\mrv308_rebuild_top.v",
+                        "sha256":  "3908CA117EF105A213F43AE1ECA815AD03BDFC75CC6DC76056C6D23FE5DD2444"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\stream_glue.v",
+                        "sha256":  "BD85AF0F5B879B77A4C16D8815BA78397C8999B6BFEFE4CB3142724C71FAEF2F"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\mrv_soc.v",
+                        "sha256":  "D897F5446C24C16D08BF201E389729756578F66744802E55E05FE4FCB9529362"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\rv32_core.v",
+                        "sha256":  "68D8816ACBBCCB43A5BBE76E02181BEF97C5F69527144D433A9E600C872B3BDF"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\fast_path.v",
+                        "sha256":  "3A412BE58A8BEE64675B256B6ED3A14BF8606C9D2E89650850AE838F76522778"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\rtl\\spi_regs_slave.v",
+                        "sha256":  "6D54C440E3D06A9C7E14F6ED34300D340126D61FDA4D3237D65F74388B74C6F9"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\clock_pll.v",
+                        "sha256":  "DBC9A2F6C8F14364EF508A4FCEBC1377812A9D1B6D95C06E684A539500B6A492"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\sync_reset.v",
+                        "sha256":  "A6701EF1A7412BE2615592C2DB70A7CEBC07BAA208FFBA79E34ECAEDF0289A91"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\eth_mac_1g.v",
+                        "sha256":  "CAACD61AD484D96FF14991100009AA67F16AA66A85D9BD245ED2869926DA652C"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\axis_gmii_rx.v",
+                        "sha256":  "98096D4E664E6603E45B8B6AD62F12EF6D3EEA1CCAE3052F6FD81A139694EA24"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\axis_gmii_tx.v",
+                        "sha256":  "6803D245A1482269F234F84D00739A23ECDEB4CA06340570454AD78F98550229"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\lfsr.v",
+                        "sha256":  "5502C8203B0DFC7246C1A2DE93E60C199DED3C1D7840B106350D714F72A9A079"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\mac_ctrl_rx.v",
+                        "sha256":  "B5C0EDA334C078518ADB5FB7DB324AE966EBDDBA0031BC91CEDD32B831137FB1"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\mac_ctrl_tx.v",
+                        "sha256":  "48202A9A8F4B4E9688A4A0EAC9DFE7492825BE9F1F54A77590008DB851B391C1"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\mac_pause_ctrl_rx.v",
+                        "sha256":  "4B8D5D985FE5E7D3EC28F0C70A8C212FB7B3DF6548CBF4DCAAC2473A23B24A57"
+                    },
+                    {
+                        "path":  "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\..\\..\\Investigation_2026-12-02\\dhcp_fpga_2026-12-03\\rtl\\mac_pause_ctrl_tx.v",
+                        "sha256":  "C5DE52CEAE4CF7C048262132191B1E4C366DECA15D931E4703F6A05EFF789C5A"
+                    }
+                ]
+}

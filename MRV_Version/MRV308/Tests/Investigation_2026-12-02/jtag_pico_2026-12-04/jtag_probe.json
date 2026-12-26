@@ -1,0 +1,192 @@
+{
+  "utc": "2026-12-04T11:57:11.364604+00:00",
+  "bridge": {
+    "kind": "swd_probe",
+    "version": "bridge-6.0",
+    "storage": "RAM",
+    "pins": [
+      10,
+      11
+    ],
+    "jtag_pins": {
+      "tdo": 18,
+      "tck": 19,
+      "tms": 20,
+      "tdi": 21
+    },
+    "jtag_max_bits": 4096,
+    "nrst_gpio": 6,
+    "target_memory_write_supported": false
+  },
+  "passive": {
+    "kind": "jtag_pins",
+    "enabled": false,
+    "tdo": 1,
+    "tck": 1,
+    "tms": 1,
+    "tdi": 1
+  },
+  "speeds": [
+    {
+      "requested_khz": 10,
+      "id_checks": [
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        }
+      ],
+      "bypass_patterns_passed": 4,
+      "status": "00234180",
+      "done": true
+    },
+    {
+      "requested_khz": 100,
+      "id_checks": [
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        }
+      ],
+      "bypass_patterns_passed": 4,
+      "status": "00234180",
+      "done": true
+    },
+    {
+      "requested_khz": 500,
+      "id_checks": [
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        }
+      ],
+      "bypass_patterns_passed": 4,
+      "status": "00234180",
+      "done": true
+    },
+    {
+      "requested_khz": 1000,
+      "id_checks": [
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        },
+        {
+          "ir_capture": "05",
+          "idcode": "0c1307fd"
+        }
+      ],
+      "bypass_patterns_passed": 4,
+      "status": "00234180",
+      "done": true
+    }
+  ],
+  "success": true
+}

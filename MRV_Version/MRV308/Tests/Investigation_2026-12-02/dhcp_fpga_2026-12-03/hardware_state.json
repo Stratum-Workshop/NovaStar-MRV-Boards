@@ -1,0 +1,35 @@
+{
+  "phase": "DHCP_AND_PC_UDP_VERIFIED_ROUTER_CONFIRMED",
+  "ip": "192.168.1.60",
+  "mask": "255.255.255.0",
+  "gateway": "192.168.1.1",
+  "dhcp_server": "192.168.1.1",
+  "lease_seconds": 25200,
+  "mac": "02:4D:52:56:03:08",
+  "pico": "RAM bridge-4.0",
+  "mcu": "Cortex-M4 halted at reset handler; NRST HIGH; only GPIO/debug/RCU registers modified; Flash unchanged",
+  "fpga": "custom DHCP/ARP/IPv4/UDP8080 in volatile SRAM; 1125 rows verified; DONE=1",
+  "external_flash": "unchanged; CS held high by Pico GP5",
+  "phy2": {
+    "BMCR": "1040",
+    "D08_11": "0109",
+    "D08_15": "0011"
+  },
+  "phy3": {
+    "D08_11": "0109",
+    "D08_15": "0011"
+  },
+  "pc_udp_test": "15/15 exact echoes, payloads 1/16/64/256/512 bytes, all first attempt; FPGA counters 0->15 RX and TX; normal Windows route on Ethernet 2",
+  "restoration": "bridge_host.py release clears DEMCR/debug and releases SPI/MCU; then cold power cycle MRV308 returns PHY and original FPGA. Current DHCP test requires keeping board and Pico powered.",
+  "router": "Keenetic Start reports 192.168.1.60 / 02:4D:52:56:03:08 online, wired, unregistered",
+  "telemetry_followup": {
+    "date": "2026-12-03",
+    "report": "../telemetry_2026-12-03/Preliminary_Telemetry_Report.md",
+    "correction": "Current FPGA image verified at RX delay D08:15=0011; 0019 stopped RX in A/B test. Old archived 0019 note superseded.",
+    "mcu_adc_configuration_restored": true,
+    "pico_restored": "RAM bridge-4.0",
+    "udp_final": "15/15 exact echoes after restoration; 1033/1033 during controlled telemetry test",
+    "persistent_flash_written": false,
+    "requested_future_dhcp_hostname": "MRV308_Rebuild"
+  }
+}

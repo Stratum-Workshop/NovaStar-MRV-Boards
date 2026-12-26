@@ -1,0 +1,7 @@
+EBR9 model cycles       50000
+EBR9 model cycles      100000
+EBR9 model cycles      150000
+EBR9 model cycles      200000
+EBR9 model cycles      250000
+39 checks, 0 failed -> PASS
+../build/out/20261215_105350_cpu_hostname_fixed_1215/tb_mrv_soc_ebr9.v:338: $finish called at 4101272000 (1ps)

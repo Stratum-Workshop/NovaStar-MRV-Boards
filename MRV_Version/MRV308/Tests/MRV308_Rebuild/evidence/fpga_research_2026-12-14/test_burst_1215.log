@@ -1,0 +1,116 @@
+PASS synthetic: burst lines = .bit lines from line 16 (21)
+{
+  "utc": "2026-12-15T09:44:01.013876+00:00",
+  "svf": "C:\\Users\\globi\\AppData\\Local\\Temp\\jtagburst_wt_xu1dn\\synth_burst.svf",
+  "svf_sha256": "7ba01e6952831a884fe5ef684d9469b48283e841e12688c4592c43685ca9ba4a",
+  "khz": 500,
+  "bit_check": {
+    "lines": 21,
+    "bits": 2464,
+    "line_widths": {
+      "80": 2,
+      "64": 5,
+      "32": 3,
+      "40": 7,
+      "56": 1,
+      "512": 3
+    },
+    "ebr_init_lines": 3
+  },
+  "commands": 42,
+  "executed": 42,
+  "burst_lines": 21,
+  "burst_bits": 2464,
+  "tdo_comparisons": 1,
+  "success": true,
+  "status": "00000100",
+  "done": true,
+  "elapsed_seconds": 0.0
+}
+NOTE: DONE proves configuration, not EBR content. Check on the board: MAGIC/BUILD_ID, nonzero RAM-backed register defaults, stable cpu_restarts, MAC window round trip.
+PASS synthetic: played; device saw one continuous burst; DONE set
+PASS synthetic: one Capture/Update-DR under 0x7A, 2464 bits = 16 ones + .bit text
+PASS synthetic: every burst scan ends in Pause
+PASS synthetic: a bridge that ends scans in IDLE (bridge-6.0) is caught at the first scan
+PASS synthetic: device model: IDLE between lines splits the burst into 21 pieces, no DONE (why the row-SVF player cannot load EBR)
+PASS synthetic: 3 EBR init lines detected
+PASS load failure is preserved when cleanup also fails
+PASS JTAG pins are released even if ISC disable and BYPASS both fail
+PASS result file retains the original load error and cleanup errors
+PASS DONE with a failed pin release is reported as a failed operation
+PASS one flipped bit in an EBR line is refused
+PASS an extra instruction (0x0E) is refused
+PASS no EBR lines in a rows-only image (last row and postamble not counted)
+PASS row SVF of an image with 324 EBR lines refused
+PASS ... accepted only as --configuration-only
+PASS row SVF with 0 EBR lines accepted
+PASS unknown EBR count refused
+PASS SVF/record mismatch refused
+PASS no record and no flag refused
+PASS prepare_svf.py copy linked to the record by its row digest
+PASS row digest of other rows refused
+PASS real: burst lines = .bit lines from line 16 (1478)
+BURST 100 lines
+BURST 200 lines
+BURST 300 lines
+BURST 400 lines
+BURST 500 lines
+BURST 600 lines
+BURST 700 lines
+BURST 800 lines
+BURST 900 lines
+BURST 1000 lines
+BURST 1100 lines
+BURST 1200 lines
+BURST 1300 lines
+BURST 1400 lines
+{
+  "utc": "2026-12-15T09:44:01.454696+00:00",
+  "svf": "build\\out\\20261215_093423_rx_mode_fixed_1215\\mrv308_rebuild_burst.svf",
+  "svf_sha256": "728154f6b460f24eb61616c825b2c2e3746e257a0d0fd3e27ccb23ddf7697afc",
+  "khz": 500,
+  "bit_check": {
+    "lines": 1478,
+    "bits": 2841864,
+    "line_widths": {
+      "80": 2,
+      "64": 6,
+      "32": 3,
+      "2376": 1124,
+      "2392": 1,
+      "128": 18,
+      "512": 324
+    },
+    "ebr_init_lines": 324
+  },
+  "commands": 1499,
+  "executed": 1499,
+  "burst_lines": 1478,
+  "burst_bits": 2841864,
+  "tdo_comparisons": 1,
+  "success": true,
+  "status": "00000100",
+  "done": true,
+  "elapsed_seconds": 1.4850000003352761
+}
+NOTE: DONE proves configuration, not EBR content. Check on the board: MAGIC/BUILD_ID, nonzero RAM-backed register defaults, stable cpu_restarts, MAC window round trip.
+PASS real: played; device saw one continuous burst; DONE set
+PASS real: one Capture/Update-DR under 0x7A, 2841864 bits = 16 ones + .bit text
+PASS real: every burst scan ends in Pause
+PASS real: a bridge that ends scans in IDLE (bridge-6.0) is caught at the first scan
+BURST 100 lines
+BURST 200 lines
+BURST 300 lines
+BURST 400 lines
+BURST 500 lines
+BURST 600 lines
+BURST 700 lines
+BURST 800 lines
+BURST 900 lines
+BURST 1000 lines
+BURST 1100 lines
+BURST 1200 lines
+BURST 1300 lines
+BURST 1400 lines
+PASS real: device model: IDLE between lines splits the burst into 1478 pieces, no DONE (why the row-SVF player cannot load EBR)
+test_jtag_burst: all passed

@@ -1,0 +1,1315 @@
+{
+  "name": "RX708 / MRV308",
+  "updated": "2026-12-02T18:45:59.1869505Z",
+  "components": [
+    {
+      "Ref": "U1",
+      "Name": "FPGA · SL2-12E-F256",
+      "Package": "BGA",
+      "Count": 256,
+      "X": 609,
+      "Y": 402.5,
+      "BoardX": 609,
+      "BoardY": 402.5,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 114,
+      "BodyHeight": 115,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "fpga",
+      "PhotoLeft": 0.389,
+      "PhotoTop": 0.356,
+      "PhotoWidth": 0.329,
+      "PhotoHeight": 0.4373,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U2",
+      "Name": "ESMT · M12L64322A",
+      "Package": "SOP",
+      "Count": 86,
+      "X": 769,
+      "Y": 410.5,
+      "BoardX": 769,
+      "BoardY": 410.5,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 72,
+      "BodyHeight": 131,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201651",
+      "PhotoLeft": 0.347,
+      "PhotoTop": 0.188,
+      "PhotoWidth": 0.257,
+      "PhotoHeight": 0.759,
+      "PhotoRotation": 0,
+      "PhotoPins": [
+        {
+          "PhotoId": "201651",
+          "Pin": "1",
+          "X": 0.3320527,
+          "Y": 0.291380644
+        }
+      ]
+    },
+    {
+      "Ref": "U5",
+      "Name": "GD32F330G8U6",
+      "Package": "QFN",
+      "Count": 28,
+      "X": 305,
+      "Y": 570,
+      "BoardX": 305,
+      "BoardY": 570,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 28,
+      "BodyHeight": 28,
+      "ShowPhoto": false,
+      "Dimension": "4 × 4 мм",
+      "PhotoId": "201615",
+      "PhotoLeft": 0.405,
+      "PhotoTop": 0.508,
+      "PhotoWidth": 0.075,
+      "PhotoHeight": 0.055,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U6",
+      "Name": "PF025",
+      "Package": "QFN",
+      "Count": 40,
+      "X": 473.5,
+      "Y": 373,
+      "BoardX": 473.5,
+      "BoardY": 373,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 31,
+      "BodyHeight": 32,
+      "ShowPhoto": false,
+      "Dimension": "5 × 5 мм",
+      "PhotoId": "201642",
+      "PhotoLeft": 0.443,
+      "PhotoTop": 0.48,
+      "PhotoWidth": 0.152,
+      "PhotoHeight": 0.196,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U7",
+      "Name": "PF025",
+      "Package": "QFN",
+      "Count": 40,
+      "X": 473.5,
+      "Y": 448,
+      "BoardX": 473.5,
+      "BoardY": 448,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 31,
+      "BodyHeight": 32,
+      "ShowPhoto": false,
+      "Dimension": "5 × 5 мм",
+      "PhotoId": "201637",
+      "PhotoLeft": 0.438,
+      "PhotoTop": 0.41,
+      "PhotoWidth": 0.152,
+      "PhotoHeight": 0.204,
+      "PhotoRotation": 0,
+      "PhotoPins": [
+        {
+          "PhotoId": "201637",
+          "Pin": "1",
+          "X": 0.249612719,
+          "Y": 0.457200736
+        }
+      ]
+    },
+    {
+      "Ref": "U15",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 539,
+      "Y": 255,
+      "BoardX": 539,
+      "BoardY": 255,
+      "Rotation": 90,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 34,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201716",
+      "PhotoLeft": 0.395,
+      "PhotoTop": 0.495,
+      "PhotoWidth": 0.268,
+      "PhotoHeight": 0.185,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U25",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 643,
+      "Y": 255,
+      "BoardX": 643,
+      "BoardY": 255,
+      "Rotation": 90,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 34,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201719",
+      "PhotoLeft": 0.348,
+      "PhotoTop": 0.506,
+      "PhotoWidth": 0.173,
+      "PhotoHeight": 0.2,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U14",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 689,
+      "Y": 255,
+      "BoardX": 689,
+      "BoardY": 255,
+      "Rotation": 90,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 34,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201719",
+      "PhotoLeft": 0.54,
+      "PhotoTop": 0.506,
+      "PhotoWidth": 0.173,
+      "PhotoHeight": 0.2,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U13",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 792,
+      "Y": 255,
+      "BoardX": 792,
+      "BoardY": 255,
+      "Rotation": 90,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 34,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201723",
+      "PhotoLeft": 0.342,
+      "PhotoTop": 0.503,
+      "PhotoWidth": 0.171,
+      "PhotoHeight": 0.194,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U12",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 839,
+      "Y": 255,
+      "BoardX": 839,
+      "BoardY": 255,
+      "Rotation": 90,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 34,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201723",
+      "PhotoLeft": 0.536,
+      "PhotoTop": 0.503,
+      "PhotoWidth": 0.171,
+      "PhotoHeight": 0.194,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U24",
+      "Name": "74HC244",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 861.5,
+      "Y": 338.5,
+      "BoardX": 861.5,
+      "BoardY": 338.5,
+      "Rotation": 180,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 29,
+      "BodyHeight": 39,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201651",
+      "PhotoLeft": 0.815,
+      "PhotoTop": 0.029,
+      "PhotoWidth": 0.125,
+      "PhotoHeight": 0.211,
+      "PhotoRotation": 180,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U28",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 884,
+      "Y": 454.5,
+      "BoardX": 884,
+      "BoardY": 454.5,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 29,
+      "BodyHeight": 34,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201657",
+      "PhotoLeft": 0.387,
+      "PhotoTop": 0.441,
+      "PhotoWidth": 0.204,
+      "PhotoHeight": 0.243,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U3",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 542,
+      "Y": 549,
+      "BoardX": 542,
+      "BoardY": 549,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 36,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201710",
+      "PhotoLeft": 0.503,
+      "PhotoTop": 0.379,
+      "PhotoWidth": 0.193,
+      "PhotoHeight": 0.227,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U29",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 643,
+      "Y": 549,
+      "BoardX": 643,
+      "BoardY": 549,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201705",
+      "PhotoLeft": 0.277,
+      "PhotoTop": 0.427,
+      "PhotoWidth": 0.198,
+      "PhotoHeight": 0.258,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U16",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 691,
+      "Y": 549,
+      "BoardX": 691,
+      "BoardY": 549,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201705",
+      "PhotoLeft": 0.518,
+      "PhotoTop": 0.427,
+      "PhotoWidth": 0.198,
+      "PhotoHeight": 0.258,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U17",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 794,
+      "Y": 549,
+      "BoardX": 794,
+      "BoardY": 549,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201701",
+      "PhotoLeft": 0.263,
+      "PhotoTop": 0.424,
+      "PhotoWidth": 0.202,
+      "PhotoHeight": 0.253,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U30",
+      "Name": "74HC245",
+      "Package": "SOP",
+      "Count": 20,
+      "X": 842,
+      "Y": 549,
+      "BoardX": 842,
+      "BoardY": 549,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201701",
+      "PhotoLeft": 0.49,
+      "PhotoTop": 0.424,
+      "PhotoWidth": 0.202,
+      "PhotoHeight": 0.253,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U26",
+      "Name": "25Q32CSIG",
+      "Package": "SOP",
+      "Count": 8,
+      "X": 493,
+      "Y": 550.5,
+      "BoardX": 493,
+      "BoardY": 550.5,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 35,
+      "BodyHeight": 28,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201710",
+      "PhotoLeft": 0.276,
+      "PhotoTop": 0.366,
+      "PhotoWidth": 0.17,
+      "PhotoHeight": 0.266,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U35",
+      "Name": "Питание · U35",
+      "Package": "SOP",
+      "Count": 8,
+      "X": 213,
+      "Y": 217,
+      "BoardX": 213,
+      "BoardY": 217,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 28,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.149,
+      "PhotoTop": 0.371,
+      "PhotoWidth": 0.115,
+      "PhotoHeight": 0.14,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U36",
+      "Name": "Питание · U36",
+      "Package": "SOP",
+      "Count": 6,
+      "X": 369,
+      "Y": 235.5,
+      "BoardX": 369,
+      "BoardY": 235.5,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 16,
+      "BodyHeight": 15,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.79,
+      "PhotoTop": 0.457,
+      "PhotoWidth": 0.055,
+      "PhotoHeight": 0.094,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "U37",
+      "Name": "Питание · U37",
+      "Package": "SOP",
+      "Count": 6,
+      "X": 370,
+      "Y": 267.5,
+      "BoardX": 370,
+      "BoardY": 267.5,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 16,
+      "BodyHeight": 15,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.757,
+      "PhotoTop": 0.669,
+      "PhotoWidth": 0.06,
+      "PhotoHeight": 0.071,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "J6",
+      "Name": "Площадка J6 · 2 × 5",
+      "Package": "HEADER",
+      "Count": 10,
+      "X": 209,
+      "Y": 659,
+      "BoardX": 209,
+      "BoardY": 659,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 70,
+      "BodyHeight": 26,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201615",
+      "PhotoLeft": 0.149,
+      "PhotoTop": 0.258,
+      "PhotoWidth": 0.088,
+      "PhotoHeight": 0.164,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "J11",
+      "Name": "Площадка J11 · 3 контакта",
+      "Package": "LINE",
+      "Count": 3,
+      "X": 117.5,
+      "Y": 531.75,
+      "BoardX": 117.5,
+      "BoardY": 531.75,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 20,
+      "BodyHeight": 39.5,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201615",
+      "PhotoLeft": 0.483,
+      "PhotoTop": 0.132,
+      "PhotoWidth": 0.104,
+      "PhotoHeight": 0.04,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "J12",
+      "Name": "Площадка J12 · 3 контакта",
+      "Package": "LINE",
+      "Count": 3,
+      "X": 117.5,
+      "Y": 592,
+      "BoardX": 117.5,
+      "BoardY": 592,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 20,
+      "BodyHeight": 38,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201615",
+      "PhotoLeft": 0.319,
+      "PhotoTop": 0.132,
+      "PhotoWidth": 0.104,
+      "PhotoHeight": 0.04,
+      "PhotoRotation": 90,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "J9",
+      "Name": "Разъём J9 · 5 контактов",
+      "Package": "LINE",
+      "Count": 5,
+      "X": 239.5,
+      "Y": 255,
+      "BoardX": 239.5,
+      "BoardY": 255,
+      "Rotation": 270,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 32,
+      "BodyHeight": 77,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.218,
+      "PhotoTop": 0.59,
+      "PhotoWidth": 0.282,
+      "PhotoHeight": 0.165,
+      "PhotoRotation": 270,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "S1",
+      "Name": "Кнопка S1",
+      "Package": "BUTTON",
+      "Count": 4,
+      "X": 315,
+      "Y": 260,
+      "BoardX": 315,
+      "BoardY": 260,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 38,
+      "BodyHeight": 48,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.543,
+      "PhotoTop": 0.55,
+      "PhotoWidth": 0.148,
+      "PhotoHeight": 0.246,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "D1",
+      "Name": "Светодиод D1",
+      "Package": "LED",
+      "Count": 2,
+      "X": 285.5,
+      "Y": 288,
+      "BoardX": 285.5,
+      "BoardY": 288,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 9,
+      "BodyHeight": 18,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.466,
+      "PhotoTop": 0.759,
+      "PhotoWidth": 0.044,
+      "PhotoHeight": 0.115,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    },
+    {
+      "Ref": "D2",
+      "Name": "Светодиод D2",
+      "Package": "LED",
+      "Count": 2,
+      "X": 253.5,
+      "Y": 288,
+      "BoardX": 253.5,
+      "BoardY": 288,
+      "Rotation": 0,
+      "Mirror": false,
+      "Visible": true,
+      "BodyWidth": 9,
+      "BodyHeight": 18,
+      "ShowPhoto": false,
+      "Dimension": "",
+      "PhotoId": "201733",
+      "PhotoLeft": 0.333,
+      "PhotoTop": 0.759,
+      "PhotoWidth": 0.044,
+      "PhotoHeight": 0.115,
+      "PhotoRotation": 0,
+      "PhotoPins": []
+    }
+  ],
+  "connection_count": 79,
+  "statuses": {
+    "confirmed": 79
+  },
+  "connectivity_groups_not_equipotential_nets": [
+    [
+      "D1.K",
+      "J9.2",
+      "J9.5",
+      "S1.3",
+      "U1.A2"
+    ],
+    [
+      "J11.2",
+      "U5.18"
+    ],
+    [
+      "J12.2",
+      "U5.14"
+    ],
+    [
+      "J6.1",
+      "U5.1"
+    ],
+    [
+      "J6.10",
+      "U35.1",
+      "U35.3",
+      "U36.1",
+      "U36.4",
+      "U37.1",
+      "U37.4",
+      "U5.8"
+    ],
+    [
+      "J6.3",
+      "U1.N5",
+      "U26.2",
+      "U5.12"
+    ],
+    [
+      "J6.4",
+      "U5.4"
+    ],
+    [
+      "J6.5",
+      "U26.1",
+      "U5.23"
+    ],
+    [
+      "J6.6",
+      "U1.N3",
+      "U5.19"
+    ],
+    [
+      "J6.7",
+      "U1.L6",
+      "U26.5",
+      "U5.13"
+    ],
+    [
+      "J6.8",
+      "U1.L4",
+      "U5.20"
+    ],
+    [
+      "J6.9",
+      "U1.M6",
+      "U26.6",
+      "U5.11"
+    ],
+    [
+      "U1.A3",
+      "U15.13"
+    ],
+    [
+      "U1.A4",
+      "U15.15"
+    ],
+    [
+      "U1.A5",
+      "U25.15"
+    ],
+    [
+      "U1.A6",
+      "U25.17"
+    ],
+    [
+      "U1.B1",
+      "U6.26"
+    ],
+    [
+      "U1.B3",
+      "U15.14"
+    ],
+    [
+      "U1.B4",
+      "U25.14"
+    ],
+    [
+      "U1.B5",
+      "U25.16"
+    ],
+    [
+      "U1.B6",
+      "U25.18"
+    ],
+    [
+      "U1.C1",
+      "U6.24"
+    ],
+    [
+      "U1.C2",
+      "U6.25"
+    ],
+    [
+      "U1.D1",
+      "U6.22"
+    ],
+    [
+      "U1.D2",
+      "U6.23"
+    ],
+    [
+      "U1.D3",
+      "U15.12"
+    ],
+    [
+      "U1.E1",
+      "U6.35"
+    ],
+    [
+      "U1.F1",
+      "U6.19"
+    ],
+    [
+      "U1.F2",
+      "U6.20"
+    ],
+    [
+      "U1.G1",
+      "U6.17"
+    ],
+    [
+      "U1.G2",
+      "U6.18"
+    ],
+    [
+      "U1.H1",
+      "U5.25",
+      "U6.13",
+      "U7.13"
+    ],
+    [
+      "U1.H2",
+      "U5.2"
+    ],
+    [
+      "U1.H5",
+      "U5.3"
+    ],
+    [
+      "U1.J1",
+      "U6.15"
+    ],
+    [
+      "U1.J2",
+      "U6.16"
+    ],
+    [
+      "U1.K1",
+      "U7.25"
+    ],
+    [
+      "U1.K2",
+      "U7.26"
+    ],
+    [
+      "U1.L1",
+      "U7.23"
+    ],
+    [
+      "U1.L2",
+      "U7.24"
+    ],
+    [
+      "U1.L3",
+      "U7.22"
+    ],
+    [
+      "U1.M1",
+      "U6.27"
+    ],
+    [
+      "U1.M2",
+      "U7.27"
+    ],
+    [
+      "U1.N1",
+      "U7.20"
+    ],
+    [
+      "U1.N2",
+      "U7.19"
+    ],
+    [
+      "U1.P1",
+      "U7.18"
+    ],
+    [
+      "U1.P2",
+      "U7.17"
+    ],
+    [
+      "U1.P8",
+      "U5.10"
+    ],
+    [
+      "U1.R1",
+      "U7.16"
+    ],
+    [
+      "U1.T2",
+      "U7.15"
+    ],
+    [
+      "U15.16",
+      "U25.13"
+    ],
+    [
+      "U15.17",
+      "U25.12"
+    ],
+    [
+      "U15.18",
+      "U25.11"
+    ],
+    [
+      "U26.3",
+      "U5.24"
+    ],
+    [
+      "U5.26",
+      "U6.12",
+      "U7.12"
+    ],
+    [
+      "U5.28",
+      "U6.14",
+      "U7.14"
+    ],
+    [
+      "U7.30",
+      "U7.38"
+    ]
+  ],
+  "pin_notes": {
+    "U1.A1": {
+      "Net": "",
+      "Status": "draft",
+      "Note": ""
+    },
+    "U1.A2": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "на R23(33) - остальная цепь"
+    },
+    "U1.B1": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": ""
+    },
+    "U6.29": {
+      "Net": "VCC",
+      "Status": "confirmed",
+      "Note": "DVDD33"
+    },
+    "U6.28": {
+      "Net": "VCC",
+      "Status": "confirmed",
+      "Note": "DVDD_RG"
+    },
+    "U6.30": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U6.21": {
+      "Net": "",
+      "Status": "hypothesis",
+      "Note": "DVDD10"
+    },
+    "U1.D4": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.D5": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.D6": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.E5": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.E6": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.F5": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.F6": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.F7": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.F3": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.F8": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.C3": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U6.27": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R63 - 4.7k - VCC (pullUP)"
+    },
+    "U1.E2": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND(?)"
+    },
+    "U1.F4": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R95(2k) - VCC"
+    },
+    "U1.H2": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R99(1.5k) - VCC "
+    },
+    "U5.21": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "J11 - pin S"
+    },
+    "U5.17": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "ADC (с делителем 2)"
+    },
+    "U5.11": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R27(2.1) - VCC"
+    },
+    "U5.16": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "на J12 pin A"
+    },
+    "U5.5": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "VCC"
+    },
+    "U5.15": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "С8 - GND\r\nRT1(4.7k(?)) - GND\r\nR56(4.7k(?)) - VCC"
+    },
+    "U5.3": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R96(2.1k(?)) - VCC"
+    },
+    "U1.J3": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND"
+    },
+    "U5.10": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R27 - VCC"
+    },
+    "J6.2": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND"
+    },
+    "U26.4": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "GND"
+    },
+    "U26.8": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "VCC"
+    },
+    "U26.7": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "VCC"
+    },
+    "U7.32": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R69 - VCC"
+    },
+    "U7.33": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R72 - GND"
+    },
+    "U7.34": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R73 - GND"
+    },
+    "U7.39": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R71(2.48k) - GND"
+    },
+    "U7.38": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": ""
+    },
+    "U1.K5": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U1.G5": {
+      "Net": "",
+      "Status": "nc",
+      "Note": ""
+    },
+    "U15.19": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND"
+    },
+    "J9.2": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R33(2.1k(?)) - VCC"
+    },
+    "D1.A": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "VCC"
+    },
+    "S1.2": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND"
+    },
+    "J9.1": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "GND"
+    },
+    "J9.4": {
+      "Net": "",
+      "Status": "confirmed",
+      "Note": "VCC"
+    },
+    "J9.3": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R17(1k(?)) - GND"
+    },
+    "D2.A": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "VCC"
+    },
+    "D2.K": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "R16(1.5k) - GND"
+    },
+    "J11.1": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "J12.1": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "J11.3": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "GND"
+    },
+    "J12.3": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "GND"
+    },
+    "U35.8": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "U35.7": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "U35.6": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "U35.5": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "5V"
+    },
+    "U35.2": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "59Ом на GND"
+    },
+    "U35.4": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "49Ом на GND"
+    },
+    "U37.6": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "нет, это 5-ти пиновый корпус"
+    },
+    "U36.6": {
+      "Net": "",
+      "Status": "draft",
+      "Note": "нет, это 5-ти пиновый корпус"
+    }
+  },
+  "archived_connections_excluded": [
+    {
+      "Id": "c5d37dc6521a4534aec0f95cbc59f304",
+      "From": {
+        "Component": "U5",
+        "Pin": "29",
+        "Key": "U5.29"
+      },
+      "To": {
+        "Component": "U1",
+        "Pin": "H1",
+        "Key": "U1.H1"
+      },
+      "Net": "",
+      "Status": "confirmed",
+      "Note": ""
+    },
+    {
+      "Id": "67c97f82157042c1af03e6db4d50b264",
+      "From": {
+        "Component": "U5",
+        "Pin": "32",
+        "Key": "U5.32"
+      },
+      "To": {
+        "Component": "U7",
+        "Pin": "14",
+        "Key": "U7.14"
+      },
+      "Net": "",
+      "Status": "confirmed",
+      "Note": ""
+    },
+    {
+      "Id": "f9a74bba6d9144d39ad261d4a17e899a",
+      "From": {
+        "Component": "U5",
+        "Pin": "30",
+        "Key": "U5.30"
+      },
+      "To": {
+        "Component": "U7",
+        "Pin": "12",
+        "Key": "U7.12"
+      },
+      "Net": "",
+      "Status": "confirmed",
+      "Note": ""
+    }
+  ]
+}

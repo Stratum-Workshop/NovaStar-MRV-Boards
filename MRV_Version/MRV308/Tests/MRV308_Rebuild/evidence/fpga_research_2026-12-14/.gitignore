@@ -1,0 +1,13 @@
+/*
+!/.gitignore
+!/README.md
+!/verify_cpu_fix.py
+!/run_experiment.ps1
+!/cpu_fix_verified_1215.json
+!/cpu_fix_verified_1215.log
+!/test_*.log
+!/hardware_vendor_direct_182536/
+!/hardware_vendor_direct_105537/
+!/hardware_vendor_direct_104211/
+!/direct_cpu_final_1215/
+!/vendor_converter/

@@ -1,0 +1,15 @@
+# Frozen final build: preserve input snapshots and reports, omit tool databases.
+*/routed.dump
+*/console.txt
+*/mrv308_rebuild_top_slack.rpt
+*/slack_setup_400.rpt
+*/slack_hold_100.rpt
+*/org_vs_imp.fsmap
+# This interrupted build is retained only for its completed model check.
+/20261215_105350_cpu_hostname_fixed_1215/*
+!/20261215_105350_cpu_hostname_fixed_1215/mrv_soc.v
+!/20261215_105350_cpu_hostname_fixed_1215/rv32_core.v
+!/20261215_105350_cpu_hostname_fixed_1215/tb_soc_resumed.log
+# The old bitstream is the paired fixture for the direct-loader regressions.
+/20261214_145940_test_run_1214/*
+!/20261214_145940_test_run_1214/mrv308_rebuild.bit

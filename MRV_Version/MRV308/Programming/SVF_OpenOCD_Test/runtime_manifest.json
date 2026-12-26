@@ -1,0 +1,26 @@
+{
+  "tool": "isolated xPack OpenOCD + Altera D2XX bridge",
+  "version": "0.12.0+dev-01850-geb6f2745b-dirty",
+  "files": [
+    {
+      "path": "bin/libftdi1.dll",
+      "bytes": 241293,
+      "sha256": "102cec9fc044317f984280d416cfbed167302e47cd7657345affd3c49fe2c5b8"
+    },
+    {
+      "path": "bin/libusb-1.0.dll",
+      "bytes": 223695,
+      "sha256": "09c23e0242aac0b221172474f8322efc3aa036b651b50b746e308a70fe42a42c"
+    },
+    {
+      "path": "bin/libusbhost.dll",
+      "bytes": 223695,
+      "sha256": "09c23e0242aac0b221172474f8322efc3aa036b651b50b746e308a70fe42a42c"
+    },
+    {
+      "path": "bin/openocd.exe",
+      "bytes": 4294670,
+      "sha256": "0aa3936470f75969138b0ad72ea1496dd5324c59a771b7a7ddf132ff1f10f09e"
+    }
+  ]
+}

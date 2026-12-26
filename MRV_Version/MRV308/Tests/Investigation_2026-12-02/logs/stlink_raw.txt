@@ -1,0 +1,33 @@
+{'t': 1796239489.3657992, 'label': 'VERSION', 'hex': '294783044837'}
+{'t': 1796239489.3667958, 'label': 'MODE', 'hex': '0100'}
+{'t': 1796239489.3667958, 'label': 'VOLTAGE_RAW', 'hex': '0e060000e1070000'}
+{'t': 1796239491.3726008, 'label': 'NRST_LOW', 'hex': '8000'}
+{'t': 1796239491.480455, 'label': 'ENTER_SWD', 'hex': '0900'}
+{'t': 1796239491.4814546, 'label': 'NRST_RELEASE', 'hex': '8000'}
+NONJSON b',0],"falls":[0,4899370,0,8269437,3344,435,481,6306393,0,0,0],"min_edge_us":[0,4,0,4,4,4,4,4,0,0,0],"max_edge_us":[0,3425,0,3337,2994978,136,2994857,9293,0,0,0]}'
+
+PORT COM24 INFO {'kind': 'info', 'version': '2.0-20261202', 'storage': 'RAM', 'pins': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 28], 'mode': 'INPUT_NO_PULL', 'sys_hz': 125000000, 'gpio_oe': 0, 'commands': '? s c RATE COUNT a'}
+
+Traceback (most recent call last):
+{'kind': 'status', 't_us': 167006715, 'elapsed_us': 1000004, 'polls': 239391, 'levels_mask': 703, 'gpio_oe': 0, 'rises': [0, 19594, 0, 29801, 0, 0, 0, 46432, 0, 0, 0], 'falls': [0, 19594, 0, 29801, 0, 0, 0, 46431, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0], 'max_edge_us': [0, 367, 0, 123, 0, 0, 0, 67, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 168008196, 'elapsed_us': 1000001, 'polls': 241013, 'levels_mask': 575, 'gpio_oe': 0, 'rises': [0, 17107, 0, 29617, 64, 0, 2, 47990, 0, 0, 0], 'falls': [0, 17107, 0, 29617, 64, 0, 2, 47990, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 4, 0, 6, 4, 0, 0, 0], 'max_edge_us': [0, 3326, 0, 3321, 79, 0, 3248, 3321, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 169009591, 'elapsed_us': 1000000, 'polls': 239200, 'levels_mask': 575, 'gpio_oe': 0, 'rises': [0, 18018, 0, 31124, 0, 0, 3, 48045, 0, 0, 0], 'falls': [0, 18018, 0, 31124, 0, 0, 3, 48045, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 0, 0, 5, 4, 0, 0, 0], 'max_edge_us': [0, 557, 0, 257, 0, 0, 233074, 118, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 170011136, 'elapsed_us': 1000002, 'polls': 239074, 'levels_mask': 565, 'gpio_oe': 0, 'rises': [0, 19749, 0, 30279, 0, 0, 0, 46164, 0, 0, 0], 'falls': [0, 19750, 0, 30280, 0, 0, 0, 46164, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0], 'max_edge_us': [0, 451, 0, 124, 0, 0, 0, 67, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 171012638, 'elapsed_us': 1000001, 'polls': 241014, 'levels_mask': 703, 'gpio_oe': 0, 'rises': [0, 17411, 0, 27287, 65, 0, 1, 49017, 0, 0, 0], 'falls': [0, 17411, 0, 27287, 65, 0, 1, 49016, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 7, 0, 3255, 4, 0, 0, 0], 'max_edge_us': [0, 3490, 0, 3332, 79, 0, 3255, 3319, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 172014143, 'elapsed_us': 1000001, 'polls': 238415, 'levels_mask': 573, 'gpio_oe': 0, 'rises': [0, 16892, 0, 27386, 0, 0, 1, 52764, 0, 0, 0], 'falls': [0, 16893, 0, 27386, 0, 0, 1, 52764, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 0, 0, 6, 4, 0, 0, 0], 'max_edge_us': [0, 418, 0, 181, 0, 0, 6, 118, 0, 0, 0]}
+
+{'kind': 'status', 't_us': 173015566, 'elapsed_us': 1000002, 'polls': 234855, 'levels_mask': 575, 'gpio_oe': 0, 'rises': [0, 21010, 0, 33314, 0, 0, 4, 48933, 0, 0, 0], 'falls': [0, 21010, 0, 33314, 0, 0, 4, 48933, 0, 0, 0], 'min_edge_us': [0, 4, 0, 4, 0, 0, 5, 4, 0, 0, 0], 'max_edge_us': [0, 401, 0, 193, 0, 0, 234765, 125, 0, 0, 0]}
+
+
+  File "E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\tools\stlink_readonly.py", line 49, in <module>
+    record('DP_IDCODE',s.command([0xf2,0x45,0xff,0xff,0,0],8))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\tools\stlink_readonly.py", line 31, in command
+    if r or num.value!=n:raise RuntimeError(('USB read',r,num.value))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('USB read', 0, 2)

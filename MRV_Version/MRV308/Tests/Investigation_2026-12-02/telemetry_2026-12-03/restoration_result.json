@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-03T11:17:10.223698+00:00",
+  "pico_version": "bridge-4.0",
+  "fpga_image_unchanged": true,
+  "ip": "192.168.1.60",
+  "mcu": "halted at reset handler; NRST high",
+  "phy2": {
+    "tx_d08_11": "0109",
+    "rx_d08_15": "0011"
+  },
+  "phy3": {
+    "tx_d08_11": "0109",
+    "rx_d08_15": "0011"
+  },
+  "udp_final_15_of_15": true,
+  "adc_writable_configuration_restored": true,
+  "flash_programming_performed": false,
+  "usb_restore": "picotool access failed in warm BOOTSEL; user replugged Pico USB with BOOTSEL held; RAM bridge load and functional restoration then succeeded"
+}

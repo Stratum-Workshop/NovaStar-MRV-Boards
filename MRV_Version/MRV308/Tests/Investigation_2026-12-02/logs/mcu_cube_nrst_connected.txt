@@ -1,0 +1,10 @@
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.19.0                  
+      -------------------------------------------------------------------
+
+ST-LINK SN  : 1C100E11A218303030303032
+ST-LINK FW  : V2J37S7
+Board       : --
+Voltage     : 3.16V
+Error: Unable to get core ID
+Error: No STM32 target found! If your product embeds Debug Authentication, please perform a discovery using Debug Authentication

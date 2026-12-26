@@ -1,0 +1,4 @@
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module rv32_core declared here: ..\rtl\rv32_core.v:25
+PASS

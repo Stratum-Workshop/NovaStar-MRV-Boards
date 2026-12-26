@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-03",
+  "physical_link_confirmed": true,
+  "ip_dhcp_packet_exchange_tested": false,
+  "port_assignment_is_inferred_from_user_cable_position": true,
+  "baseline_verification_notes": [
+    "REPORT_RU.md was independently converted to CRLF; text identical to previous archive; current file preserved."
+  ],
+  "phys": [
+    {
+      "address": 2,
+      "phy_id": "0x001cc916",
+      "link_up": true,
+      "autoneg_complete": true,
+      "gigabit_full_duplex_agreement": true,
+      "local_receiver_ok": true,
+      "remote_receiver_ok": true,
+      "master": true,
+      "idle_errors_at_read": 0,
+      "registers": {
+        "0": "0x1040",
+        "1": "0x79ad",
+        "2": "0x001c",
+        "3": "0xc916",
+        "4": "0x01e1",
+        "5": "0xcde1",
+        "6": "0x006d",
+        "9": "0x0200",
+        "10": "0x7800",
+        "15": "0x2000",
+        "17": "0x0000",
+        "26": "0x382e",
+        "31": "0x0a42"
+      }
+    },
+    {
+      "address": 3,
+      "phy_id": "0x001cc916",
+      "link_up": false,
+      "autoneg_complete": false,
+      "gigabit_full_duplex_agreement": false,
+      "local_receiver_ok": false,
+      "remote_receiver_ok": false,
+      "master": false,
+      "idle_errors_at_read": 0,
+      "registers": {
+        "0": "0x1040",
+        "1": "0x7989",
+        "2": "0x001c",
+        "3": "0xc916",
+        "4": "0x01e1",
+        "5": "0x0000",
+        "6": "0x0064",
+        "9": "0x0200",
+        "10": "0x0000",
+        "15": "0x2000",
+        "17": "0x0000",
+        "26": "0x1002",
+        "31": "0x0a42"
+      }
+    }
+  ],
+  "test_cleanup": {
+    "kind": "mdio_finished",
+    "transactions_ok": true,
+    "watchdogs_frozen": true,
+    "halted_for_test": true,
+    "gpio_restored": true,
+    "core_running": true,
+    "debug_restored": true,
+    "cleanup_ok": true,
+    "elapsed_ms": 7791
+  },
+  "packet_capture_limitation": "Windows Access Denied (5) when starting PktMon; no packet trace was acquired.",
+  "address_0_note": "Special address-0 response; not counted as a third PHY. MCU firmware targets 2 and 3."
+}

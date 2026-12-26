@@ -1,0 +1,1 @@
+PASS: ordinary CPU autoboot, zero traps/restarts, hostname and MAC; exact JTAG trace and build provenance; current firmware 24 KiB RAM roundtrip and prior diagnostic EBR initialization verified.

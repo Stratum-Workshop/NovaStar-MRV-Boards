@@ -1,0 +1,19 @@
+{
+  "all_checks_passed": true,
+  "idcode_checks": 32,
+  "bypass_pattern_checks": 16,
+  "svf_commands": 4553,
+  "sram_rows_programmed": 1125,
+  "sram_rows_compared": 1125,
+  "before_and_after_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+  "sram_dump_bytes": 334125,
+  "done": true,
+  "complete_cycle_seconds": 66.625,
+  "pico_ram_uf2_blocks": 422,
+  "pico_ram_address_min": "0x20000000",
+  "pico_ram_address_max_block": "0x2001a500",
+  "pico_flash_backup_bytes": 16777216,
+  "pico_flash_backup_sha256": "a2be386ddc872f4a349e1c3105cf6a646ea85a49ea093ef7863a6ad8cc3ffc6a",
+  "flash_window_2MiB_chunks_identical": false,
+  "flash_note": "picotool saved its 16 MiB address window; this alone does not establish physical Flash capacity"
+}

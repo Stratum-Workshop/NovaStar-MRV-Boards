@@ -1,0 +1,188 @@
+﻿{
+    "started_utc":  "2026-12-15T18:25:36.7830931+00:00",
+    "variant":  "vendor_direct",
+    "khz":  500,
+    "check":  {
+                  "configuration_rows":  1125,
+                  "readback_rows":  1125,
+                  "ebr_blocks":  20,
+                  "ebr_words":  2560,
+                  "ebr_word_bits":  72,
+                  "bit_sha256":  "424f7df1e21d7dbeb4b06f15ac327398e4fa1e2087120f6f766b337f91eeeb06",
+                  "svf_sha256":  "86e0229b5b38e42d52af1cd0550dc5733c355f1d3f243b32febec70d62303792",
+                  "id_label_fixes":  1,
+                  "profile":  "clean"
+              },
+    "persistent_writes":  false,
+    "executed":  9747,
+    "done":  true,
+    "factory_restored":  true,
+    "bridge":  {
+                   "kind":  "rebuild_bridge",
+                   "version":  "rebuild-6.2",
+                   "storage":  "Flash",
+                   "halted":  false,
+                   "nrst_low":  false,
+                   "refused":  0,
+                   "fpga_cs":  "PA4 via SWD GPIOA_BOP",
+                   "target_memory_write_supported":  false,
+                   "jtag_pins":  {
+                                     "tdo":  18,
+                                     "tck":  19,
+                                     "tms":  20,
+                                     "tdi":  21
+                                 },
+                   "jtag_max_bits":  4096,
+                   "jtag_pause_end":  true,
+                   "power_gpio":  14,
+                   "power_active_high":  true
+               },
+    "status":  "002341a0",
+    "identity":  {
+                     "kind":  "fpga_read",
+                     "addr":  "0000",
+                     "ok":  true,
+                     "hex":  "4d5242316b2184996b218499"
+                 },
+    "cpu_restarts_before":  {
+                                "kind":  "fpga_read",
+                                "addr":  "002c",
+                                "ok":  true,
+                                "hex":  "00000000"
+                            },
+    "cpu_restarts_after":  {
+                               "kind":  "fpga_read",
+                               "addr":  "002c",
+                               "ok":  true,
+                               "hex":  "00000000"
+                           },
+    "hostname":  {
+                     "kind":  "fpga_read",
+                     "addr":  "0108",
+                     "ok":  true,
+                     "hex":  "4d52563330385f52656275696c64000000000000000000000000000000000000"
+                 },
+    "cpu_gate_passed":  true,
+    "phy_clock":  {
+                      "kind":  "phy_access",
+                      "phy":  2,
+                      "page":  "0a43",
+                      "reg":  25,
+                      "write":  false,
+                      "before":  "0023",
+                      "after":  "0023",
+                      "success":  true
+                  },
+    "phy_before":  {
+                       "rx":  {
+                                  "kind":  "phy_access",
+                                  "phy":  2,
+                                  "page":  "0d08",
+                                  "reg":  21,
+                                  "write":  false,
+                                  "before":  "0011",
+                                  "after":  "0011",
+                                  "success":  true
+                              },
+                       "tx":  {
+                                  "kind":  "phy_access",
+                                  "phy":  2,
+                                  "page":  "0d08",
+                                  "reg":  17,
+                                  "write":  false,
+                                  "before":  "0009",
+                                  "after":  "0009",
+                                  "success":  true
+                              }
+                   },
+    "phy_prepare_tx":  {
+                           "kind":  "phy_access",
+                           "phy":  2,
+                           "page":  "0d08",
+                           "reg":  17,
+                           "write":  true,
+                           "before":  "0009",
+                           "after":  "0109",
+                           "success":  true
+                       },
+    "phy_tx_delay":  {
+                         "kind":  "phy_access",
+                         "phy":  2,
+                         "page":  "0d08",
+                         "reg":  17,
+                         "write":  false,
+                         "before":  "0109",
+                         "after":  "0109",
+                         "success":  true
+                     },
+    "phy_rx_delay":  {
+                         "kind":  "phy_access",
+                         "phy":  2,
+                         "page":  "0d08",
+                         "reg":  21,
+                         "write":  false,
+                         "before":  "0011",
+                         "after":  "0011",
+                         "success":  true
+                     },
+    "phy_mode_matched":  true,
+    "phy_link":  {
+                     "kind":  "phy_access",
+                     "phy":  2,
+                     "page":  "0a43",
+                     "reg":  26,
+                     "write":  false,
+                     "before":  "302c",
+                     "after":  "302c",
+                     "success":  true
+                 },
+    "mac_before":  {
+                       "kind":  "fpga_read",
+                       "addr":  "0100",
+                       "ok":  true,
+                       "hex":  "024d52560308"
+                   },
+    "mac_roundtrip":  {
+                          "kind":  "fpga_read",
+                          "addr":  "0100",
+                          "ok":  true,
+                          "hex":  "02aa12345678"
+                      },
+    "mac_restored":  {
+                         "kind":  "fpga_read",
+                         "addr":  "0100",
+                         "ok":  true,
+                         "hex":  "024d52560308"
+                     },
+    "release":  {
+                    "kind":  "released",
+                    "debug_cleared":  true,
+                    "note":  "factory firmware boots and reconfigures the FPGA from Flash"
+                },
+    "final_bridge":  {
+                         "kind":  "rebuild_bridge",
+                         "version":  "rebuild-6.2",
+                         "storage":  "Flash",
+                         "halted":  false,
+                         "nrst_low":  false,
+                         "refused":  0,
+                         "fpga_cs":  "PA4 via SWD GPIOA_BOP",
+                         "target_memory_write_supported":  false,
+                         "jtag_pins":  {
+                                           "tdo":  18,
+                                           "tck":  19,
+                                           "tms":  20,
+                                           "tdi":  21
+                                       },
+                         "jtag_max_bits":  4096,
+                         "jtag_pause_end":  true,
+                         "power_gpio":  14,
+                         "power_active_high":  true
+                     },
+    "final_power":  {
+                        "kind":  "board_power",
+                        "gpio":  14,
+                        "active_high":  true,
+                        "on":  true
+                    }
+}

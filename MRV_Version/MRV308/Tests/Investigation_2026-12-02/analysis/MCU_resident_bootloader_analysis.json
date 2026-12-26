@@ -1,0 +1,62 @@
+{
+  "method": "Static disassembly of directly read resident bootloader; checksum reproduced against saved internal and external Flash. Copy/erase paths were NOT executed as tests.",
+  "code_and_padding": "0x08000000..0x08000BFF",
+  "application_package_header": "0x08000C00..0x08000CFF",
+  "application_vectors": "0x08000D00",
+  "saved_prefix_note": "MCU_resident_bootloader_08000000_0D00.bin includes the loader code/padding AND the 256-byte application package header.",
+  "internal_package": {
+    "package_start_offset": "0xc00",
+    "header_bytes": 256,
+    "application_bytes": 24452,
+    "package_bytes": 24708,
+    "package_end_inclusive_offset": "0x6c83",
+    "checksum_algorithm": "(0x5555 + sum(header_256_bytes + application_payload)) & 0xffff",
+    "checksum_computed": "0xd727",
+    "checksum_stored": "0xd727",
+    "validity_markers": [
+      "0x0f1e2d3c",
+      "0x4b5a6978"
+    ],
+    "bootloader_validation_passes": true,
+    "package_sha256": "2e6ba9e87534ef75ab7d303b2dd498ead317b90ceeefc26e3f48cbc7b0bf1fdf"
+  },
+  "external_package": {
+    "package_start_offset": "0x101000",
+    "header_bytes": 256,
+    "application_bytes": 24452,
+    "package_bytes": 24708,
+    "package_end_inclusive_offset": "0x107083",
+    "checksum_algorithm": "(0x5555 + sum(header_256_bytes + application_payload)) & 0xffff",
+    "checksum_computed": "0xd727",
+    "checksum_stored": "0xd727",
+    "validity_markers": [
+      "0x0f1e2d3c",
+      "0x4b5a6978"
+    ],
+    "bootloader_validation_passes": true,
+    "package_sha256": "2e6ba9e87534ef75ab7d303b2dd498ead317b90ceeefc26e3f48cbc7b0bf1fdf"
+  },
+  "entire_header_and_payload_identical": true,
+  "routine_addresses": {
+    "flash_page_erase": "0x080000AC",
+    "flash_word_program": "0x08000110",
+    "cleanup_and_jump_to_application_reset_vector": "0x0800016C",
+    "copy_internal_package_to_external_flash": "0x080001E0",
+    "copy_external_package_to_internal_flash": "0x08000314",
+    "select_boot_and_recovery_path": "0x08000470",
+    "validate_internal_package": "0x080004C4",
+    "validate_external_package": "0x08000560",
+    "spi_flash_read": "0x08000934",
+    "loader_main": "0x08000B24"
+  },
+  "recovery_copy_ranges_from_code": {
+    "external_to_internal": "Erases 1KiB pages 0x08000C00..0x0800FC00, copies package from external 0x101000 to internal 0x08000C00, writes markers at 0x0800F800 and 0x0800FFFC, checksum word at 0x0800F804.",
+    "internal_to_external": "Erases external 64KiB sector at 0x100000, copies package from internal 0x08000C00 to external 0x101000, writes marker/checksum at 0x100000 and marker at 0x10FFFC."
+  },
+  "boot_decision_from_disassembly": {
+    "software_reset_flag_set": "RCU_RSTSCK bit28 (SWRSTF): clear reset flags; if external is valid, copy external to internal; otherwise if internal is valid, copy internal to external; otherwise fail.",
+    "software_reset_flag_clear": "If both copies are valid, jump without a copy. If only one is valid, repair the other. If both are invalid, fail.",
+    "failure": "Loader main delays, sets FAULTMASK and requests software reset with AIRCR=0x05FA0004."
+  },
+  "limitations": "Copy behavior is inferred from machine code and address/command constants. No destructive bootloader recovery path or modified firmware was tested."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "Status": "OK",
+    "Class": "USB",
+    "FriendlyName": "Altera USB-Blaster",
+    "InstanceId": "USB\\VID_09FB&PID_6001\\C0BFA6D7"
+  },
+  {
+    "Status": "OK",
+    "Class": "USB",
+    "FriendlyName": "Составное USB устройство",
+    "InstanceId": "USB\\VID_2E8A&PID_000A\\EEEEEEEEEEEEEEEE"
+  },
+  {
+    "Status": "OK",
+    "Class": "Ports",
+    "FriendlyName": "Устройство с последовательным интерфейсом USB (COM24)",
+    "InstanceId": "USB\\VID_2E8A&PID_000A&MI_00\\7&16E2A89C&0&0000"
+  },
+  {
+    "Status": "OK",
+    "Class": "USBDevice",
+    "FriendlyName": "Reset",
+    "InstanceId": "USB\\VID_2E8A&PID_000A&MI_02\\7&16E2A89C&0&0002"
+  },
+  {
+    "Status": "OK",
+    "Class": "USBDevice",
+    "FriendlyName": "STM32 STLink",
+    "InstanceId": "USB\\VID_0483&PID_3748\\6&1BD84935&1&3"
+  }
+]

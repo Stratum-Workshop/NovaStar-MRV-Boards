@@ -1,0 +1,87 @@
+{
+  "qualification": "direct wiring; GD32 halted; original JTAG timing",
+  "runs": [
+    {
+      "name": "direct_halted_readback_1",
+      "register_pairs": 512,
+      "bypass_bits": 1048576,
+      "readback_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+      "pause": false
+    },
+    {
+      "name": "installed_cycle_1",
+      "register_pairs": 1024,
+      "bypass_bits": 1048576,
+      "readback_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+      "pause": true
+    },
+    {
+      "name": "installed_cycle_2",
+      "register_pairs": 1536,
+      "bypass_bits": 1572864,
+      "readback_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+      "pause": false
+    },
+    {
+      "name": "installed_cycle_3",
+      "register_pairs": 2048,
+      "bypass_bits": 2097152,
+      "readback_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+      "pause": true
+    }
+  ],
+  "register_pairs": 5120,
+  "register_failures": 0,
+  "bypass_bits": 5767168,
+  "bypass_bit_errors": 0,
+  "complete_readbacks": 4,
+  "readback_bits": 10692000,
+  "installed_relay_cycles": 3,
+  "running_comparison": {
+    "baseline_running": {
+      "pairs": 512,
+      "failing_pairs": 285
+    },
+    "direct_running": {
+      "pairs": 512,
+      "failing_pairs": 10
+    }
+  },
+  "final_state": {
+    "utc": "2026-12-14T14:53:46.568842+00:00",
+    "bridge": {
+      "kind": "rebuild_bridge",
+      "version": "rebuild-6.2",
+      "storage": "Flash",
+      "halted": false,
+      "nrst_low": false,
+      "refused": 0,
+      "fpga_cs": "PA4 via SWD GPIOA_BOP",
+      "target_memory_write_supported": false,
+      "jtag_pins": {
+        "tdo": 18,
+        "tck": 19,
+        "tms": 20,
+        "tdi": 21
+      },
+      "jtag_max_bits": 4096,
+      "jtag_pause_end": true,
+      "power_gpio": 14,
+      "power_active_high": true
+    },
+    "power": {
+      "kind": "board_power",
+      "gpio": 14,
+      "active_high": true,
+      "on": true
+    },
+    "jtag": {
+      "kind": "jtag_pins",
+      "enabled": false,
+      "tdo": 1,
+      "tck": 1,
+      "tms": 1,
+      "tdi": 1
+    }
+  }
+}

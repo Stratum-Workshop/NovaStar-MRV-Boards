@@ -1,0 +1,19 @@
+{
+  "backend": "explicit_byte9",
+  "code_words": 6144,
+  "code_ebr": 24,
+  "window_ebr": 4,
+  "source_sha256": "d897f5446c24c16d08bf201e389729756578f66744802e55e05fe4fcb9529362",
+  "output_sha256": "d191ef4598bdb2de5d690971d0cda48aa7a60fcf52d7310ad467e7ef558e2510",
+  "generator_sha256": "343eb6db5f1317295cf44865def8951c8cb39f07dc169b1a605817f55d648cb5",
+  "firmware": {
+    "fw_lane0.hex": "218f2285b2569c6e1a2c7727501ce76aa9b4f545af1944467dc09ca2ceeb1893",
+    "fw_lane1.hex": "b0e4872af4dfdfbb5df243eee64e6a2373fd7906ddd1e7ad6538eea66cdeadf8",
+    "fw_lane2.hex": "e7dbe9ac5250fe6e2b32c00bbd42d2b6cb73dfa6aa77eb7684f512aa0b888800",
+    "fw_lane3.hex": "5368b3fb64c43cdd4afda82fc7f9c8951cbb8633ec91d6d98f0dca0bf957700f",
+    "fw_lane0b.hex": "0aff187856cac62137b61ee32f5108f5c4c3fad439cdef78cfc48d783aa8ed24",
+    "fw_lane1b.hex": "a3a82ca5e7e636f1f7f037978563d88dd51fce7d0c8408318e74cd3c9f9868bf",
+    "fw_lane2b.hex": "a52ab5165da6159c346f4a0f3592d8ee46012de58ed5309a04e3e19befaf24ce",
+    "fw_lane3b.hex": "4a8dd866683bff42b46212023882cc327b0ddfc6c53e56e23e244aae15e1ce1d"
+  }
+}

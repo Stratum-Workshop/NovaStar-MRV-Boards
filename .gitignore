@@ -1,0 +1,84 @@
+# Local applications and toolchains; retain their setup instructions.
+/Apps/HQFPGA/build/
+/Apps/HQFPGA/doc/
+/Apps/HQFPGA/driver/
+/Apps/HQFPGA/samples/
+/Apps/HQFPGA/hqfpga.log
+/Apps/Toolchains/
+/Apps/FPGA-Connection-Workbench-v4/
+/Apps/local.paths.ps1
+
+# Archives and private recovery material already present on this machine.
+*.zip
+*.7z
+*.rar
+/MRV_Version/*/Tests/Archive/
+/MRV_Version/*/Programming/Backups/
+/MRV_Version/*/Tests/Pin_Control_Test/backup/
+**/pico_flash*.bin
+**/pico_original_flash*.bin
+
+# Generated builds. Do not ignore build/ itself: it contains source scripts,
+# pin constraints, SDC timing constraints and EBR generators.
+**/build/out/
+**/fw/build/
+**/fpga_fw/build/
+**/pico_bridge6/build/
+**/pico_bridge6/build_flash/
+**/pico_jtag/build/
+**/pico_jtag/build_src/
+**/pico/build/
+**/pico_telemetry/build/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/build.ninja
+**/.ninja_*
+**/compile_commands.json
+**/build/web_preview.html
+**/tb/*.log
+**/fw/test/*.log
+**/fpga_fw/test/*.log
+**/host/direct_result.json
+**/SVF_OpenOCD_Test/last_run.log
+**/test-results/
+
+# Compiled executables, SDK libraries and temporary simulation output.
+*.exe
+*.dll
+*.sys
+*.cat
+*.o
+*.obj
+*.a
+*.lib
+*.elf
+*.uf2
+*.pdb
+*.ilk
+*.vvp
+*.vcd
+*.fst
+*.dump
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# Local session state and editor files.
+*.bak
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+
+# Keep .hex/.bit/.svf available: some are immutable verification fixtures.
+# Frozen evidence and fixture directories have their own selective rules.

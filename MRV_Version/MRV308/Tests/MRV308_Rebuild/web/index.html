@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRV308_Rebuild</title>
+<link rel="icon" href="data:,">
+<!-- MRV308_Rebuild web UI (WEB-01..06). Self-contained: no external requests.
+     Served gzip from external Flash PART_WEB (0x306000) by the GD32; pack with host/make_web.py.
+     API contract: docs/03 §5. One request in flight per browser (WEB-04). -->
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1d2430;--mut:#5d6878;--line:#dde2e9;--acc:#2a62c9;--ok:#1b7f3b;--warn:#a86400;--bad:#b42318;--na:#6b7280;--bar:#cfe0ff}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1c2128;--fg:#e4e8ee;--mut:#97a3b4;--line:#2d343e;--acc:#7aa7ff;--ok:#4cc27a;--warn:#e0a03a;--bad:#ff7a6e;--na:#8b95a5;--bar:#2b4a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:.5em 1em;align-items:center;padding:.6em 1em;background:var(--card);border-bottom:1px solid var(--line)}
+header h1{font-size:1.1em;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:.25em;padding:.5em 1em 0}
+nav a{padding:.4em .9em;border-radius:6px 6px 0 0;color:var(--mut);text-decoration:none;border:1px solid transparent;border-bottom:0}
+nav a.on{background:var(--card);color:var(--fg);border-color:var(--line)}
+main{padding:0 1em 1em}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:.8em;margin-top:.8em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7em .9em}
+.card h2{font-size:.95em;margin:0 0 .5em;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+table{border-collapse:collapse;width:100%}
+td,th{padding:.22em .4em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:.9em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kv td:first-child{color:var(--mut);width:42%}
+.big{font-size:1.5em;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.mut{color:var(--mut)}.small{font-size:.85em}
+.b{display:inline-block;padding:0 .45em;border-radius:4px;font-size:.85em;border:1px solid currentColor;white-space:nowrap}
+.q-ok{color:var(--ok)}.q-est,.q-uncal,.q-stale,.q-holdover,.q-starting{color:var(--warn)}.q-fault,.q-failed,.q-stale2,.q-down,.q-denied{color:var(--bad)}.q-na,.q-unsynced,.q-idle,.q-none{color:var(--na)}
+.q-running{color:var(--acc)}.q-done,.q-synced{color:var(--ok)}.q-cancelled,.q-interrupted{color:var(--warn)}
+.stale{opacity:.55}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+#banner{margin:.6em 1em 0;padding:.5em .8em;border-radius:6px;border:1px solid var(--warn);color:var(--warn);background:var(--card)}
+form{display:grid;grid-template-columns:auto 1fr;gap:.35em .6em;align-items:center}
+form .full{grid-column:1/3}
+input,select,button{font:inherit;padding:.25em .4em;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+button{cursor:pointer;background:var(--acc);color:#fff;border-color:var(--acc);padding:.3em .9em}
+button.sec{background:transparent;color:var(--acc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:.6em 0}
+canvas{width:100%;height:110px;display:block}
+footer{padding:.5em 1em 1.5em;color:var(--mut);font-size:.85em}
+.msg{min-height:1.4em;margin-top:.4em}
+.scroll{overflow-x:auto}
+#jdet{margin-top:.8em}
+</style>
+</head>
+<body data-sample-age-ms="1000000000" data-job-id="" data-job-state="">
+<header>
+  <h1>MRV308_Rebuild</h1>
+  <span id="hIp" class="mono mut"></span>
+  <span id="hConn" class="b q-na">connecting</span>
+  <span id="hAge" class="b q-na" title="Age of the displayed telemetry sample: board render delay + time since received">sample age –</span>
+  <span id="hUtc" class="mono small mut"></span>
+</header>
+<nav id="nav">
+  <a href="#overview">Overview</a><a href="#network">Network</a><a href="#sensors">Sensors</a><a href="#diagnostics">Diagnostics</a><a href="#journal">Test journal</a>
+</nav>
+<div id="banner" hidden></div>
+<main>
+
+<section id="v-overview">
+<div class="grid">
+  <div class="card"><h2>Device</h2><table class="kv" id="ovDev"></table></div>
+  <div class="card"><h2>Time</h2><div id="ovTime"></div></div>
+  <div class="card"><h2>Traffic (port 1)</h2><div id="ovRate"></div></div>
+  <div class="card"><h2>Current job</h2><div id="ovJob"></div></div>
+  <div class="card"><h2>Health</h2><table class="kv" id="ovHealth"></table></div>
+  <div class="card"><h2>Key sensors</h2><table id="ovSens"></table></div>
+</div>
+</section>
+
+<section id="v-network">
+<div class="grid">
+  <div class="card"><h2>Address</h2><table class="kv" id="nwAddr"></table></div>
+  <div class="card"><h2>DHCP</h2><table class="kv" id="nwDhcp"></table></div>
+  <div class="card"><h2>Link and rates</h2><table class="kv" id="nwLink"></table></div>
+</div>
+<div class="card" style="margin-top:.8em"><h2>Counters (64-bit totals)</h2>
+  <p class="small mut" id="nwBasis"></p>
+  <div class="scroll"><table id="nwCtr"></table></div></div>
+</section>
+
+<section id="v-sensors">
+<div class="card" style="margin-top:.8em"><h2>Analog measurements</h2>
+  <div class="scroll"><table id="snTab"></table></div>
+  <p class="small" id="snWhen"></p>
+  <p class="small mut">Value and raw are blank when the quality is fault or N/A: an acquisition fault is never converted into a value.</p></div>
+<div class="grid">
+  <div class="card"><h2>Not available</h2><table id="snNa"></table></div>
+  <div class="card"><h2>FPGA</h2><table class="kv" id="snFpga"></table></div>
+  <div class="card"><h2>GD32 MCU</h2><table class="kv" id="snMcu"></table></div>
+  <div class="card"><h2>Storage</h2><table class="kv" id="snMem"></table></div>
+</div>
+</section>
+
+<section id="v-diagnostics">
+<div class="grid">
+  <div class="card" style="grid-column:1/-1"><h2>Current job <span class="small mut">(shared by every browser)</span></h2>
+    <div id="dgJob"></div>
+    <canvas id="dgChart" width="900" height="110" aria-label="Throughput per 1 s interval"></canvas>
+    <div class="row"><button id="dgStop" disabled>Stop job</button><span id="dgStopMsg" class="small mut"></span></div>
+  </div>
+  <div class="card"><h2>Ping</h2>
+    <form id="fPing">
+      <label for="pTarget">Target IPv4</label><input id="pTarget" required pattern="\d{1,3}(\.\d{1,3}){3}" placeholder="192.168.1.10">
+      <label for="pCount">Count</label><input id="pCount" type="number" min="1" max="1000" value="10">
+      <label for="pSize">Payload, bytes</label><input id="pSize" type="number" min="0" max="1024" value="56">
+      <label for="pInt">Interval, ms</label><input id="pInt" type="number" min="10" max="60000" value="1000">
+      <label for="pTo">Timeout, ms</label><input id="pTo" type="number" min="1" max="5000" value="1000">
+      <div class="full row"><button type="submit">Start ping</button></div>
+    </form><div class="msg small" id="pMsg"></div></div>
+  <div class="card"><h2>iperf3 client (board connects to a PC)</h2>
+    <form id="fIperf">
+      <label for="iPeer">Server IPv4</label><input id="iPeer" required pattern="\d{1,3}(\.\d{1,3}){3}" placeholder="192.168.1.10">
+      <label for="iPort">Port</label><input id="iPort" type="number" min="1" max="65535" value="5201">
+      <label for="iProto">Protocol</label><select id="iProto"><option value="tcp">TCP</option><option value="udp">UDP</option></select>
+      <label for="iDir">Direction</label><select id="iDir"><option value="send">Board sends (upload)</option><option value="recv">Board receives (-R)</option></select>
+      <label for="iDur">Duration, s</label><input id="iDur" type="number" min="1" max="300" value="10">
+      <label for="iLen">Block length, bytes</label><input id="iLen" type="number" min="1" max="1048576" placeholder="TCP 131072 / UDP 1400">
+      <label for="iRate">Bitrate, Mbit/s</label><input id="iRate" type="number" min="0" max="1000" step="any" placeholder="TCP: 0 = unlimited; UDP: required">
+      <div class="full small mut">1 s interval detail is journaled every 10 s for the whole job; a power cut loses at most the last 10 s.</div>
+      <div class="full row"><button type="submit">Start iperf3</button></div>
+    </form><div class="msg small" id="iMsg"></div></div>
+  <div class="card"><h2>iperf3 server (PC connects to the board)</h2>
+    <p>The board always listens on TCP port 5201. From a PC on the same LAN run:</p>
+    <p class="mono" id="srvCmd">iperf3 -c &lt;board IP&gt;</p>
+    <p class="small mut">Add <span class="mono">-R</span> for board→PC, <span class="mono">-u -b 900M</span> for UDP. The test appears above as an “iperf3 server” job. A second test while one runs is refused with iperf3's access-denied answer.</p></div>
+</div>
+</section>
+
+<section id="v-journal">
+<div class="card" style="margin-top:.8em"><h2>Test journal</h2>
+  <p class="small mut" id="jInfo"></p>
+  <div class="row">
+    <button id="jRefresh">Newest</button><button id="jOlder" class="sec">Load older</button><button id="jAll" class="sec">Load all</button>
+    <span id="jProg" class="small mut"></span>
+  </div>
+  <div class="row">
+    <label>Kind <select id="jfKind"><option value="">any</option></select></label>
+    <label>Result <select id="jfRes"><option value="">any</option></select></label>
+    <label>Peer <input id="jfPeer" size="14" placeholder="contains"></label>
+    <button id="jJson" class="sec">Export JSON</button><button id="jCsv" class="sec">Export CSV</button>
+    <span id="jCount" class="small mut"></span>
+  </div>
+  <div class="scroll"><table id="jTab"></table></div>
+  <div id="jdet"></div>
+</div>
+</section>
+</main>
+<footer>
+  Session <span id="fSid" class="mono">–</span> · FPGA build <span id="fBuild" class="mono">–</span> · MCU firmware <span id="fFw" class="mono">–</span> ·
+  one request in flight per browser; refresh 1 s
+</footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S = {meta:null, id:null, idAt:-1e9, s:null, recvAt:0, ageAtRecv:0, fail:0, view:'overview',
+           ctr:null, ctrPrev:null, ctrAt:0, ctrPrevAt:0, hist:[], histJob:-1, lastIvl:0,
+           jrows:[], jnext:0, jdone:false, jbusy:false, jinfo:null};
+let SID = '';
+try { SID = (document.cookie.match(/(?:^|;\s*)sid=(\d+)/) || [])[1] || ''; } catch (e) {}   /* opaque origins throw */
+$('fSid').textContent = SID || 'none';
+
+/* ---------------------------------------------------------------- request queue
+ * One request in flight per browser (WEB-04): keeps each browser on one keep-alive
+ * connection so five browsers fit the board's six HTTP slots. */
+const queue = []; let inflight = false;
+function req(path, opt) { return new Promise((res, rej) => { queue.push({path, opt, res, rej}); pump(); }); }
+async function pump() {
+  if (inflight || !queue.length) return;
+  inflight = true;
+  const it = queue.shift(), ac = new AbortController(), to = setTimeout(() => ac.abort(), 5000);
+  try {
+    const r = await fetch(it.path, Object.assign({cache: 'no-store', credentials: 'same-origin', signal: ac.signal}, it.opt || {}));
+    const txt = await r.text(); let j = null;
+    try { j = JSON.parse(txt); } catch (e) {}
+    it.res({status: r.status, json: j});
+  } catch (e) { it.rej(e); }
+  finally { clearTimeout(to); inflight = false; pump(); }
+}
+const httpErr = st => Object.assign(new Error('HTTP ' + st), {status: st});
+async function getJ(path) { const r = await req(path); if (r.status !== 200 || !r.json) throw httpErr(r.status); return r.json; }
+
+/* ---------------------------------------------------------------- formatting */
+const nz = v => v !== null && v !== undefined;
+function fmtNum(v, d) { return nz(v) ? Number(v).toLocaleString('en-US', {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}) : '–'; }
+function fmtBps(v) {
+  if (!nz(v)) return '–';
+  const u = [['Gbit/s', 1e9], ['Mbit/s', 1e6], ['kbit/s', 1e3]];
+  for (const [n, f] of u) if (v >= f) return (v / f).toFixed(v / f >= 100 ? 1 : 2) + ' ' + n;
+  return v.toFixed(0) + ' bit/s';
+}
+function fmtBytes(v) {
+  if (!nz(v)) return '–';
+  const u = [['GB', 1e9], ['MB', 1e6], ['kB', 1e3]];
+  for (const [n, f] of u) if (v >= f) return (v / f).toFixed(2) + ' ' + n;
+  return v + ' B';
+}
+function fmtDur(us) {
+  if (!nz(us)) return '–';
+  let s = Math.floor(us / 1e6); const d = Math.floor(s / 86400); s %= 86400;
+  const p = n => String(n).padStart(2, '0');
+  return (d ? d + ' d ' : '') + p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60);
+}
+function fmtSecs(ms) { return nz(ms) ? (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s' : '–'; }
+function tzLabel(m) {
+  const a = Math.abs(m), s = (m < 0 ? '-' : '+') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+  return 'UTC' + s + (m === 180 ? ' (Europe/Moscow)' : '');
+}
+function fmtWall(ms, tz) { return new Date(ms + (tz || 0) * 60000).toISOString().replace('T', ' ').slice(0, 19); }
+function badge(q, text, title) { return '<span class="b q-' + esc(q) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + esc(text || q) + '</span>'; }
+function qBadge(q) { return badge(q, q, S.meta && S.meta.q ? S.meta.q[q] : ''); }
+function kv(rows) { return rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>').join(''); }
+const ipOk = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s) && s.split('.').every(o => +o <= 255);
+function reasonText(c) { const r = S.meta && S.meta.reasons ? S.meta.reasons[String(c)] : null; return r || ('code ' + c); }
+function sampleAge() { return S.s ? S.ageAtRecv + (performance.now() - S.recvAt) : 1e9; }
+
+/* ---------------------------------------------------------------- polling */
+function setConn(state, txt, title) { const e = $('hConn'); e.className = 'b q-' + state; e.textContent = txt; e.title = title || ''; }
+function banner(t) { const b = $('banner'); b.hidden = !t; b.textContent = t || ''; }
+
+async function tick() {
+  const t0 = performance.now(); let delay = 1000;
+  try {
+    if (!S.meta) { S.meta = await getJ('/api/meta'); initMeta(); }
+    onS(await getJ('/api/s'));
+    if (!S.id || performance.now() - S.idAt > 15000 || S.id.net.ip !== S.s.ip) { S.id = await getJ('/api/id'); S.idAt = performance.now(); }
+    if (S.view === 'network') onCtr(await getJ('/api/ctr'));
+    S.fail = 0; setConn('ok', 'live'); banner('');
+  } catch (e) {
+    S.fail++;
+    delay = Math.min(8000, 1000 * 2 ** Math.min(S.fail, 3)) * (0.75 + Math.random() * 0.5);
+    if (e.status === 503) { setConn('stale', 'busy'); banner('The board is serving the maximum number of browser sessions. Retrying in ' + (delay / 1000).toFixed(0) + ' s; the values shown are getting older.'); }
+    else { setConn('fault', 'no data', String(e.message || e)); banner('No answer from the board (' + (e.status ? 'HTTP ' + e.status : (e.name === 'AbortError' ? 'timeout' : 'network error')) + '). Retrying in ' + (delay / 1000).toFixed(0) + ' s.'); }
+  }
+  render();
+  setTimeout(tick, Math.max(50, delay - (performance.now() - t0)));
+}
+
+function onS(j) {
+  S.s = j; S.recvAt = performance.now(); S.ageAtRecv = Math.max(0, (j.now - j.t) / 1000);
+  const jb = j.job;
+  if (jb.id !== S.histJob) { S.histJob = jb.id; S.hist = []; S.lastIvl = 0; }
+  if (jb.ivl_n && jb.ivl_n !== S.lastIvl) { S.lastIvl = jb.ivl_n; S.hist.push(jb.ivl_b * 8); }
+}
+function onCtr(c) {
+  if (S.ctr && c.t !== S.ctr.t) { S.ctrPrev = S.ctr; }
+  S.ctr = c;
+}
+
+/* ---------------------------------------------------------------- views */
+function route() {
+  const v = (location.hash || '#overview').slice(1);
+  S.view = ['overview', 'network', 'sensors', 'diagnostics', 'journal'].includes(v) ? v : 'overview';
+  for (const a of $('nav').children) a.classList.toggle('on', a.getAttribute('href') === '#' + S.view);
+  for (const s of document.querySelectorAll('main>section')) s.classList.toggle('on', s.id === 'v-' + S.view);
+  if (S.view === 'journal' && S.meta && !S.jrows.length && !S.jbusy) jRefresh();
+  render();
+}
+window.addEventListener('hashchange', route);
+
+function render() {
+  if (!S.s || !S.meta) return;
+  const s = S.s, id = S.id;
+  $('hIp').textContent = s.ip + ' (' + s.src + ')';
+  if (id) { $('fBuild').textContent = id.fpga.build; $('fFw').textContent = id.mcu.fw; $('srvCmd').textContent = 'iperf3 -c ' + s.ip; }
+  ({overview: rOverview, network: rNetwork, sensors: rSensors, diagnostics: rDiag, journal: () => {}})[S.view]();
+  rFast();
+}
+
+function linkText(l) {
+  if (l.q !== 'ok') return badge('fault', 'PHY not readable');
+  return l.up ? badge('ok', 'up') + ' ' + l.mbps + ' Mbit/s ' + (l.fdx ? 'full' : 'half') + ' duplex' : badge('down', 'down');
+}
+function timeBlock(t) {
+  const st = t.state, desc = S.meta.time_states[st] || st;
+  const c = t.cnt || [], cntRow = ['NTP replies', c.length ? fmtNum(c[0]) + ' accepted · ' + fmtNum(c[1]) + ' rejected · ' + fmtNum(c[2]) + ' timeouts' +
+    (c[1] ? ' <span class="small mut">(last reject: ' + esc((S.meta.sntp_errors || [])[c[3]] || c[3]) + ')</span>' : '') : '–'];
+  let h = '<div>' + badge(st, st, desc) + ' <span class="small mut">' + esc(desc) + '</span></div>';
+  if (nz(t.utc_us)) {
+    h += '<div class="big mono" id="clkLocal"></div><div class="mono" id="clkUtc"></div>' +
+         '<table class="kv small">' + kv([
+           ['Server', esc(t.server) + ' · stratum ' + t.stratum],
+           ['Last sync', fmtNum(t.age_s) + ' s ago (' + fmtWall(t.utc_us / 1000 - t.age_s * 1000, t.tz_min).slice(11) + ' local)'],
+           ['Uncertainty', '±' + fmtNum(t.unc_us / 1000, 1) + ' ms'],
+           ['Round-trip delay', fmtNum(t.delay_us / 1000, 2) + ' ms'],
+           ['Last correction', fmtNum(t.step_us / 1000, 1) + ' ms'], cntRow]) + '</table>';
+  } else {
+    h += '<div class="big mut">wall time invalid</div><table class="kv small">' + kv([
+      ['Server', t.server === '0.0.0.0' ? '<span class="mut">none (no DHCP option 42, none configured)</span>' : esc(t.server)],
+      ['Uptime', fmtDur(S.s.t)], cntRow]) + '</table>';
+  }
+  return h;
+}
+function rateBlock(r) {
+  const row = (n, v) => '<div class="row" style="margin:.3em 0"><span style="width:2.2em">' + n + '</span><div class="bar" style="flex:1"><i style="width:' +
+    Math.min(100, v / 1e7).toFixed(1) + '%"></i></div><span class="mono" style="width:8.5em;text-align:right">' + fmtBps(v) + '</span></div>';
+  return row('RX', r.rx) + row('TX', r.tx) + '<div class="small mut">' + (r.q !== 'ok' ? qBadge(r.q) + ' ' : '') +
+    esc(S.meta.rate.def) + ', ' + esc(S.meta.rate.interval) + '. Scale: 1 Gbit/s.</div>';
+}
+function kindName(k) { return {ping: 'ping', 'iperf3-server': 'iperf3 server (PC is client)', 'iperf3-client': 'iperf3 client', none: 'none'}[k] || k; }
+function initiator(n) { return n === 0 ? 'PC (iperf3 client)' : !SID ? 'browser session ' + n : String(n) === SID ? 'this browser' : 'another browser (session ' + n + ')'; }
+function jobBlock(j, full) {
+  if (j.kind === 'none') return '<div class="mut">No job has run since boot. Job ids restart at 1 after a reboot; the journal keeps the history.</div>';
+  const run = j.state === 'running' || j.state === 'starting';
+  const el = j.elapsed_ms + (run ? sampleAge() : 0);
+  let prog = 0, ptxt = '';
+  if (j.kind === 'ping') { prog = j.count ? j.sent / j.count : 0; ptxt = j.sent + ' / ' + j.count + ' sent, ' + j.recv + ' received'; }
+  else if (j.time_s) { prog = el / 1000 / j.time_s; ptxt = fmtSecs(el) + ' of ' + j.time_s + ' s'; }
+  const rows = [
+    ['Job', '#' + j.id + ' · ' + esc(kindName(j.kind)) + ' ' + badge(j.state)],
+    ['Endpoints', (j.dir === 'board->peer' ? 'board ' + esc(S.s.ip) + ' → ' + esc(j.peer) : esc(j.peer) + ' → board ' + esc(S.s.ip)) + ' · ' + j.proto.toUpperCase()],
+    ['Progress', ptxt + (run ? '' : ' (' + fmtSecs(j.elapsed_ms) + ')')],
+  ];
+  if (j.kind === 'ping') {
+    rows.push(['RTT min / max', j.recv ? fmtNum(j.rtt_min_us / 1000, 3) + ' / ' + fmtNum(j.rtt_max_us / 1000, 3) + ' ms' : '–']);
+  } else {
+    rows.push(['Payload', fmtBytes(j.bytes) + (j.state === 'done' && j.elapsed_ms ? ' · mean ' + fmtBps(j.bytes * 8 / (j.elapsed_ms / 1000)) : '')]);
+    rows.push(['Last 1 s interval', nz(j.ivl_b) ? fmtBps(j.ivl_b * 8) + ' <span class="small mut">(interval ' + j.ivl_n + ', payload goodput)</span>' : '<span class="mut">no interval yet</span>']);
+    if (!run && nz(j.pk)) rows.push(['Packets / lost / retx', fmtNum(j.pk) + ' / ' + fmtNum(j.lost) + ' / ' + fmtNum(j.retx) + (j.proto === 'udp' ? ' · jitter ' + fmtNum(j.jit_q16 / 65536 / 1000, 3) + ' ms' : '')]);
+  }
+  if (!run) rows.push(['Result', j.state === 'done' ? badge('done') : badge(j.state) + ' ' + esc(reasonText(j.reason))]);
+  if (full) rows.push(['Started by', esc(initiator(j.init))]);
+  return '<table class="kv">' + kv(rows) + '</table>' + (run ? '<div class="bar" style="margin-top:.4em"><i style="width:' + Math.min(100, prog * 100).toFixed(1) + '%"></i></div>' : '');
+}
+function sensRow(key, cols) {
+  const m = S.meta.sens[key], v = S.s.sens[key];
+  if (!m || !v) return '';
+  const [val, raw, q, cal] = v;
+  let vt = nz(val) ? '<span class="mono">' + esc(val) + '</span> ' + esc(m.u) : '<span class="mut">–</span>';
+  if (q === 'na' && m.na) vt = '<span class="mut">N/A: ' + esc(m.na) + '</span>';
+  const r = [esc(m.label), vt, qBadge(q)];
+  if (cols) r.push(nz(raw) ? raw : '–', cal ? '<span title="' + esc(S.meta.cal[cal] || '') + '">' + esc(cal) + '</span>' : '–',
+                  '<span class="mono small">' + esc(m.src) + '</span>', m.avg + '×', fmtNum((S.s.now - S.s.sens.t) / 1000 + (performance.now() - S.recvAt), 0) + ' ms');
+  return '<tr><td>' + r.join('</td><td>') + '</td></tr>';
+}
+
+function rOverview() {
+  const s = S.s, id = S.id;
+  $('ovDev').innerHTML = kv([
+    ['Address', '<span class="mono">' + esc(s.ip) + '</span> (' + esc(s.src) + ')'],
+    ['MAC', id ? '<span class="mono">' + esc(id.mac) + '</span>' : '–'],
+    ['Link', linkText(s.link)],
+    ['Uptime', fmtDur(s.t)],
+    ['FPGA build', id ? '<span class="mono">' + esc(id.fpga.build) + '</span>' : '–'],
+    ['MCU firmware', id ? esc(id.mcu.fw) + ' · reset: ' + esc(id.mcu.reset) : '–']]);
+  $('ovTime').innerHTML = timeBlock(s.time);
+  $('ovRate').innerHTML = rateBlock(s.rate);
+  $('ovJob').innerHTML = jobBlock(s.job, false) + '<div class="small" style="margin-top:.4em"><a href="#diagnostics">Diagnostics →</a></div>';
+  const c = s.fpga.clk, cn = S.meta.clk;
+  $('ovHealth').innerHTML = kv([
+    ['FPGA clocks', (c[0] ? badge('ok', 'PLL locked') : badge('fault', 'PLL unlocked')) + ' ' + (c[2] ? badge('ok', 'RX clock') : badge('fault', 'no RX clock')) +
+      (c[1] || c[3] ? ' ' + badge('stale', 'lost since last read', c[1] ? cn[1] : cn[3]) : '')],
+    ['FPGA slow-path busy', fmtNum(s.fpga.busy, 1) + ' % <span class="small mut" title="' + esc(S.meta.fpga_busy.def) + '">(definition)</span>'],
+    ['GD32 CPU busy', s.mcu.busy + ' % <span class="small mut" title="' + esc(S.meta.mcu_busy.def) + '">(definition)</span>'],
+    ['GD32 stack free (min)', fmtNum(s.mcu.stack) + ' B']]);
+  $('ovSens').innerHTML = '<tr><th>Measurement</th><th>Value</th><th>Quality</th></tr>' + ['vdda', 'tmcu', 'pa2', 'vin'].map(k => sensRow(k, false)).join('');
+}
+
+function rNetwork() {
+  const s = S.s, id = S.id;
+  if (id) {
+    const n = id.net, d = n.dhcp;
+    $('nwAddr').innerHTML = kv([
+      ['IPv4', '<span class="mono">' + esc(n.ip) + '</span>'], ['Mask', esc(n.mask)], ['Gateway', esc(n.gw)],
+      ['Source', esc(n.src)], ['Hostname (option 12)', esc(n.hostname)], ['MAC', '<span class="mono">' + esc(id.mac) + '</span>'],
+      ['NTP server (configured)', n.ntp_cfg ? esc(n.ntp_cfg) : '<span class="mut">none: DHCP option 42 is used</span>']]);
+    $('nwDhcp').innerHTML = kv([
+      ['State', esc(S.meta.dhcp_states[d.state] || d.state)], ['Server', esc(d.server)],
+      ['Lease', fmtDur(d.lease * 1e6)], ['Lease left', fmtDur(d.left * 1e6)], ['DNS', esc(d.dns)], ['NTP (option 42)', esc(d.ntp)]]);
+  }
+  $('nwLink').innerHTML = kv([
+    ['Port 1 (PHY U6, MDIO ' + (id ? id.net.phy_addr : 2) + ')', linkText(s.link)],
+    ['PHY status register', id ? '<span class="mono">0x' + id.net.phy_raw.toString(16).padStart(4, '0') + '</span>' : '–'],
+    ['RX rate', fmtBps(s.rate.rx)], ['TX rate', fmtBps(s.rate.tx)],
+    ['Rate definition', '<span class="small">' + esc(S.meta.rate.def) + ', ' + esc(S.meta.rate.interval) + '</span>'],
+    ['Port 2', '<span class="mut">N/A: not used by this build (PHY1 held idle)</span>']]);
+  $('nwBasis').textContent = 'Byte counters: ' + S.meta.ctr.basis + '. ' + S.meta.ctr.width + '. Rates are computed in this browser from successive counter samples.';
+  if (S.ctr) {
+    const c = S.ctr, p = S.ctrPrev, dt = p ? (c.t - p.t) / 1e6 : 0;
+    let h = '<tr><th>Counter</th><th class="n">Total</th><th class="n">per s</th></tr>';
+    for (const k of Object.keys(c)) {
+      if (k === 't' || k === 'disc' || k === 'byte_basis') continue;
+      const rate = p && dt > 0 && !c.disc ? (c[k] - p[k]) / dt : null;
+      h += '<tr><td class="mono">' + esc(k) + '</td><td class="n mono">' + fmtNum(c[k]) + '</td><td class="n mono">' + (nz(rate) ? fmtNum(rate, rate < 10 ? 1 : 0) : '–') + '</td></tr>';
+    }
+    if (c.disc) h += '<tr><td colspan="3">' + badge('stale', 'discontinuity') + ' the board polled its counters after a gap > 10 s; this interval is not trusted.</td></tr>';
+    $('nwCtr').innerHTML = h;
+  }
+}
+
+function calText(c) {
+  if (!c) return '';
+  if (!c.version) return ' Calibration record: none (VDDA estimated, board input N/A, temperature typical formula).';
+  const parts = [];
+  if (c.flags & 1) parts.push('VDDA');
+  if (c.flags & 2) parts.push('board input from ' + c.pa2_points + ' meter points (max residual ' + c.pa2_resid_mv + ' mV)');
+  if (c.flags & 4) parts.push('GD32 temperature offset');
+  return ' Calibration record v' + c.version + (c.saved_utc_s ? ', saved ' + fmtWall(c.saved_utc_s * 1000, 0) + ' UTC' : ', saved without valid wall time') +
+    ': ' + (parts.join('; ') || 'nothing calibrated') + (c.note ? ' (' + c.note + ')' : '') + '.';
+}
+function rSensors() {
+  const s = S.s, id = S.id, M = S.meta;
+  $('snTab').innerHTML = '<tr><th>Measurement</th><th>Value</th><th>Quality</th><th>Raw (12-bit)</th><th>Calibration</th><th>Source</th><th>Averaging</th><th>Sample age</th></tr>' +
+    Object.keys(M.sens).map(k => sensRow(k, true)).join('');
+  const tu = s.time.utc_us;
+  $('snWhen').textContent = 'Sampled at board uptime ' + fmtDur(s.sens.t) + (nz(tu) ? ', ' + fmtWall(tu / 1000 - (s.t - s.sens.t) / 1000, 0) + ' UTC' : ' (wall time invalid)') +
+    '; the board converts every 1 s, each value averaged over 16 conversions.' + calText(id && id.cal);
+  $('snNa').innerHTML = Object.keys(M.na).map(k => { const [l, u, why] = M.na[k]; return '<tr><td>' + esc(l) + (u ? ' (' + esc(u) + ')' : '') + '</td><td>' + badge('na', 'N/A') + ' <span class="small">' + esc(why) + '</span></td></tr>'; }).join('');
+  const used = (v, tot, n) => nz(v) ? fmtNum(v) + ' of ' + fmtNum(tot) + ' ' + n + ' (' + (100 * v / tot).toFixed(1) + ' %)' : '<span class="mut">not reported by this build</span>';
+  if (id) {
+    const f = id.fpga, T = M.totals;
+    $('snFpga').innerHTML = kv([
+      ['Build ID', '<span class="mono">' + esc(f.build) + '</span>'], ['Built', f.build_unix ? fmtWall(f.build_unix * 1000, 0) + ' UTC' : '–'],
+      ['Static logic (LE)', used(f.le, T.le, 'LE')], ['Block RAM (EBR)', used(f.ebr, T.ebr, 'EBR')], ['PLL', used(f.pll, T.pll, 'PLL')],
+      ['Image / timing', f.img == null ? '<span class="mut">no slot header</span>'
+        : (f.img === 'rel' ? badge('ok', 'release') : f.img === 'relw' ? badge('stale', 'release, waived') : badge(f.img === 'test' ? 'na' : 'fault', f.img === 'test' ? 'test' : 'diagnostic'))
+          + ' <span class="small">' + esc((M.img && M.img[f.img]) || '') + '</span>'],
+      ['Feature flags', '<span class="mono">' + esc(f.features) + '</span>'], ['Reset epoch', f.reset_epoch],
+      ['Clocks', s.fpga.clk.map((b, i) => (b ? '✔ ' : '✘ ') + esc(M.clk[i])).join('<br>')],
+      ['Slow-path busy', fmtNum(s.fpga.busy, 1) + ' % ' + (s.fpga.q !== 'ok' ? qBadge(s.fpga.q) : '') + '<div class="small mut">' + esc(M.fpga_busy.def) + '</div>'],
+      ['Overall load', '<span class="mut">N/A: a parallel FPGA has no meaningful CPU-style load figure (MON-01)</span>']]);
+    const m = id.mcu;
+    $('snMcu').innerHTML = kv([
+      ['Firmware', esc(m.fw)], ['Core clock', fmtNum(m.clk_hz / 1e6) + ' MHz'], ['Last reset', esc(m.reset)], ['Boot ID', m.boot],
+      ['CPU busy', s.mcu.busy + ' %<div class="small mut">' + esc(M.mcu_busy.def) + '</div>'],
+      ['Stack free (min)', fmtNum(s.mcu.stack) + ' B<div class="small mut">' + esc(M.stack.def) + '</div>'], ['SRAM', fmtNum(M.totals.sram) + ' B (static allocation; no heap)']]);
+    const p = id.pico;
+    const pv = p.q === 'ok'
+      ? esc(p.ver) + ', ' + fmtNum(p.clk_hz / 1e6) + ' MHz, USB ' + (p.usb ? 'attached' : 'not attached') + ', activity ' + p.act + ', RAM free ' + fmtBytes(p.ram_free) + ', ' + fmtNum(p.age_ms / 1000, 1) + ' s ago'
+      : badge('na', 'N/A') + ' no valid heartbeat for 6 s';
+    $('snMcu').innerHTML += kv([['Pico service interface', pv + '<div class="small mut">' + esc(M.pico.def) + '; lines ' + p.lines[0] + ' valid / ' + p.lines[1] + ' rejected</div>']]);
+    const mm = id.mem, MM = M.mem, copies = c => c === 3 ? 'A+B' : c === 1 ? 'A only' : c === 2 ? 'B only' : badge('fault', 'none');
+    $('snMem').innerHTML = kv([
+      ['External Flash', (mm.flash_bytes ? fmtBytes(mm.flash_bytes) : badge('fault', 'unknown')) + ' <span class="mono">JEDEC ' + esc(mm.jedec) + '</span> ' + (mm.flash_q !== 'ok' ? badge(mm.flash_q === 'fault' ? 'fault' : 'est', mm.flash_q) : '')],
+      ['Rebuild area', '<span class="mono">' + esc(MM.rebuild_area) + '</span>'],
+      ['Factory area', '<span class="mut">' + esc(MM.factory_area) + '</span>'],
+      ['Records (valid copies)', 'manifest ' + copies(mm.rec[0]) + ', config ' + copies(mm.rec[1]) + ', calibration ' + copies(mm.rec[2])],
+      ['FPGA slots', mm.slots ? mm.slots.map((s, i) => 'slot ' + i + (i === mm.active ? ' (active)' : '') + ': ' + esc(MM.slot_states[s[0]] || s[0]) + (s[1] ? ', ' + fmtBytes(s[1]) : '')).join('<br>') : badge('fault', 'no valid manifest')],
+      ['Web image', mm.web === 'ok' ? fmtBytes(mm.web_len) + ', CRC verified' : mm.web === 'crc' ? badge('fault', 'CRC mismatch') : badge('na', 'none')],
+      ['Journal', mm.journal[0] + ' summary records (' + mm.journal[1] + ' CRC errors at mount), ' + mm.journal[2] + ' detail records (' + mm.journal[3] + ')'],
+      ['Flash errors since boot', mm.err.some(e => e) ? mm.err.map((e, i) => e ? e + ' × ' + esc(MM.err[i]) : '').filter(x => x).join('<br>') : 'none'],
+      ['SDRAM', badge('na', 'N/A') + ' ' + esc(M.na.sdram[2])], ['Display logic', badge('na', 'N/A') + ' ' + esc(M.na.display[2])]]);
+  }
+}
+
+function rDiag() {
+  const j = S.s.job, busy = j.state === 'running' || j.state === 'starting';
+  $('dgJob').innerHTML = jobBlock(j, true);
+  $('dgStop').disabled = !busy;
+  for (const f of [$('fPing'), $('fIperf')]) f.querySelector('button').disabled = busy;
+  drawChart();
+}
+function drawChart() {
+  const cv = $('dgChart'), g = cv.getContext('2d'), w = cv.width, h = cv.height, d = S.hist;
+  const cs = getComputedStyle(document.documentElement);
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = cs.getPropertyValue('--mut'); g.font = '12px system-ui';
+  if (!d.length) { g.fillText('Throughput per 1 s interval appears here while an iperf3 job runs.', 8, h / 2); return; }
+  const max = Math.max(1e9, ...d), bw = w / Math.max(40, d.length);
+  g.fillStyle = cs.getPropertyValue('--acc');
+  d.forEach((v, i) => { const bh = (h - 16) * v / max; g.fillRect(i * bw + 1, h - bh, bw - 2, bh); });
+  g.fillStyle = cs.getPropertyValue('--mut');
+  g.fillText('scale ' + fmtBps(max) + ' · last ' + fmtBps(d[d.length - 1]), 8, 12);
+}
+
+/* per-200 ms: ages, clocks, test-harness contract (host/browser_sessions.py) */
+function rFast() {
+  const age = sampleAge(), e = $('hAge');
+  e.textContent = 'sample age ' + (S.s ? (age / 1000).toFixed(1) + ' s' : '–');
+  e.className = 'b ' + (age <= 2000 ? 'q-ok' : age <= 5000 ? 'q-stale' : 'q-fault');
+  document.body.classList.toggle('stale', age > 5000);
+  const b = document.body.dataset;
+  b.sampleAgeMs = String(Math.round(age));
+  if (S.s) { b.jobId = S.s.job.kind === 'none' ? '' : String(S.s.job.id); b.jobState = S.s.job.state; }
+  const t = S.s && S.s.time;
+  if (t && nz(t.utc_us)) {
+    const now = t.utc_us / 1000 + age;
+    $('hUtc').textContent = fmtWall(now, 0) + ' UTC';
+    if ($('clkLocal')) { $('clkLocal').textContent = fmtWall(now, t.tz_min).slice(11); $('clkUtc').textContent = fmtWall(now, t.tz_min) + ' ' + tzLabel(t.tz_min) + ' · ' + fmtWall(now, 0) + ' UTC'; }
+  } else $('hUtc').textContent = S.s ? 'time not synchronized · uptime ' + fmtDur(S.s.t + age * 1000) : '';
+}
+setInterval(rFast, 200);
+
+/* ---------------------------------------------------------------- job control */
+async function startJob(body, msgEl) {
+  msgEl.textContent = 'starting…'; msgEl.className = 'msg small';
+  const txt = JSON.stringify(body);
+  if (txt.length > 256) { msgEl.textContent = 'request too long'; return; }
+  try {
+    const r = await req('/api/job', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: txt});
+    if (r.status === 200) { msgEl.innerHTML = badge('ok', 'started') + ' job #' + r.json.job.id; }
+    else if (r.status === 409) {
+      const j = r.json && r.json.job;
+      msgEl.innerHTML = badge('stale', 'busy') + ' ' + (j ? 'job #' + j.id + ' (' + esc(kindName(j.kind)) + ', ' + esc(j.state) + ') is already running; only one job at a time.' : 'another job is running.');
+    } else if (r.status === 503) msgEl.innerHTML = badge('stale', 'busy') + ' board has no free web session; try again.';
+    else msgEl.innerHTML = badge('fault', 'refused') + ' ' + esc((r.json && r.json.error) || 'HTTP ' + r.status);
+  } catch (e) { msgEl.innerHTML = badge('fault', 'error') + ' ' + esc(e.message || e); }
+}
+const num = id => Number($(id).value);
+$('fPing').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const t = $('pTarget').value.trim();
+  if (!ipOk(t)) { $('pMsg').textContent = 'enter an IPv4 address'; return; }
+  startJob({kind: 'ping', target: t, count: num('pCount'), size: num('pSize'), interval_ms: num('pInt'), timeout_ms: num('pTo')}, $('pMsg'));
+});
+$('fIperf').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const p = $('iPeer').value.trim(), udp = $('iProto').value === 'udp', mb = $('iRate').value;
+  if (!ipOk(p)) { $('iMsg').textContent = 'enter an IPv4 address'; return; }
+  if (udp && !(Number(mb) > 0)) { $('iMsg').textContent = 'UDP needs a bitrate (iperf3 would otherwise send 1 Mbit/s)'; return; }
+  const b = {kind: 'iperf3', peer: p, port: num('iPort'), proto: udp ? 'udp' : 'tcp', reverse: $('iDir').value === 'recv', duration_s: num('iDur')};
+  if ($('iLen').value) b.len = num('iLen');
+  if (Number(mb) > 0) b.bitrate = Math.round(Number(mb) * 1e6);
+  startJob(b, $('iMsg'));
+});
+$('dgStop').addEventListener('click', async () => {
+  const j = S.s && S.s.job;
+  if (!j || !confirm('Stop job #' + j.id + '? It is shared: this stops it for every user.')) return;
+  try { const r = await req('/api/job/stop', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'}); $('dgStopMsg').textContent = r.status === 200 ? 'stop requested' : 'HTTP ' + r.status; }
+  catch (e) { $('dgStopMsg').textContent = String(e.message || e); }
+});
+
+/* ---------------------------------------------------------------- journal (LOG-02) */
+function jrow(a) { const o = {}; S.meta.journal_cols.forEach((c, i) => o[c] = a[i]); return o; }
+function jKind(r) { return S.meta.kinds[r.kind] || r.kind; }
+function jRes(r) { return S.meta.results[r.result] || r.result; }
+async function jInfo() { try { S.jinfo = await getJ('/api/journal/info'); } catch (e) {} const i = S.jinfo;
+  $('jInfo').textContent = i ? 'Flash journal: ' + i.valid_records + ' valid records, ' + i.crc_errors_at_mount + ' CRC errors at mount. Keeps at least ' + (i.summary_retained_min || i.summary_retained_max) + ' summary-ring ' + (i.summary_basis || 'records') +
+    ', and interval detail for at least ' + i.detail_jobs_min + ' jobs (' + (i.detail_basis || '') + '); ' + i.policy + '. Possible loss on power failure: ' + i.max_tail_loss + '. Times are stored in UTC and shown here in the board display zone.' : 'journal information unavailable'; }
+async function jPage() {
+  if (S.jdone) return false;
+  const q = '/api/journal?n=6' + (S.jnext ? '&before=' + S.jnext : '');
+  const r = await getJ(q);
+  for (const a of r.items) S.jrows.push(jrow(a));
+  if (!r.items.length || r.next <= 1) S.jdone = true;
+  S.jnext = r.next;
+  return !S.jdone;
+}
+async function jRun(fn) { if (S.jbusy) return; S.jbusy = true; jButtons(); try { await fn(); } catch (e) { $('jProg').textContent = 'error: ' + (e.message || e); } S.jbusy = false; jButtons(); jTable(); }
+function jButtons() { $('jOlder').disabled = $('jAll').disabled = S.jbusy || S.jdone; $('jRefresh').disabled = S.jbusy; $('jAll').textContent = S.jbusy ? 'Loading…' : 'Load all'; }
+function jRefresh() { jRun(async () => { S.jrows = []; S.jnext = 0; S.jdone = false; $('jdet').innerHTML = ''; await jInfo(); await jPage(); $('jProg').textContent = ''; }); }
+$('jRefresh').onclick = jRefresh;
+$('jOlder').onclick = () => jRun(jPage);
+$('jAll').onclick = () => jRun(async () => { while (await jPage()) { $('jProg').textContent = S.jrows.length + ' loaded…'; jTable(); } $('jProg').textContent = 'all ' + S.jrows.length + ' loaded'; });
+for (const id of ['jfKind', 'jfRes']) $(id).onchange = jTable;
+$('jfPeer').oninput = jTable;
+function jFiltered() {
+  const k = $('jfKind').value, r = $('jfRes').value, p = $('jfPeer').value.trim();
+  return S.jrows.filter(x => (!k || jKind(x) === k) && (!r || jRes(x) === r) && (!p || x.peer.includes(p)));
+}
+function jWhen(r, tz) { return r.utc_valid ? fmtWall(r.start_utc_us / 1000, tz) + (r.utc_valid === 2 ? ' (holdover)' : '') : '<span class="mut" title="no valid wall time when the job ran">time invalid · boot ' + r.boot + '</span>'; }
+function jTable() {
+  const tz = S.s ? S.s.time.tz_min : 180, rows = jFiltered();
+  $('jCount').textContent = rows.length + ' of ' + S.jrows.length + ' loaded' + (S.jdone ? ' (complete)' : '');
+  let h = '<tr><th>Seq</th><th>Job</th><th>Start (' + esc(tzLabel(tz)) + ')</th><th>Kind</th><th>Result</th><th>Peer</th><th>Dir</th><th class="n">Duration</th><th class="n">Bytes</th><th class="n">Mean rate</th><th>Loss / retx / RTT</th><th></th></tr>';
+  for (const r of rows) {
+    const durS = r.dur_us / 1e6, proto = (S.meta.protos[r.proto] || r.proto).toUpperCase();
+    const extra = r.kind === 1 ? (r.rtt_mean_us ? 'RTT ' + fmtNum(r.rtt_min_us / 1000, 2) + '/' + fmtNum(r.rtt_mean_us / 1000, 2) + '/' + fmtNum(r.rtt_max_us / 1000, 2) + ' ms, lost ' + r.lost + '/' + r.packets : 'no reply, ' + r.packets + ' sent')
+      : r.proto === 17 ? 'lost ' + fmtNum(r.lost) + '/' + fmtNum(r.packets) + ', jitter ' + fmtNum(r.jit_q16 / 65536 / 1000, 3) + ' ms' : 'retx ' + fmtNum(r.retx);
+    h += '<tr><td class="mono">' + r.seq + '</td><td>#' + r.id + '</td><td class="mono small">' + jWhen(r, tz) + '</td><td>' + esc(jKind(r)) + ' ' + proto + '</td><td>' +
+      badge(jRes(r)) + (r.result ? ' <span class="small">' + esc(reasonText(r.reason)) + '</span>' : '') + '</td><td class="mono">' + esc(r.peer) + '</td><td>' +
+      (r.board_sends || r.kind === 1 ? 'board→peer' : 'peer→board') + '</td><td class="n">' + durS.toFixed(1) + ' s</td><td class="n">' + fmtBytes(r.bytes) + '</td><td class="n">' +
+      (r.kind !== 1 && durS > 0 ? fmtBps(r.bytes * 8 / durS) : '–') + '</td><td class="small">' + extra + '</td><td><button class="sec" data-seq="' + r.seq + '">Details</button></td></tr>';
+  }
+  $('jTab').innerHTML = h;
+}
+$('jTab').addEventListener('click', ev => { const s = ev.target.dataset && ev.target.dataset.seq; if (s) jDetail(Number(s)); });
+async function jDetail(seq) {
+  const d = $('jdet'); d.innerHTML = 'loading #' + seq + '…';
+  try {
+    const rec = await getJ('/api/journal/rec?seq=' + seq);
+    const ivl = {s: [], complete: true};                     // paged: 40 samples per request
+    for (let from = 0; rec.nsamples && from !== null && from < rec.nsamples;) {
+      const pg = await getJ('/api/journal/ivl?seq=' + seq + '&from=' + from);
+      ivl.s.push(...pg.s); ivl.complete = ivl.complete && pg.complete; from = pg.next;
+      d.textContent = 'loading #' + seq + ': ' + ivl.s.length + ' of ' + rec.nsamples + ' samples…';
+    }
+    const tz = S.s ? S.s.time.tz_min : 180, M = S.meta;
+    const rows = Object.keys(rec).map(k => [k, Array.isArray(rec[k]) ? (k.startsWith('ctr_') ? rec[k].map((v, i) => M.ctr6[i] + '=' + v).join(', ') : rec[k].join(' / ')) :
+      (k.endsWith('_utc_us') && nz(rec[k]) ? fmtWall(rec[k] / 1000, 0) + ' UTC · ' + fmtWall(rec[k] / 1000, tz) + ' local' : esc(rec[k] === null ? (k.endsWith('_utc_us') ? 'null (wall time invalid)' : 'null (not known: the job was interrupted)') : rec[k]))]);
+    let iv = '';
+    if (ivl.s.length) {
+      const mx = Math.max(...ivl.s.map(x => x[1]));
+      iv = '<h2 style="margin-top:.8em">1 s intervals (payload)</h2><table class="small">' + ivl.s.map(x => '<tr><td class="n">' + x[0] + ' s</td><td style="width:60%"><div class="bar"><i style="width:' +
+        (100 * x[1] / (mx || 1)).toFixed(1) + '%"></i></div></td><td class="n mono">' + fmtBps(x[1] * 8) + '</td></tr>').join('') + '</table>' +
+        (ivl.complete ? '' : '<p class="small">' + badge('stale', 'partial') + ' some interval records are missing: overwritten by the detail ring, or lost with an interrupted job.</p>');
+    }
+    d.innerHTML = '<div class="card"><h2>Job #' + rec.id + ' (journal seq ' + seq + ') <button class="sec" id="jdDl">Download JSON</button> <button class="sec" id="jdX">Close</button></h2><div class="scroll"><table class="kv small">' + kv(rows) + '</table></div>' + iv + '</div>';
+    $('jdDl').onclick = () => download('mrv308_job_' + rec.id + '_seq' + seq + '.json', JSON.stringify({summary: rec, intervals: ivl}, null, 1), 'application/json');
+    $('jdX').onclick = () => { d.innerHTML = ''; };
+  } catch (e) { d.textContent = 'could not load #' + seq + ': ' + (e.message || e); }
+}
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const stamp = () => new Date().toISOString().slice(0, 19).replace(/[:T]/g, '');
+$('jJson').onclick = () => download('mrv308_journal_' + stamp() + '.json', JSON.stringify({exported_utc: new Date().toISOString(), complete: S.jdone,
+  filter: {kind: $('jfKind').value, result: $('jfRes').value, peer: $('jfPeer').value}, columns: S.meta.journal_cols,
+  names: {kinds: S.meta.kinds, results: S.meta.results, reasons: S.meta.reasons, protos: S.meta.protos}, items: jFiltered()}, null, 1), 'application/json');
+$('jCsv').onclick = () => {
+  const cols = S.meta.journal_cols.concat(['kind_name', 'result_name', 'reason_text', 'start_utc_iso']);
+  const cell = v => { const s = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [cols.join(',')].concat(jFiltered().map(r => cols.map(c => cell(c === 'kind_name' ? jKind(r) : c === 'result_name' ? jRes(r) : c === 'reason_text' ? reasonText(r.reason) :
+    c === 'start_utc_iso' ? (r.utc_valid ? new Date(r.start_utc_us / 1000).toISOString() : '') : r[c])).join(',')));
+  download('mrv308_journal_' + stamp() + '.csv', lines.join('\r\n') + '\r\n', 'text/csv');
+};
+function initMeta() {
+  $('jfKind').innerHTML = '<option value="">any</option>' + S.meta.kinds.slice(1).map(k => '<option>' + esc(k) + '</option>').join('');
+  $('jfRes').innerHTML = '<option value="">any</option>' + S.meta.results.map(k => '<option>' + esc(k) + '</option>').join('');
+  route();
+}
+
+route();
+tick();
+</script>
+</body>
+</html>

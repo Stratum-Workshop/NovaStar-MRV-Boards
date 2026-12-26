@@ -1,0 +1,26 @@
+MRV308 — actual Pico wiring, hardware-verified 2026-12-04
+GPIO numbers, not physical header pin numbers. Common MRV308/Pico GND.
+
+GP0  -> J6(10), through user level shifter; digital path, not a raw analog voltmeter
+GP1  -> J6(9), MCU PA5, shared SPI SCK
+GP2  -> J6(8), MCU PA10, USART0 RX
+GP3  -> J6(7), MCU PA7, shared SPI MOSI
+GP4  -> J6(6), MCU PA9, USART0 TX
+GP5  -> J6(5), MCU PA15, external Flash /CS
+GP6  -> J6(4), MCU NRST; bridge asserts low or releases to input
+GP7  -> J6(3), MCU PA6, shared SPI MISO
+GP8  -> J6(1), MCU BOOT0
+GP9  -> J11(2), MCU PA8
+GP10 -> U5.21, PA13, SWDIO
+GP11 -> U5.22, PA14, SWCLK
+GP18 -> FPGA TDO, ball J4, input to Pico
+GP19 -> FPGA TCK, ball H3, output from Pico
+GP20 -> FPGA TMS, ball J5, output from Pico
+GP21 -> FPGA TDI, ball H4, output from Pico
+GP28 -> J12(2), MCU PB0; user correction to the old GP29 note
+
+ST-Link and USB-Blaster disconnected. No pin swaps needed for the new JTAG wiring.
+JTAG: 32 IDCODE checks, 16 BYPASS patterns; full 1125-row SRAM read/program/verify passed.
+Final: original FPGA boot, MCU running, NRST high, bridge-6.0 in Pico RAM.
+JTAG and SWD pins released after the check. Flash Pico remains SpectraPico 1.3.0.
+See root report Отчёт_Pico_JTAG_2026-12-04.md for usage and all evidence.

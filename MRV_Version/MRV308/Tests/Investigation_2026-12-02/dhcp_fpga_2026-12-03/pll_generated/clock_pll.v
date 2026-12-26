@@ -1,0 +1,143 @@
+// E:\Projects\Tests\ControlBoardRemake\HQFPGA\build\ipcreator\sup_files\ipdepot\pll\_ipgen_\pll.exe -meta_xml E:\Projects\Tests\ControlBoardRemake\HQFPGA\build\ipcreator\sup_files\ipdepot\pll\pll_freq_12k\pll_freq_12k.xml -ini_file C:\Users\globi\.codex\visualizations\2026\12\02\01a23824-97ce-75f2-a308-6e13566906f5\mrv308_tools\dhcp_fpga\pll_generated\clock_pll.hqip -mode 2 -lang eng
+
+
+`timescale 1 ns / 1 ps
+module pll (CLKI, CLKOP, LOCK)/* synthesis NGD_DRC_MASK=1 */;
+    input wire CLKI;
+    output wire CLKOP;
+    output wire LOCK;
+
+    supply0 RST;
+    supply0 RESETM;
+    supply0 RESETC;
+    supply0 RESETD;
+    supply0 STDBY;
+    supply0 [1:0] PHASESEL;
+    supply0 PHASEDIR;
+    supply0 PHASESTEP;
+    wire DPHSRC;
+    wire CLKOPD_t;
+    wire CLKOS3_t;
+    wire CLKOS2_t;
+    wire CLKOP_t;
+    wire CLKOS_t;
+
+    supply0 ipgen_GND;
+
+    wire CLKINTFB_t;
+    wire CLKI_t;
+
+    reg         usr_rst_sync=   1'b0;
+    always @ (posedge CLKI_t)
+    begin
+        usr_rst_sync    <=  RST;
+    end
+    reg [1:0]   rst_reg     =   2'b11;
+    always @ (posedge CLKI_t)
+    begin
+        if  (usr_rst_sync)
+            rst_reg <=  2'b11;
+        else
+            rst_reg <=  {rst_reg[0], 1'b0};
+    end
+    wire    pll_arst    =   rst_reg[1];
+
+
+    reg         usr_rstm_sync=   1'b0;
+    always @ (posedge CLKI_t)
+    begin
+        usr_rstm_sync    <=  RESETM;
+    end
+    reg [1:0]   rstm_reg     =   2'b11;
+    always @ (posedge CLKI_t)
+    begin
+        if  (usr_rstm_sync)
+            rstm_reg <=  2'b11;
+        else
+            rstm_reg <=  {rstm_reg[0], 1'b0};
+    end
+    wire    pll_arstm    =   rstm_reg[1];
+
+    assign CLKI_t = CLKI;
+
+    defparam PLLInst_0.CLKOPD_DLY = 0 ;
+    defparam PLLInst_0.DDRST_ENA = "DISABLED" ;
+    defparam PLLInst_0.DCRST_ENA = "DISABLED" ;
+    defparam PLLInst_0.MRST_ENA = "ENABLED" ;
+    defparam PLLInst_0.PLLRST_ENA = "ENABLED" ;
+    defparam PLLInst_0.INTFB_WAKE = "DISABLED" ;
+    defparam PLLInst_0.STDBY_ENABLE = "DISABLED" ;
+    defparam PLLInst_0.DPHASE_SOURCE = "DISABLED" ;
+    defparam PLLInst_0.PLL_USE_WB = "DISABLED" ;
+    defparam PLLInst_0.PLL_LOCK_MODE = 0 ;
+    defparam PLLInst_0.CLKOS_TRIM_DELAY = 0 ;
+    defparam PLLInst_0.CLKOS_TRIM_POL = "RISING" ;
+    defparam PLLInst_0.CLKOP_TRIM_DELAY = 0 ;
+    defparam PLLInst_0.CLKOP_TRIM_POL = "RISING" ;
+    defparam PLLInst_0.FRACN_DIV = 0 ;
+    defparam PLLInst_0.FRACN_ENABLE = "DISABLED" ;
+    defparam PLLInst_0.CLKOS3_FPHASE = 0 ;
+    defparam PLLInst_0.CLKOS3_CPHASE = 0 ;
+    defparam PLLInst_0.CLKOS2_FPHASE = 0 ;
+    defparam PLLInst_0.CLKOS2_CPHASE = 0 ;
+    defparam PLLInst_0.CLKOS_FPHASE = 0 ;
+    defparam PLLInst_0.CLKOS_CPHASE = 0 ;
+    defparam PLLInst_0.CLKOP_FPHASE = 0 ;
+    defparam PLLInst_0.CLKOP_CPHASE = 2 ;
+    defparam PLLInst_0.OUTDIVIDER_MUXD2 = "DIVD" ;
+    defparam PLLInst_0.PREDIVIDER_MUXD1 = 0 ;
+    defparam PLLInst_0.VCO_BYPASS_D0 = "DISABLED" ;
+    defparam PLLInst_0.CLKOS3_ENABLE = "DISABLED" ;
+    defparam PLLInst_0.OUTDIVIDER_MUXC2 = "DIVC" ;
+    defparam PLLInst_0.PREDIVIDER_MUXC1 = 0 ;
+    defparam PLLInst_0.VCO_BYPASS_C0 = "DISABLED" ;
+    defparam PLLInst_0.CLKOS2_ENABLE = "DISABLED" ;
+    defparam PLLInst_0.OUTDIVIDER_MUXB2 = "DIVB" ;
+    defparam PLLInst_0.PREDIVIDER_MUXB1 = 0 ;
+    defparam PLLInst_0.VCO_BYPASS_B0 = "DISABLED" ;
+    defparam PLLInst_0.CLKOS_ENABLE = "DISABLED" ;
+    defparam PLLInst_0.OUTDIVIDER_MUXA2 = "DIVA" ;
+    defparam PLLInst_0.PREDIVIDER_MUXA1 = 0 ;
+    defparam PLLInst_0.VCO_BYPASS_A0 = "DISABLED" ;
+    defparam PLLInst_0.CLKOP_ENABLE = "ENABLED" ;
+    defparam PLLInst_0.CLKOS3_DIV = 0 ;
+    defparam PLLInst_0.CLKOS2_DIV = 0 ;
+    defparam PLLInst_0.CLKOS_DIV = 0 ;
+    defparam PLLInst_0.CLKOP_DIV = 3 ;
+    defparam PLLInst_0.CLKFB_DIV = 5 ;
+    defparam PLLInst_0.CLKI_DIV = 1 ;
+    defparam PLLInst_0.FEEDBK_PATH = "INT_DIVA" ;
+    xsPLL PLLInst_0 (.CLKI(CLKI_t), .CLKFB(CLKINTFB_t), .PHASESEL1(PHASESEL[1]), 
+        .PHASESEL0(PHASESEL[0]), .PHASEDIR(PHASEDIR), .PHASESTEP(PHASESTEP), 
+        .LOADREG(ipgen_GND), .STDBY(STDBY), .PLLWAKESYNC(ipgen_GND), 
+        .RST(pll_arst), .RESETM(pll_arstm), .RESETC(RESETC), .RESETD(RESETD), 
+        .ENCLKOP(ipgen_GND), .ENCLKOS(ipgen_GND), .ENCLKOS2(ipgen_GND), 
+        .ENCLKOS3(ipgen_GND), .PLLCLK(ipgen_GND), .PLLRST(ipgen_GND), .PLLSTB(ipgen_GND), 
+        .PLLWE(ipgen_GND), .PLLADDR4(ipgen_GND), .PLLADDR3(ipgen_GND), .PLLADDR2(ipgen_GND), 
+        .PLLADDR1(ipgen_GND), .PLLADDR0(ipgen_GND), .PLLDATI7(ipgen_GND), 
+        .PLLDATI6(ipgen_GND), .PLLDATI5(ipgen_GND), .PLLDATI4(ipgen_GND), 
+        .PLLDATI3(ipgen_GND), .PLLDATI2(ipgen_GND), .PLLDATI1(ipgen_GND), 
+        .PLLDATI0(ipgen_GND), .CLKOP(CLKOP_t), .CLKOS(CLKOS_t), .CLKOS2(CLKOS2_t), 
+        .CLKOS3(CLKOS3_t), .LOCK(LOCK), .INTLOCK(), .REFCLK(), .CLKINTFB(CLKINTFB_t), 
+        .DPHSRC(DPHSRC), .PLLACK(), .PLLDATO7(), .PLLDATO6(), .PLLDATO5(), .PLLDATO4(), 
+        .PLLDATO3(), .PLLDATO2(), .PLLDATO1(), .PLLDATO0(), .CLKOPD(CLKOPD_t))
+             /* synthesis FREQUENCY_PIN_CLKOP="125.000000" */
+             /* synthesis FREQUENCY_PIN_CLKI="25.000000" */
+             /* synthesis ICP_CURRENT="7" */
+             /* synthesis LPF_RESISTOR="40" */
+             /* synthesis FREQ_LOCK_ACCURACY="2" */;
+
+    assign CLKOP = CLKOP_t;
+
+
+    // exemplar begin
+    // exemplar attribute PLLInst_0 FREQUENCY_PIN_CLKOP 125.000000
+    // exemplar attribute PLLInst_0 FREQUENCY_PIN_CLKI 25.000000
+    // exemplar attribute PLLInst_0 ICP_CURRENT 7
+    // exemplar attribute PLLInst_0 LPF_RESISTOR 40
+    // exemplar attribute PLLInst_0 FREQ_LOCK_ACCURACY 2
+    // exemplar end
+
+    // phase clkop  0.000000
+
+endmodule

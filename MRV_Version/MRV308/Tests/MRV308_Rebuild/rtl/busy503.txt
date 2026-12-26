@@ -1,0 +1,6 @@
+HTTP/1.1 503 Service Unavailable
+Retry-After: 2
+Content-Type: text/html
+Connection: close
+
+<!doctype html><meta http-equiv='refresh' content='2'><title>MRV308_Rebuild busy</title><p>All web sessions are in use. Retrying every 2 s.</p>

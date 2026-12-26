@@ -1,0 +1,13 @@
+=== spi_regs_slave
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module spi_regs_slave declared here: ..\rtl\spi_regs_slave.v:24
+=== icmp_engine
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module icmp_engine declared here: ..\rtl\icmp_engine.v:19
+=== dhcp_client
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module dhcp_client declared here: ..\rtl\dhcp_client.v:22
+PASS

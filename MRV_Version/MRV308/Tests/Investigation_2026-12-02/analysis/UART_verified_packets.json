@@ -1,0 +1,29 @@
+[
+  {
+    "file": "capture_00_2000000Hz",
+    "bytes_hex": "55aa032011af4380000000005f84110000000001010000000000000000000000000000009c02",
+    "bytes": 38,
+    "checksum_le": 668,
+    "checksum_sum_after_sync_valid": true,
+    "baud": 115200,
+    "format": "8N1"
+  },
+  {
+    "file": "capture_01_2000000Hz",
+    "bytes_hex": "55aa032011af4280000000005f84110000000001010000000000000000000000000000009b02",
+    "bytes": 38,
+    "checksum_le": 667,
+    "checksum_sum_after_sync_valid": true,
+    "baud": 115200,
+    "format": "8N1"
+  },
+  {
+    "file": "capture_02_2000000Hz",
+    "bytes_hex": "55aa032011af4280000000005f84110000000001010000000000000000000000000000009b02",
+    "bytes": 38,
+    "checksum_le": 667,
+    "checksum_sum_after_sync_valid": true,
+    "baud": 115200,
+    "format": "8N1"
+  }
+]

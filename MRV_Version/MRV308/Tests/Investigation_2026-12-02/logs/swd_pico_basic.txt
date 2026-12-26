@@ -1,0 +1,29 @@
+INFO {'kind': 'swd_probe', 'version': '1.0', 'storage': 'RAM', 'pins': [10, 11], 'nrst_gpio': 6, 'target_memory_write_supported': False}
+PASSIVE {'kind': 'passive', 'pull': 0, 'samples': 2000, 'high10': 2000, 'high11': 0, 'edges10': 0, 'edges11': 0, 'nrst': 1, 'all_levels': 1663}
+PASSIVE {'kind': 'passive', 'pull': 1, 'samples': 2000, 'high10': 2000, 'high11': 0, 'edges10': 0, 'edges11': 0, 'nrst': 1, 'all_levels': 1791}
+PASSIVE {'kind': 'passive', 'pull': 2, 'samples': 2000, 'high10': 2000, 'high11': 0, 'edges10': 0, 'edges11': 0, 'nrst': 1, 'all_levels': 1663}
+TRY 1 / 36 DIO 10 CLK 11 kHz 100 select 1 reset 0 turn 1 phase 0 pull 1 ACK [1, 1, 1] ID ['2ba01477', '2ba01477', '2ba01477'] NRST 1 1 VALID True
+ARM_DPIDR_FOUND {'kind': 'probe', 'dio': 10, 'clk': 11, 'khz_nominal': 100, 'method': 1, 'reset_mode': 0, 'turnaround': 1, 'phase': 0, 'pull': 1, 'nrst_before': 1, 'nrst_during': 1, 'elapsed_us': 3243, 'stable_arm_dpidr': True, 'ack': [1, 1, 1], 'data': ['2ba01477', '2ba01477', '2ba01477'], 'parity_ok': [1, 1, 1]}
+MEMORY {'kind': 'memory', 'address': 'e000ed00', 'words': ['410fc241'], 'completed': 1, 'ack': 1, 'parity_ok': 1, 'region': 'cpuid'}
+MEMORY {'kind': 'memory', 'address': '40022000', 'words': ['00000000', '00000000', '00000000', '00000000', '00000080', '00000000', '00000000', 'ffffff00', 'ffffffff'], 'completed': 9, 'ack': 1, 'parity_ok': 1, 'region': 'fmc'}
+MEMORY {'kind': 'memory', 'address': '1ffff800', 'words': ['ffff5aa5', 'ffffffff', 'ffffffff', 'ffffffff'], 'completed': 4, 'ack': 1, 'parity_ok': 1, 'region': 'option_bytes'}
+MEMORY {'kind': 'memory', 'address': '08000000', 'words': ['20000a18', '08000025', '080001dd', '0800015b', 'd00cf8df', 'f810f000', '47004800', '08000b25', '20000a18', '47804802', '47004802', 'e7fee7fe', '08000a59', '08000011', '4d074c06', '68e0e006'], 'completed': 16, 'ack': 1, 'parity_ok': 1, 'region': 'flash_vectors'}
+MEMORY {'kind': 'memory', 'address': '08000d00', 'words': ['20001508', '08000e71', '08002ff1', '08002abd', '08002f49', '08001f75', '080051bd', '00000000', '00000000', '00000000', '00000000', '080042fd', '080023b9', '00000000', '08003e45', '08004ec5'], 'completed': 16, 'ack': 1, 'parity_ok': 1, 'region': 'application_vectors'}
+FLASH_READ 1 0 / 65536
+FLASH_READ 1 8192 / 65536
+FLASH_READ 1 16384 / 65536
+FLASH_READ 1 24576 / 65536
+FLASH_READ 1 32768 / 65536
+FLASH_READ 1 40960 / 65536
+FLASH_READ 1 49152 / 65536
+FLASH_READ 1 57344 / 65536
+FLASH_SHA256 1 6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33
+FLASH_READ 2 0 / 65536
+FLASH_READ 2 8192 / 65536
+FLASH_READ 2 16384 / 65536
+FLASH_READ 2 24576 / 65536
+FLASH_READ 2 32768 / 65536
+FLASH_READ 2 40960 / 65536
+FLASH_READ 2 49152 / 65536
+FLASH_READ 2 57344 / 65536
+FLASH_SHA256 2 6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33

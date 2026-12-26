@@ -1,0 +1,4 @@
+PASS_SPI: MRV3 diagnostic snapshot includes leased IPv4 and bound state
+PASS_CAPTURE: complete RX frame and first TX frame read through SPI
+PASS_FULL: Ethernet FCS, RGMII DDR, DHCP lease, ARP reply, UDP echo; ip=c0a801c8 frames=          4
+C:\Users\globi\.codex\visualizations\2026\12\02\01a23824-97ce-75f2-a308-6e13566906f5\mrv308_tools\dhcp_fpga\tb_full.sv:81: $finish called at 2679580000 (1ps)

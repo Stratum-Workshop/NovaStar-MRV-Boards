@@ -1,0 +1,27 @@
+{
+  "file": "offer_trigger_20261203_130818.bin",
+  "raw_length": 342,
+  "dst_mac": "ff:ff:ff:ff:ff:ff",
+  "src_mac": "50:ff:20:31:8d:26",
+  "ethertype": "0800",
+  "src_ip": "192.168.1.1",
+  "dst_ip": "255.255.255.255",
+  "ip_checksum_ok": true,
+  "src_port": 67,
+  "dst_port": 68,
+  "udp_checksum_ok": true,
+  "bootp_op": 2,
+  "xid": "4d525631",
+  "yiaddr": "192.168.1.60",
+  "chaddr": "02:4d:52:56:03:08",
+  "dhcp_options": {
+    "53": "02",
+    "54": "c0a80101",
+    "51": "00006270",
+    "58": "00003138",
+    "59": "00005622",
+    "1": "ffffff00",
+    "3": "c0a80101",
+    "6": "c0a80101"
+  }
+}

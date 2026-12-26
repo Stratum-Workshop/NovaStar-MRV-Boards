@@ -1,0 +1,5 @@
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module mrv_soc declared here: ..\rtl\mrv_soc.v:18
+       :   -- module rv32_core declared here: ..\rtl\rv32_core.v:25
+39 checks, 0 failed -> PASS

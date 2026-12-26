@@ -1,0 +1,92 @@
+
+==========oOOOo===========================================oOOOo==========
+=  HqFpga(TM) V3.0.5 (Winter 2024) Build 020425
+=  SEALION series FPGA development tool
+=  Xian Intelligence Silicon Technology, Inc.(XiST)        _@)
+ _________________________________________________________/ (
+<_________________________________________________________  {}@8@@8@(*)
+                                                          \_(
+=  Copyright (c) 2020-2025 XiST                            @)
+=  All rights reserved.
+=========================================================================
+Info: Thu Dec  3 12:03:44 2026.
+Info: Launching program E:/Projects/Tests/ControlBoardRemake/HQFPGA/build/win_x64/bin/hqfpga.exe -cmd C:\Users\globi\.codex\visualizations\2026\12\02\01a23824-97ce-75f2-a308-6e13566906f5\mrv308_tools\dhcp_fpga\help_timing.tcl -outdir C:\Users\globi\.codex\visualizations\2026\12\02\01a23824-97ce-75f2-a308-6e13566906f5\mrv308_tools\dhcp_fpga -log help_timing.log -lang eng.
+Info: HqFpga is ready to work on host desktop-e2hf28b (Windows 10 64-bit).
+COMMAND=ta.report
+[Syntax]
+   ta.report  [-exclude <exclude_value>] [-fields <fields_value>] [-from <from_value>] [-from_clk <from_clk_value>] [-iph] [-m <m_value>] [-max_common_paths <max_common_paths_value>] [-max_common_start <max_common_start_value>] [-max_paths <max_paths_value>] [-ms <ms_value>] [-n <n_value>] [-no_header] [-through <through_value>]* [-to <to_value>] [-to_clk <to_clk_value>] [-type <type_value>]
+[Arguments]
+o exclude
+    type: string
+    default value: None 
+o fields
+    type: string
+    default value: None 
+o from
+    type: string
+    default value: None 
+o from_clk
+    type: string
+    default value: None 
+o iph
+    type: switch
+    default value: None 
+o m
+    type: integer
+    default value: None 
+o max_common_paths
+    type: integer
+    default value: None 
+o max_common_start
+    type: integer
+    default value: None 
+o max_paths
+    type: integer
+    default value: None 
+o ms
+    type: integer
+    default value: None 
+o n
+    type: integer
+    default value: None 
+o no_header
+    type: switch
+    default value: None 
+o through
+    type: string
+    default value: None 
+o to
+    type: string
+    default value: None 
+o to_clk
+    type: string
+    default value: None 
+o type
+    type: enumerated(setup|hold)
+    default value: setup 
+
+COMMAND=design.place
+[Syntax]
+   design.place  [-eco] [-effort <effort_value>] [-seed <seed_value>]
+[Arguments]
+o eco
+    type: switch
+    default value: None 
+o effort
+    type: enumerated(low|std|high)
+    default value: std 
+o seed
+    type: integer
+    default value: None 
+
+COMMAND=design.route
+[Syntax]
+   design.route  [-effort <effort_value>] [-mpi]
+[Arguments]
+o effort
+    type: enumerated(low|std|high|extra)
+    default value: std 
+o mpi
+    type: switch
+    default value: None 
+

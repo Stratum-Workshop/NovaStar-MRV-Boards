@@ -1,0 +1,2 @@
+CPU probe:           0 failures -> PASS
+../evidence/fpga_research_2026-12-14/tb_cpu_probe.v:52: $finish called at 482337000 (1ps)

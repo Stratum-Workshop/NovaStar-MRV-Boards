@@ -1,0 +1,2 @@
+39 checks, 0 failed -> PASS
+../build/diagnostics/cpu_probe/tb_mrv_soc_probe.v:333: $finish called at 4101368000 (1ps)

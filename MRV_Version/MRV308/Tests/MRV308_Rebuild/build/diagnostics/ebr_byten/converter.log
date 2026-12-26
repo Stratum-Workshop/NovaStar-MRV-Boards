@@ -1,0 +1,11 @@
+2026-12-15 13:32:18 : XiST USB Cable v4.2
+*********************************************
+file path:E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\build\diagnostics\ebr_byten\smoke_direct.bit
+Design name:      mrv308_rebuild_top
+Device:           SL2-12E-8F256C
+Date:             Tue Dec 15 13:31:42 2026
+*********************************************
+Model SL12K  line_length: 297
+Loading...........................
+Loading EBR...
+..bit to .svf complete.

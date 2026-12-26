@@ -1,0 +1,3 @@
+FAIL  real firmware boots after probe
+CPU probe:           1 failures -> FAIL
+../build/diagnostics/cpu_ebr9/tb_reset_release.v:56: $finish called at 482433000 (1ps)

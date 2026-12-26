@@ -1,0 +1,17 @@
+{
+  "target": "SL2-12E-8F256C",
+  "rows": 1125,
+  "bits_per_row": 2376,
+  "row_bytes": 334125,
+  "raw_sha256": "194780e2e05315d7e72e0664930d58508165970d535b1b391711424764dbc87b",
+  "svf_sha256": "7e640c06a8501a85d6b5fd4ea8c73a3d847f250196a5504f4c069d923492a2ee",
+  "setup_wns_ps": 959,
+  "hold_wns_ps": 21,
+  "reference_clock_mhz": 25,
+  "mac_clock_mhz": 125,
+  "ip_clock_mhz": 62.5,
+  "volatile_sram_only": true,
+  "hardware_programmed": false,
+  "template": "SVF_OpenOCD_Test/mrv308_sram_test.svf",
+  "initial_control": "0x40000000, readable SRAM; same proven sequence as original backup restore"
+}

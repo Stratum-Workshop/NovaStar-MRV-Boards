@@ -1,0 +1,2 @@
+CPU probe:           0 failures -> PASS
+../build/diagnostics/cpu_ebr9/tb_cpu_probe.v:54: $finish called at 482337000 (1ps)

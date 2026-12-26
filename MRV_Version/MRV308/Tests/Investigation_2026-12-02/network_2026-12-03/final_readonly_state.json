@@ -1,0 +1,141 @@
+[
+  {
+    "kind": "swd_probe",
+    "version": "1.0",
+    "storage": "RAM",
+    "pins": [
+      10,
+      11
+    ],
+    "nrst_gpio": 6,
+    "target_memory_write_supported": false
+  },
+  {
+    "kind": "probe",
+    "dio": 10,
+    "clk": 11,
+    "khz_nominal": 1000,
+    "method": 1,
+    "reset_mode": 0,
+    "turnaround": 1,
+    "phase": 0,
+    "pull": 1,
+    "nrst_before": 1,
+    "nrst_during": 1,
+    "elapsed_us": 409,
+    "stable_arm_dpidr": true,
+    "ack": [
+      1,
+      1,
+      1
+    ],
+    "data": [
+      "2ba01477",
+      "2ba01477",
+      "2ba01477"
+    ],
+    "parity_ok": [
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "kind": "attach",
+    "setup_writes_ok": true,
+    "ctrlstat": "f0000040",
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "apidr",
+    "ack": 1,
+    "data": "24770011",
+    "parity_bit": 0,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "e000ed08",
+    "words": [
+      "08000d00"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "e000edf0",
+    "words": [
+      "01010000"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "48000400",
+    "words": [
+      "0000014c"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "48000404",
+    "words": [
+      "00000000"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "4800040c",
+    "words": [
+      "00000940"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "48000414",
+    "words": [
+      "00000000"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "e0042004",
+    "words": [
+      "00000000"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "memory",
+    "address": "40021024",
+    "words": [
+      "0c800000"
+    ],
+    "completed": 1,
+    "ack": 1,
+    "parity_ok": 1
+  },
+  {
+    "kind": "released",
+    "gpio_oe": 0
+  }
+]

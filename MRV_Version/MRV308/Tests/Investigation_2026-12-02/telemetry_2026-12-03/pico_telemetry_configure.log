@@ -1,0 +1,73 @@
+PICO_SDK_PATH is C:/Users/globi/.pico-sdk/sdk/2.3.0
+Target board (PICO_BOARD) is 'pico'.
+Using board configuration from C:/Users/globi/.pico-sdk/sdk/2.3.0/src/boards/include/boards/pico.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+-- Found Python3: E:/Thonny/python.exe (found version "3.8.10") found components: Interpreter
+CMake Warning in C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/pico-sdk/src/rp2_common/pico_thread_local/CMakeFiles/CMakeTmp/CMakeFiles/cmTC_4b9bb.dir/./
+
+  has 237 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    tls_check.c.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Detected native TLS (__aeabi_read_tp)
+TinyUSB available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+BTstack available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/btstack
+cyw43-driver available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/cyw43-driver
+mbedtls available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/mbedtls
+lwIP available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/lwip
+CMake Warning in C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/pico-sdk/src/rp2_common/pico_clib_interface/CMakeFiles/CMakeTmp/CMakeFiles/cmTC_076b7.dir/./
+
+  has 239 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    2750b86e.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+C library type is newlib
+Using picotool from C:/Users/globi/.pico-sdk/picotool/2.3.0/picotool/picotool.exe
+-- Configuring done (2.5s)
+CMake Warning in CMakeLists.txt:
+  The object file directory
+
+    C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/CMakeFiles/mrv308_telemetry_bridge.dir/./
+
+  has 188 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    a80d5fa3734a4942d4be7cb8ba88a049/runtime_init_stack_guard.c.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+CMake Warning in C:/Users/globi/.pico-sdk/sdk/2.3.0/src/rp2040/boot_stage2/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040/pico-sdk/src/rp2040/boot_stage2/CMakeFiles/bs2_default_library.dir/./
+
+  has 216 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    bs2_default_padded_checksummed.S.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/telemetry_2026-12-03/pico_telemetry/build-rp2040

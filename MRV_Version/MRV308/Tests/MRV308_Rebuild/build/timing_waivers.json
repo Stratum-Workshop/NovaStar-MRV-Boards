@@ -1,0 +1,16 @@
+{
+  "_doc": "Timing waivers read by build/run_build.ps1 (2026-12-06). A waiver covers only hold or setup paths of one clock whose capture endpoint matches 'endpoint_regex' and whose slack is >= 'min_slack_ps'. Every other domain and path must still meet timing. A build that passes only thanks to a waiver records timing_accepted = false and timing_accepted_with_waivers = true. host/make_fpga_slot.py builds a release slot from it only with --waiver-checked <id> for every waiver applied, i.e. after the waiver's board check (docs/05) has passed on that build.",
+  "waivers": [
+    {
+      "id": "W-RXHOLD-1",
+      "retired": "2026-12-15: the original SDC assumed RX delay enabled, but D08:15=0x0011 clears bit 3. Corrected edge-aligned constraints supersede this waiver for new builds.",
+      "clock": "rx0",
+      "type": "hold",
+      "endpoint_regex": "^phy0_(rxd\\[[0-3]\\]|rx_ctl)_MGIOL/DI$",
+      "min_slack_ps": -650,
+      "approved": "user decision 2026-12-06 (waive, test on board)",
+      "reason": "RGMII RX input stage: the clock path (pad, DCC, global net, about 2.9 ns) is longer than the data path (pad + IDDR, about 2.6 ns), against the PHY's centre-aligned output (RX delay on, D08:15 = 0x0011, as validated on hardware). HqFPGA 3.0.5 does not model the xsIODLY delay values, so the slack cannot be improved in STA. The same input stage received correctly on hardware in the DHCP build. route_tc7: these five endpoints at -619 ps; the next hold path is +79 ps.",
+      "board_check": "B-RXH (docs/05_Lab_Run_Checklist.md): RX error-free at line rate on the volatile-loaded image before a release slot is built"
+    }
+  ]
+}

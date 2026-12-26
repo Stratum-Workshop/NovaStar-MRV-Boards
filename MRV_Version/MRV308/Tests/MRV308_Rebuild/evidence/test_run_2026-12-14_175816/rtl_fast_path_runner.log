@@ -1,0 +1,11 @@
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module cdc_bundle declared here: ..\rtl\stream_glue.v:206
+       :   -- module cdc_snap declared here: ..\rtl\stream_glue.v:230
+       :   -- module fast_path declared here: ..\rtl\fast_path.v:38
+       :   -- module ip_rx_demux2 declared here: ..\rtl\stream_glue.v:17
+       :   -- module ip_tx_arb2 declared here: ..\rtl\stream_glue.v:59
+       :   -- module stat_bank declared here: ..\rtl\stream_glue.v:268
+       :   -- module udp_rx_demux declared here: ..\rtl\stream_glue.v:109
+       :   -- module udp_tx_arb2 declared here: ..\rtl\stream_glue.v:156
+PASS

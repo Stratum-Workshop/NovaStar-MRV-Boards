@@ -1,0 +1,74 @@
+
+==========oOOOo===========================================oOOOo==========
+=  HqFpga(TM) V3.0.5 (Winter 2024) Build 020425
+=  SEALION series FPGA development tool
+=  Xian Intelligence Silicon Technology, Inc.(XiST)        _@)
+ _________________________________________________________/ (
+<_________________________________________________________  {}@8@@8@(*)
+                                                          \_(
+=  Copyright (c) 2020-2025 XiST                            @)
+=  All rights reserved.
+=========================================================================
+Info: Tue Dec 15 13:24:00 2026.
+Info: Launching program E:/Projects/Tests/ControlBoardRemake/MRV308/HQFPGA/build/win_x64/bin/hqfpga.exe -cmd E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/diagnostics/ebr_smoke/build.tcl -outdir E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/diagnostics/ebr_smoke -log build.log -lang eng.
+Info: HqFpga is ready to work on host desktop-e2hf28b (Windows 10 64-bit).
+Info: Loading device data for SL2-12E-8F256C ....
+Info: Sealion hardware version : Rev1.
+Info:   Loading functional data....
+Info:   Loading timing data....
+Info:   Loading physical data....
+Info: Device data loaded successfully.
+
+#=============oOOOo================oOOOo=============
+# Design Analysis
+#====================================================
+Info: Analyzing Verilog file mrv308_rebuild_top.v.
+Info: Analyzing Verilog file spi_regs_slave.v.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\clock_pll.v.
+####
+Info: Design analysis total runtime : 0 seconds.
+####
+
+#=============oOOOo================oOOOo=============
+# RTL Synthesis
+#====================================================
+WARN(ELAB-W-5): mrv308_rebuild_top.v(25), 'for loop' statement is ignored in initial context.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "bus_pop" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "snapshot" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "events_clear" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "events_clear_mask" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "transactions" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "aborted" is unconnected.
+Info: mrv308_rebuild_top.v(23), Found single-port RAM, depth=1024, width=8.
+Info: Start MUX optimization.
+Info: Done MUX optimization.
+Info: Design top module is set as "mrv308_rebuild_top".
+Info: Start logic optimization.
+Info:     Total number of literals before LO: 1879.
+Info:   Logic optimization on view : mrv308_rebuild_top.
+Info:     Number of literals before LO: 1324.
+Info:     LO loop 1 : number of literals from 1324 to 881.
+Info:     Number of literals after LO: 881.
+Info: Convert FF clock_generator/usr_rst_sync_reg to constant ZERO  due to constant data input.
+Info: Convert FF clock_generator/usr_rstm_sync_reg to constant ZERO  due to constant data input.
+Info:   Optimized 1 chains with 14 elements.
+Info: Start register CE and data co-optimization.
+Info: Done register CE and data co-optimization.
+Info: Start logic decomposition.
+Info: Done logic decomposition.
+Info: Degraded fragmented SET/RESET control logic for 1 DFFs.
+Info: Degraded fragmented control logic for 1 DFFs, totally
+Info: Done logic optimization.
+####
+Info: RTL synthesis total runtime : 1 seconds.
+####
+Info: Reading SDC file clock.sdc ....
+ERROR(CMD-0): Invalid command name "derive_pll_clocks".
+ERROR(SDC-EVAL-0): 
+    while executing
+"derive_pll_clocks"
+    (file "clock.sdc" line 2)
+    invoked from within
+"source clock.sdc"
+ERROR(SDC901): Error reading SDC.
+FAIL 

@@ -1,0 +1,19 @@
+adapter driver usb_blaster; jtag newtap sl2 tap -irlen 8 -expected-id 0x0c1307fd; init; irscan sl2.tap 0xe0; echo IDCODE=[drscan sl2.tap 32 0]; irscan sl2.tap 0x3c; echo STATUS_BEFORE=[drscan sl2.tap 32 0]; irscan sl2.tap 0xc6; drscan sl2.tap 8 0; runtest 400; sleep 10; irscan sl2.tap 0x3c; echo STATUS_ISC=[drscan sl2.tap 32 0]; irscan sl2.tap 0x20; echo CONTROL_ISC=[drscan sl2.tap 32 0]; irscan sl2.tap 0xf0; echo BUSY_ISC=[drscan sl2.tap 1 0]; irscan sl2.tap 0x26; runtest 400; irscan sl2.tap 0x3c; echo STATUS_AFTER=[drscan sl2.tap 32 0]; irscan sl2.tap 0xff; shutdown
+xPack Open On-Chip Debugger 0.12.0+dev-01850-geb6f2745b-dirty (2025-02-07-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : only one transport option; autoselecting 'jtag'
+Info : No lowlevel driver configured, using ftdi
+Info : usb blaster interface using libftdi
+Error: unable to get latency timer
+Info : Note: The adapter "usb_blaster" doesn't support configurable speed
+Info : JTAG tap: sl2.tap tap/device found: 0x0c1307fd (mfg: 0x3fe (Intelligence Silicon Technology), part: 0xc130, ver: 0x0)
+Warn : gdb services need one or more targets defined
+IDCODE=0c1307fd
+STATUS_BEFORE=00234180
+STATUS_ISC=00234f90
+CONTROL_ISC=40000000
+BUSY_ISC=00
+STATUS_AFTER=002341a0
+shutdown command invoked

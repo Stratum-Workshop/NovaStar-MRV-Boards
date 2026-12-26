@@ -1,0 +1,53 @@
+Loading into RAM:     [                              ]  0%
+Loading into RAM:     [=                             ]  4%
+Loading into RAM:     [==                            ]  8%
+Loading into RAM:     [===                           ]  13%
+Loading into RAM:     [=====                         ]  17%
+Loading into RAM:     [======                        ]  22%
+Loading into RAM:     [=======                       ]  26%
+Loading into RAM:     [=========                     ]  30%
+Loading into RAM:     [==========                    ]  35%
+Loading into RAM:     [===========                   ]  39%
+Loading into RAM:     [=============                 ]  44%
+Loading into RAM:     [==============                ]  48%
+Loading into RAM:     [===============               ]  52%
+Loading into RAM:     [=================             ]  57%
+Loading into RAM:     [==================            ]  61%
+Loading into RAM:     [===================           ]  66%
+Loading into RAM:     [=====================         ]  70%
+Loading into RAM:     [======================        ]  74%
+Loading into RAM:     [=======================       ]  79%
+Loading into RAM:     [========================      ]  83%
+Loading into RAM:     [==========================    ]  88%
+Loading into RAM:     [===========================   ]  92%
+Loading into RAM:     [============================= ]  97%
+Loading into RAM:     [==============================]  100%
+
+Verifying RAM:        [                              ]  0%
+Verifying RAM:        [=                             ]  4%
+Verifying RAM:        [==                            ]  8%
+Verifying RAM:        [===                           ]  13%
+Verifying RAM:        [=====                         ]  17%
+Verifying RAM:        [======                        ]  22%
+Verifying RAM:        [=======                       ]  26%
+Verifying RAM:        [=========                     ]  30%
+Verifying RAM:        [==========                    ]  35%
+Verifying RAM:        [===========                   ]  39%
+Verifying RAM:        [=============                 ]  44%
+Verifying RAM:        [==============                ]  48%
+Verifying RAM:        [===============               ]  52%
+Verifying RAM:        [=================             ]  57%
+Verifying RAM:        [==================            ]  61%
+Verifying RAM:        [===================           ]  66%
+Verifying RAM:        [=====================         ]  70%
+Verifying RAM:        [======================        ]  74%
+Verifying RAM:        [=======================       ]  79%
+Verifying RAM:        [========================      ]  83%
+Verifying RAM:        [==========================    ]  88%
+Verifying RAM:        [===========================   ]  92%
+Verifying RAM:        [============================= ]  97%
+Verifying RAM:        [==============================]  100%
+
+  OK
+
+The device was rebooted to start the application.

@@ -1,0 +1,2 @@
+{'kind': 'flash_adapter', 'storage': 'RAM', 'sck': 1, 'mosi': 3, 'cs': 5, 'miso': 7, 'opcodes': [159, 5, 3], 'requires': 'MCU_RESET_AND_FPGA_HIGH_Z'}
+[{'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}, {'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}, {'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}]

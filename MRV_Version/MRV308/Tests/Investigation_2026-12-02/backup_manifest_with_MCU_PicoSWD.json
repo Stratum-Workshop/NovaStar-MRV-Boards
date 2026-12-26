@@ -1,0 +1,1141 @@
+{
+  "date": "2026-12-02",
+  "stage": "full direct MCU backup using Pico SWD; previous FPGA/external Flash backups included",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1913,
+      "sha256": "816e9583f5a5f1febd143fca002bff093948ffe04c0efc97f5dd7065dfb23174"
+    },
+    {
+      "path": "REPORT_RU.md",
+      "bytes": 30057,
+      "sha256": "d365451fef1c173fa21a3c8f058e56738f8bedea054cb7cdcfa18934b5f788a8"
+    },
+    {
+      "path": "REPORT_INITIAL_STAGE_BEFORE_PICO_SWD.md",
+      "bytes": 29235,
+      "sha256": "3ad7b4564bb01a470f5701d8cc6077f809c9e27ca4dd74a42d2c34d8906178e1"
+    },
+    {
+      "path": "SWD_PICO_REPORT_RU.md",
+      "bytes": 16535,
+      "sha256": "7b6bd9a0097a407ee47274b96266bca4825a2baf06f6eddc6edcc04772055d54"
+    },
+    {
+      "path": "RP2040_PINOUT_actual_2026-12-02.txt",
+      "bytes": 1128,
+      "sha256": "f25b61b2964a5b722a7cdf3cf20b9527fa7dfa5934658dff35d6de2bf89ba672"
+    },
+    {
+      "path": "dumps/external_spi/external_spi_flash_read1.bin",
+      "bytes": 4194304,
+      "sha256": "01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0"
+    },
+    {
+      "path": "dumps/external_spi/external_spi_flash_read2.bin",
+      "bytes": 4194304,
+      "sha256": "01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0"
+    },
+    {
+      "path": "dumps/external_spi/jedec_identification.json",
+      "bytes": 309,
+      "sha256": "9ecf91f1a4c0a6fc0384ce5206076b0af64fcde301ac5bdc50d9f3c88793d1e3"
+    },
+    {
+      "path": "dumps/external_spi/verification.json",
+      "bytes": 245,
+      "sha256": "031d74896c8867923eb384f2027e63fbaa4bc969c2466f785bc63d038182a52a"
+    },
+    {
+      "path": "dumps/extracted_firmware/extraction_manifest.json",
+      "bytes": 4384,
+      "sha256": "b5848024717e30c30b5e291aec38aa784b6e243c77ecbfe32874d664a3810c6d"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_bitstream_header.txt",
+      "bytes": 357,
+      "sha256": "b02b2164f7f87457843996d1ddc813f021983d0b8589a46b45b5880a214bf128"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_package.bin",
+      "bytes": 182459,
+      "sha256": "a99c8ca12a26e9491a475530e3cedb17f3d0d5e31157e9af1322be14c409a306"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_package_header.bin",
+      "bytes": 256,
+      "sha256": "f4afffeab8388e13ef454c27283a452ef74a045098a5e5d06a98b6142ce5d369"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_payload.bin",
+      "bytes": 182203,
+      "sha256": "fcc2973a35e96aa0d49e20ff1d8fbb98ea3e12901f2ace036c70ae46fe6fc5a7"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_bitstream_header.txt",
+      "bytes": 357,
+      "sha256": "923ebe4e36a8899620f1ca7f800bfb55f3678da64bbf9b32ebce782298821003"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_package.bin",
+      "bytes": 182459,
+      "sha256": "2c4b36b355963ef827bcd192566949801dc3f6205807aa6c76ae105ee4721bc0"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_package_header.bin",
+      "bytes": 256,
+      "sha256": "b8cc4f4f4f8b0f64c2b18b79f04adf79107509c81db63a47afa37aec6a92341d"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_payload.bin",
+      "bytes": 182203,
+      "sha256": "11927469f80c02c7d6095bdeea2edf29968bc6fe2afa108ff26ed3b201abc71c"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_application_08000D00.bin",
+      "bytes": 24452,
+      "sha256": "6a7b789ac2663af66a2508d7ca3a872b898e69664f33fd31ed8b90560bc436d4"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_application_analysis.elf",
+      "bytes": 25220,
+      "sha256": "5895de00abef77e0116dd31ad51f900602d2f5a0081ba907c55454061331b1b7"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_package.bin",
+      "bytes": 24708,
+      "sha256": "2e6ba9e87534ef75ab7d303b2dd498ead317b90ceeefc26e3f48cbc7b0bf1fdf"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_package_header.bin",
+      "bytes": 256,
+      "sha256": "a88e2101ad581c1135350a0ff2acb25df59bed09f3512c123eab8b2b5ab10fec"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_payload.bin",
+      "bytes": 24452,
+      "sha256": "6a7b789ac2663af66a2508d7ca3a872b898e69664f33fd31ed8b90560bc436d4"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_stored_rounded_24KiB.bin",
+      "bytes": 24576,
+      "sha256": "525f01c86e411b0817dde8a1bc25c9c4daeee236a772fb4ac94bad66669e8743"
+    },
+    {
+      "path": "dumps/fpga_original_sram_1125x2376_lsbfirst.bin",
+      "bytes": 334125,
+      "sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12"
+    },
+    {
+      "path": "dumps/fpga_original_sram_restore_VERIFIED.svf",
+      "bytes": 2199770,
+      "sha256": "7877e2816f9617e34179334717298f38d12911058e9e440e82b35a18a97f6b9f"
+    },
+    {
+      "path": "dumps/fpga_sram_isc_attempt.hex",
+      "bytes": 670500,
+      "sha256": "7becf0b3dc35fe0cf1272f29772fbc01cef005e2c4b96071183536bf129193ad"
+    },
+    {
+      "path": "dumps/fpga_sram_isc_repeat.hex",
+      "bytes": 670500,
+      "sha256": "7becf0b3dc35fe0cf1272f29772fbc01cef005e2c4b96071183536bf129193ad"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/GD32F330G8U6_internal_flash_08000000_64KiB.hex",
+      "bytes": 184371,
+      "sha256": "1712d0e030132ec27d2743c21936476508f0a3fff056d27404aec0617c0e5808"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/GD32F330G8U6_internal_flash_08000000_64KiB_read1.bin",
+      "bytes": 65536,
+      "sha256": "6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/GD32F330G8U6_internal_flash_08000000_64KiB_read2.bin",
+      "bytes": 65536,
+      "sha256": "6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/live_sram_20000000.bin",
+      "bytes": 8192,
+      "sha256": "a004edee47e2de49785fd104d51c85b3e41703ff5d53acaa7571c0d3c0422ebb"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/MCU_application_08000D00_confirmed_internal.bin",
+      "bytes": 24452,
+      "sha256": "6a7b789ac2663af66a2508d7ca3a872b898e69664f33fd31ed8b90560bc436d4"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/MCU_backup_verified.json",
+      "bytes": 1711,
+      "sha256": "0ebb81b04a30275c3ef149af865324dcbf0a1394b15397671c21b3aec1a547e7"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/MCU_resident_bootloader_08000000_0D00.bin",
+      "bytes": 3328,
+      "sha256": "ff5521f60cebd068209824427cfd4af43454b12626e5dc11700c63142b4db5af"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/option_bytes_1FFFF800.bin",
+      "bytes": 16,
+      "sha256": "639f516bcf4cef4efe1ac4c1353b0c79d332c378f1d2cf6ba7f3f2c65e857f91"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/pin_tests_and_registers.json",
+      "bytes": 80867,
+      "sha256": "41208f411c96fe98a956e01220d3b639fd2b8127cbbe5ec3bf7fbbad64599ed3"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/system_rom_1FFFEC00_read1.bin",
+      "bytes": 3072,
+      "sha256": "69f76f01f62cbc8fcfd69be5b1ab68e1b02c15ff18b8e14018ac994816f6b75d"
+    },
+    {
+      "path": "dumps/mcu_pico_swd/system_rom_1FFFEC00_read2.bin",
+      "bytes": 3072,
+      "sha256": "69f76f01f62cbc8fcfd69be5b1ab68e1b02c15ff18b8e14018ac994816f6b75d"
+    },
+    {
+      "path": "dumps/pico_current_flash.bin",
+      "bytes": 16777216,
+      "sha256": "a2be386ddc872f4a349e1c3105cf6a646ea85a49ea093ef7863a6ad8cc3ffc6a"
+    },
+    {
+      "path": "analysis/after_original_restore_before_mcu_release/monitor.jsonl",
+      "bytes": 799,
+      "sha256": "2b0c5c1ca3bf0a581e4148dd68f55472a624ccc861f76ab6451358c4fa5ec551"
+    },
+    {
+      "path": "analysis/connections.csv",
+      "bytes": 2710,
+      "sha256": "b9fa8f087b8c41a045a2d4a501730c825cf959bb264e8a7c2c7f68b1a0934f5f"
+    },
+    {
+      "path": "analysis/connectivity_paths.md",
+      "bytes": 2874,
+      "sha256": "9ae7365bbfe5373f7df042ddf83561ab413438eebaef56cb4216b1446f0f8388"
+    },
+    {
+      "path": "analysis/datasheets/802411892-DG02001-SL2-12E-FPGA开发板使用手册-V1-0-2.txt",
+      "bytes": 22134,
+      "sha256": "e3615b95d4e88d6f1cbfbe83e47b97008265968cdf9c4bd5e0b4a63424a50e0f"
+    },
+    {
+      "path": "analysis/datasheets/GD32F330xx Datasheet Rev3.5.txt",
+      "bytes": 137500,
+      "sha256": "95bc4a2b3db88f09f0358c2e1ae1456dcc57f2434bc75a06b0420dafdaf4ec9f"
+    },
+    {
+      "path": "analysis/datasheets/Novastar-MRV308-LED-Receiving-Card-Specification-V1.0.0-1.txt",
+      "bytes": 11574,
+      "sha256": "dcde894dfcfc8afafef8ccdf30ed12e7e41ee2f74ca4aa8a84dd81f3e3fca3f7"
+    },
+    {
+      "path": "analysis/datasheets/RTL8211FD.txt",
+      "bytes": 133824,
+      "sha256": "bb1cd6158582d32ca8c677a28879aa834b0ac05ef02e5eda9e77f8dfa1587478"
+    },
+    {
+      "path": "analysis/datasheets/Sealion 2000 FPGA Family Data Sheet.txt",
+      "bytes": 108344,
+      "sha256": "a1c87affa220c68487cbda402108e12e4d5103b8213c87a77c807278e8026f15"
+    },
+    {
+      "path": "analysis/datasheets/SL2_12E FPGA 器件概述.txt",
+      "bytes": 27506,
+      "sha256": "57315b4d854fc2d0fa5c157fe7dfa1fad312b88c63e1f6282f007b1d67833919"
+    },
+    {
+      "path": "analysis/external_flash/ascii_strings.json",
+      "bytes": 101730,
+      "sha256": "aae85a1a5456c6d9115ab8f4b4841f6b8e0dc629b07052ec1e2b210a9bd99463"
+    },
+    {
+      "path": "analysis/external_flash/sector_statistics.csv",
+      "bytes": 25642,
+      "sha256": "3eb5c863b7957d37f4673a67a3c5bd56818afbcbf4a20ae051a2dcbd9b8c8d11"
+    },
+    {
+      "path": "analysis/external_flash/summary.json",
+      "bytes": 3736,
+      "sha256": "a261ce4bc18c80ff0045fe97be5bc373c19137bd9556451ff6c31143c4b20b08"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_00_2000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "bf924b7b33a7cd65326725de9f8a28f0b381cae747420a0b2e0d4a180c561255"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_00_2000000Hz.json",
+      "bytes": 3933,
+      "sha256": "b1e840cf9284ad9786d986676c3efb55c275e28dbe72d0ecb874347c389b6fd8"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_00_2000000Hz.vcd",
+      "bytes": 834200,
+      "sha256": "ff24bf444263621a52a2d96f65c68187829a5f5a361c463340466ea7c3507030"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_01_2000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "56031eaca8e3ad67eb067b4433e05d2857e32850087f718ce4f2e352027f7d0f"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_01_2000000Hz.json",
+      "bytes": 3933,
+      "sha256": "726388ae423acbb2ea467d2d2fb65b89db717caeb1f1af5cf8382475296882f1"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_01_2000000Hz.vcd",
+      "bytes": 835437,
+      "sha256": "5b6899cd8677658cf9c85e82dc28c451804fed6f4872a2640bf3e41c334a758d"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_02_2000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "401f54a9b50be20548dbf75808533e610f7144b5f6a6dfb15ac65247feaaa052"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_02_2000000Hz.json",
+      "bytes": 3933,
+      "sha256": "50956dc543323826bb59b012bc11e5bfb71bd004de002f689bc0159ca7de6820"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/capture_02_2000000Hz.vcd",
+      "bytes": 834999,
+      "sha256": "8dbb47978a4008040ed63c54a480dc35fac61aaf34cad8f70b643f9135099f0c"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/monitor.jsonl",
+      "bytes": 1530,
+      "sha256": "f79c00975fc5b3d915cf2f8a0370dc578864a874068f5599cc10de3ac6baf81e"
+    },
+    {
+      "path": "analysis/final_factory_boot_uart/uart_decode.json",
+      "bytes": 17440,
+      "sha256": "5ac9e0b2010a44bc37526729190aed916c91a4582e304fc7ee51674a21c0197f"
+    },
+    {
+      "path": "analysis/final_input_observer_v2_1/monitor.jsonl",
+      "bytes": 1221,
+      "sha256": "726a728222bf8f96a5db90957d37c17961181d8a8ac1860a32f26c7c050cd9ca"
+    },
+    {
+      "path": "analysis/fpga_backup_validation.json",
+      "bytes": 977,
+      "sha256": "4a285106f30efe65815ecae67882c86560d025193f0b87d4abd37722885b0dd5"
+    },
+    {
+      "path": "analysis/fpga_measured_connections_with_package.csv",
+      "bytes": 1619,
+      "sha256": "045e8398be398248339b058e4c77ffa7f730aa0f4f115d389fefaf3c34e4abec"
+    },
+    {
+      "path": "analysis/GD32_datasheet_page_15.png",
+      "bytes": 110920,
+      "sha256": "3caf46c3185c8a730abec27b31c9f87be00c95ca631324a1a775840cfe845774"
+    },
+    {
+      "path": "analysis/GD32_datasheet_page_30.png",
+      "bytes": 177172,
+      "sha256": "fa638b5ac4672a4a602ed72c8faa2576716b32f145747c1ba7e1080016303b15"
+    },
+    {
+      "path": "analysis/GD32_datasheet_page_31.png",
+      "bytes": 166058,
+      "sha256": "08c15a5e6ab35ffe3e6daf024e37dbffd15f14a0d7117a7d8f11c7931d855f8d"
+    },
+    {
+      "path": "analysis/GD32_datasheet_page_32.png",
+      "bytes": 187517,
+      "sha256": "722a0135ab9d1f0b728e1e179442582064d5a7cb3bb2e45b51acd66b7374c2a4"
+    },
+    {
+      "path": "analysis/manual_nrst_low/capture_00_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "24ded05179980117c1685a362be6ac11ec5d0e0f6468baac2e7f52aca6681178"
+    },
+    {
+      "path": "analysis/manual_nrst_low/capture_00_125000000Hz.json",
+      "bytes": 2029,
+      "sha256": "7769b678eeb45bd27c6831bece8c1279dc1348ebf8d0da188610d34d621987e9"
+    },
+    {
+      "path": "analysis/manual_nrst_low/capture_00_125000000Hz.vcd",
+      "bytes": 314,
+      "sha256": "b2dc845abc94aa28fff7f6fa2150cebeb2d53b3a5c3aa0d09e96c1ad839d01bf"
+    },
+    {
+      "path": "analysis/manual_nrst_low/monitor.jsonl",
+      "bytes": 1238,
+      "sha256": "81037ad3d8e5a80ebd055364d88c9d3ea2aaf64e8c78b532ad4f418cfdb7ee34"
+    },
+    {
+      "path": "analysis/map_summary.json",
+      "bytes": 26068,
+      "sha256": "19a0dbb5e1c505d811065248f689592e1568be8f544fc5048db89f2e62ff6adf"
+    },
+    {
+      "path": "analysis/MCU_annotated_disassembly.txt",
+      "bytes": 404331,
+      "sha256": "f84f321d7fb3db59494c288387c0e0c0f7836aa1caa60efb032b80c2d6a1b69d"
+    },
+    {
+      "path": "analysis/MCU_application_analysis.json",
+      "bytes": 3495,
+      "sha256": "0e85f3a6588ea3998e8a3bbb65330eec3dce383f2ab9a1459cc2cd132d9b4b67"
+    },
+    {
+      "path": "analysis/MCU_call_graph_edges.json",
+      "bytes": 43143,
+      "sha256": "0258f439ff115043e2bf4035ffd9ae6845dbbb1a96216ee820e6742996d44d33"
+    },
+    {
+      "path": "analysis/MCU_literal_references.json",
+      "bytes": 52687,
+      "sha256": "2fa4c51b44512675e32890f5eb4f00e966789bc5881cef3fecbff89e5e2f62ad"
+    },
+    {
+      "path": "analysis/MCU_resident_bootloader_analysis.json",
+      "bytes": 3330,
+      "sha256": "6beee28e5b688aa9f918bb3318edafafebbb2ac7a2d9838061cce0b2a910ef02"
+    },
+    {
+      "path": "analysis/MCU_resident_bootloader_disassembly.txt",
+      "bytes": 50508,
+      "sha256": "65d5e605576567faf33b4e5067483cc7017293f7143cc1ee4c158af45ba21fa1"
+    },
+    {
+      "path": "analysis/MCU_selected_routines.txt",
+      "bytes": 20519,
+      "sha256": "84c84bccc1f5a2923e56c78a237bf73056bc9ecef41ad3263e8ecd42e1a1755d"
+    },
+    {
+      "path": "analysis/MCU_V1.1.3.0_application_08000D00_disassembly.txt",
+      "bytes": 392440,
+      "sha256": "9b0ae56f1929f2ab3ecc019e0cd2cbed61fb9e3b4a01f217b14b9191b7afd659"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/adc28.json",
+      "bytes": 164,
+      "sha256": "25e68818b679064d9d4ab0290708da7f92b7723c18bf594dc6834ed6295bf911"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_00_100000Hz.bin",
+      "bytes": 131072,
+      "sha256": "666067c463a1606d9f6237a83f41014f839870e4879d97171fa4abf66f17a0a4"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_00_100000Hz.json",
+      "bytes": 3887,
+      "sha256": "32275da83ec65e0d2e63b0611b37be196a4009e40a23840efc74a3ba874767c4"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_00_100000Hz.vcd",
+      "bytes": 378940,
+      "sha256": "5f408e0810a32e2d10e0f4dbe8055549216193e4328f2adca1e98d2e51dffd49"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_01_1000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "8047be8d9e50928d09f7af9d07c7f617f28fb555f376eded797625ebec36bb5c"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_01_1000000Hz.json",
+      "bytes": 3886,
+      "sha256": "aa4ccf7b4bee93b1bce2f00456ab6ea089900b6b3ad0df14d1f2660e8b333b4f"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_01_1000000Hz.vcd",
+      "bytes": 328671,
+      "sha256": "ec82f4b323b290f1bbf1e81d03df3840950c15d06ff26e158447a6ed20aa0779"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_02_10000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "b67a15d8a5fe7e918aa7e7f94bdd6c2e262bcbe0c83042ad78ab3481edf8165e"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_02_10000000Hz.json",
+      "bytes": 3948,
+      "sha256": "2b78660430bf6491f4fd80e6de3b333f995d00690c422d7bc478b06b54aebba9"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/capture_02_10000000Hz.vcd",
+      "bytes": 131206,
+      "sha256": "36f5c4ac6e39d740843366db0a0aac196ac03d16e38034105dda2d55bc4dde9e"
+    },
+    {
+      "path": "analysis/pico_baseline_v2/monitor.jsonl",
+      "bytes": 4197,
+      "sha256": "3b9208c888ad6d6ae56fecfbcd66baf993502b170c551bb2fc65d826fdcb61e2"
+    },
+    {
+      "path": "analysis/pico_highspeed/adc28.json",
+      "bytes": 245,
+      "sha256": "35734b2efeb5e8deab5891d1068186cb4efdf201c344eaa00d7aca70ccf254fc"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_00_62500000Hz.bin",
+      "bytes": 131072,
+      "sha256": "d51cdfe9a1f5601802b1dfc0b7a7e48722e00d0908cdb57593940fd695e7fbdf"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_00_62500000Hz.json",
+      "bytes": 4004,
+      "sha256": "9168ae14fe622fc11c81deac60cc07b8d0197ac1fbe7bdaeeabd2e20acda0269"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_00_62500000Hz.vcd",
+      "bytes": 94028,
+      "sha256": "9a3edb0972a32a50d382a36a8ad44fec175ce66e479219be7d5647d5b91da54d"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_01_62500000Hz.bin",
+      "bytes": 131072,
+      "sha256": "d16f394bca3220fb187a0617d3b5e86af89afe5104fecdb81575ca2b488cf373"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_01_62500000Hz.json",
+      "bytes": 3973,
+      "sha256": "df813c914e120a30f41d8cdbb5617ac337f91ae7287c079ef4acdf7b95887def"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_01_62500000Hz.vcd",
+      "bytes": 94059,
+      "sha256": "3381a004c2513bff8119f65fc347af66f819041ff89619091576486b1fca27d2"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_02_62500000Hz.bin",
+      "bytes": 131072,
+      "sha256": "98eeb920cee0c5f956a48b43ffa2b768de18e2f9c8eed8e5e587aa1f91fdc6fa"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_02_62500000Hz.json",
+      "bytes": 4015,
+      "sha256": "3757aac5ee39f09d161bf5ef86573f8bf1dbe0e575bfa64b9f0f76ede4d39a19"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_02_62500000Hz.vcd",
+      "bytes": 92985,
+      "sha256": "3407fa84a4e787150b8dc6cf3fc3829aa4c91385364aa59e2447435b5a9dfe31"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_03_62500000Hz.bin",
+      "bytes": 131072,
+      "sha256": "fcb6568e9959f9a36c4538a70aef2425710fdcbedc1cae576f469d4fd413bbe1"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_03_62500000Hz.json",
+      "bytes": 3991,
+      "sha256": "c8a99a39787dd2c5df30b91467fb06c73051a6f0d2bb6f295446bfddcdbe0459"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_03_62500000Hz.vcd",
+      "bytes": 94278,
+      "sha256": "21edcf33a7d6fd4662d76da5b0155e986ce7debbf3241c4fadde6f30df8a49ba"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_04_62500000Hz.bin",
+      "bytes": 131072,
+      "sha256": "103d7d67de119897530e49770f2a0e70f434fd8434318a04b43c3b9f3273ff14"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_04_62500000Hz.json",
+      "bytes": 3982,
+      "sha256": "fa7cee3ea7e5cb44cbe09517554a7178feb8428366eeb2bd48425eeea43f01e1"
+    },
+    {
+      "path": "analysis/pico_highspeed/capture_04_62500000Hz.vcd",
+      "bytes": 94413,
+      "sha256": "34081d83d4a9b7b3db61a665ca150f0b897891c0f31566fc27e0964b29acfc99"
+    },
+    {
+      "path": "analysis/pico_highspeed/monitor.jsonl",
+      "bytes": 1205,
+      "sha256": "658739be0c5088c4592f8d6a7a0cc4d39720b8d4a0724111f80ede98e13437f7"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_00_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "07402e21bccfafff088358945fa13c5c43e1e20cd873705d31b210b37fd54192"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_00_125000000Hz.json",
+      "bytes": 3424,
+      "sha256": "75028cab9679bdb985d141f6ebe2ea228964771ce33843594d76ff9136a3708d"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_00_125000000Hz.vcd",
+      "bytes": 196507,
+      "sha256": "b98a192011c91b68b12b08c7aedb04af9a2a21a26bc48b619178ce3852ed4a8b"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_01_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "de7379c4c600665cf92c55d73109fea4af95be12f3694d40cda0e11809260072"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_01_125000000Hz.json",
+      "bytes": 3391,
+      "sha256": "c59de69f0f29272190a4dbe486b183f72fe3f3925f58eeb515f0943047a192e5"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_01_125000000Hz.vcd",
+      "bytes": 196375,
+      "sha256": "33138fe279c434cb82a9a29657e5b2538b736d817bdae4d4c440c441e06225de"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_02_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "ab090c2562ebc260139596280b62f0efa6c6e558f988f6c37ee376f9897d7ddb"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_02_125000000Hz.json",
+      "bytes": 3419,
+      "sha256": "11565379796bec8055a3cbf5b51cf97fa7bd2a889bbbcf4891743d12e620b4a7"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_02_125000000Hz.vcd",
+      "bytes": 192796,
+      "sha256": "3cb5699c36844340f434e89d55a937c41f69f62e6bf8698b56a374267debd470"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_03_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "f18814c42692f1d84a16de76cf9bd6d04990a40aca6115b92f75d593c1a8050b"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_03_125000000Hz.json",
+      "bytes": 3425,
+      "sha256": "d8dc3101d43c69d7fc4ba8536d363a0f93987c9107d71f6d0fdd4c1b88b74fd1"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_03_125000000Hz.vcd",
+      "bytes": 192552,
+      "sha256": "afe8f5cbfefabfcf9f9a53b8676334104f091440b703f267f59ecfd9b9869785"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_04_125000000Hz.bin",
+      "bytes": 131072,
+      "sha256": "523baa874379cc44c2b33744401658fa7acf082e4d0219106bb9a9069b939c0e"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_04_125000000Hz.json",
+      "bytes": 3389,
+      "sha256": "cd7496ad67fc12dc4d9dba11477ad5c443bc9f37ecbcd2cefca5430d1a9add06"
+    },
+    {
+      "path": "analysis/pico_packed125M/capture_04_125000000Hz.vcd",
+      "bytes": 195799,
+      "sha256": "6e3f497ab8812adfae233a40419478f75a0b551ee32f88bd8fed97187b183e14"
+    },
+    {
+      "path": "analysis/pico_packed125M/monitor.jsonl",
+      "bytes": 857,
+      "sha256": "d4d4423ccc228d8da52a03a78db148362751e8b0fd53cd8e84fd5c7a70b10a8e"
+    },
+    {
+      "path": "analysis/spi_decode_summary.json",
+      "bytes": 2194,
+      "sha256": "f2ff9338ee02e4d59654d76dcde1c5bd61185dfe1cd17184045a8fa893c95977"
+    },
+    {
+      "path": "analysis/spi_transactions.csv",
+      "bytes": 96246,
+      "sha256": "257d0f6a7ce6b076767caf7e5fa6b43874cf8cd8dfba7f8a5ee9dd829ebf4b29"
+    },
+    {
+      "path": "analysis/stlink_nrst_verified/pico_nrst_monitor/monitor.jsonl",
+      "bytes": 2529,
+      "sha256": "353b008a0a54a374e90067dc0e7e24571c6081c60d1907fdd05dfcb1b3b7275e"
+    },
+    {
+      "path": "analysis/stlink_nrst_verified/pico_nrst_monitor_console.txt",
+      "bytes": 2698,
+      "sha256": "6258a2e6ee0bd1b022ce6a229c8bdbde732414c3a441be511475e02e8a9b2aa9"
+    },
+    {
+      "path": "analysis/stlink_nrst_verified/stlink_raw_diagnostics.json",
+      "bytes": 541,
+      "sha256": "62194e63d4f8ed6ec6af70abf20cdb029cc115aa48e40e33e12aad3b5a0b6803"
+    },
+    {
+      "path": "analysis/stlink_raw/pico_nrst_monitor/monitor.jsonl",
+      "bytes": 2547,
+      "sha256": "110b896387d13ef7004e0036c434d08d77e58cf976b0c1173345b154c9c0e710"
+    },
+    {
+      "path": "analysis/stlink_raw/pico_nrst_monitor_console.txt",
+      "bytes": 2736,
+      "sha256": "aab66a603efa055f7c950f6bced3f6431e90e8bac0e74d43ab3ae7dc8e560d63"
+    },
+    {
+      "path": "analysis/stlink_raw/stlink_raw_diagnostics.json",
+      "bytes": 541,
+      "sha256": "80ec0009c7accc8dfc4df2df4922351d7d11cfde1984cd57c9cfd64893fe68e7"
+    },
+    {
+      "path": "analysis/swd_pico_basic/flash_verification.json",
+      "bytes": 256,
+      "sha256": "9a5377f52f2afefd5a9b8607798e9fb85bca39715de3c93c2293f3e41ed1ea5a"
+    },
+    {
+      "path": "analysis/swd_pico_basic/GD32F330_internal_flash_64KiB_read1.bin",
+      "bytes": 65536,
+      "sha256": "6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33"
+    },
+    {
+      "path": "analysis/swd_pico_basic/GD32F330_internal_flash_64KiB_read2.bin",
+      "bytes": 65536,
+      "sha256": "6850a8268442c693662cfc095342ca658df075f386da4674c356c5189ad03c33"
+    },
+    {
+      "path": "analysis/swd_pico_basic/results.json",
+      "bytes": 3263,
+      "sha256": "1ae1ae1178604397499d602aa53cde7294823ba9981fb170798a1c26c2fcf5e7"
+    },
+    {
+      "path": "analysis/swd_pico_basic/transcript.jsonl",
+      "bytes": 2214,
+      "sha256": "54cf1840fb018a1206268bf256bd38e767edb9de9f61fa57cdceea46f80d172e"
+    },
+    {
+      "path": "analysis/swd_pico_steady_state/gpio_decoded.json",
+      "bytes": 7389,
+      "sha256": "8a1971c67a167b9034e1afbb77f748693056b95384e6482629f5302f8123b09a"
+    },
+    {
+      "path": "analysis/swd_pico_steady_state/gpio_pinout_with_mcu_pins.csv",
+      "bytes": 1118,
+      "sha256": "04afc39bc143d22d28f631fc4ad9a4b32666a93d4686e318845a765faf8436d3"
+    },
+    {
+      "path": "analysis/swd_pico_steady_state/registers.json",
+      "bytes": 4495,
+      "sha256": "389d9eb5816e7ba94143459447ebfc27e6fa898e5a94301d766fdc8c96090658"
+    },
+    {
+      "path": "analysis/uart_pa9/monitor.jsonl",
+      "bytes": 1220,
+      "sha256": "28e3751b978e11244b1dcda294c31d052a6112aca174d3bace7cc2daa53f309d"
+    },
+    {
+      "path": "analysis/UART_verified_packets.json",
+      "bytes": 828,
+      "sha256": "24fe9f883d438cad34e129ed40b691af6e473de574cda062f5396754041b8a20"
+    },
+    {
+      "path": "logs/after_original_restore_before_mcu_release.txt",
+      "bytes": 940,
+      "sha256": "7bd57c5eca73258ec25bac2c87bc7e70d40f5242191fbc08c6b93ca8f95a2704"
+    },
+    {
+      "path": "logs/external_flash_double_read.txt",
+      "bytes": 1773,
+      "sha256": "3fcb32e1228f7316515c3680cd707286d0f3d96ce5386c6d00d63c263459c7f1"
+    },
+    {
+      "path": "logs/external_flash_identify.txt",
+      "bytes": 375,
+      "sha256": "59f556be43d67c18e726b423c0534cfaf14a7eaa448d041c9c8afe471e0503fe"
+    },
+    {
+      "path": "logs/final_factory_boot_uart.txt",
+      "bytes": 2094,
+      "sha256": "c15c776eed34ffa7112e703c842541541239e657eb3b5aaf1049389710d36243"
+    },
+    {
+      "path": "logs/final_factory_fpga_status.txt",
+      "bytes": 715,
+      "sha256": "553a71937c84711a211fab9a2f9275ff24d9d4e1abf6e239840e0e4be11913d5"
+    },
+    {
+      "path": "logs/final_input_observer_v2_1.txt",
+      "bytes": 1373,
+      "sha256": "aaca8d74d7a2c717e42dd3668afea70452380c617debbf97760ed56df4cb06ee"
+    },
+    {
+      "path": "logs/final_usb_inventory.json",
+      "bytes": 892,
+      "sha256": "a98a0b4299b8613d950721cdaf5ec54abcc01759c4d83bd5a3c9507f2b96066f"
+    },
+    {
+      "path": "logs/fpga_blank_highz_after_normal_boot.txt",
+      "bytes": 1151,
+      "sha256": "8fdfaedb09873dbe32a4b83005a24c5689ec7741392a1853fc6844b32d65c533"
+    },
+    {
+      "path": "logs/fpga_blank_highz_sram_test.txt",
+      "bytes": 914,
+      "sha256": "361005eebff0e1c7552a29623570d2b3aaaf3dbd2d8d60640b275c83903c33aa"
+    },
+    {
+      "path": "logs/fpga_blank_highz_sram_test_absolute_path.txt",
+      "bytes": 1224,
+      "sha256": "168a614774a9fa695476dc45f3921499756112eca2d78ea28ad5d0bbbbe56024"
+    },
+    {
+      "path": "logs/fpga_original_restore_test.txt",
+      "bytes": 1184,
+      "sha256": "892b88f2daed16bb5a202fdd480875a71a2f7c86fa744f193361519fcacfbec4"
+    },
+    {
+      "path": "logs/fpga_readback_isc.txt",
+      "bytes": 2560,
+      "sha256": "8a484e1ddac72bd2a25b6027e9f823375923fc906b01f96d84463fe1a9ea8793"
+    },
+    {
+      "path": "logs/fpga_readback_isc_repeat.txt",
+      "bytes": 2560,
+      "sha256": "8a484e1ddac72bd2a25b6027e9f823375923fc906b01f96d84463fe1a9ea8793"
+    },
+    {
+      "path": "logs/fpga_readback_nonisc.txt",
+      "bytes": 2515,
+      "sha256": "b528227da3c632f8d33787ceffcd62c8422786f1937ea016e1321eaf50107340"
+    },
+    {
+      "path": "logs/fpga_readonly_identity.txt",
+      "bytes": 709,
+      "sha256": "fd842d1faf401d9ec752cca1ae6a6d1196c1126767b56827c74c37914c1c6e47"
+    },
+    {
+      "path": "logs/manual_nrst_low_pico.txt",
+      "bytes": 1540,
+      "sha256": "6ab273f502c4be1977e1d259814c83f765ff03eb09f2d210ff4ec6a8be223a1c"
+    },
+    {
+      "path": "logs/mcu_cube_hotplug.txt",
+      "bytes": 484,
+      "sha256": "cd6dbb979710a0a1159fe97cc2453f0d27a203b52500da18816fa7b70649ca0f"
+    },
+    {
+      "path": "logs/mcu_cube_nrst_connected.txt",
+      "bytes": 484,
+      "sha256": "cd6dbb979710a0a1159fe97cc2453f0d27a203b52500da18816fa7b70649ca0f"
+    },
+    {
+      "path": "logs/mcu_cube_swd_swapped.txt",
+      "bytes": 484,
+      "sha256": "cd6dbb979710a0a1159fe97cc2453f0d27a203b52500da18816fa7b70649ca0f"
+    },
+    {
+      "path": "logs/mcu_cube_under_reset.txt",
+      "bytes": 484,
+      "sha256": "cd6dbb979710a0a1159fe97cc2453f0d27a203b52500da18816fa7b70649ca0f"
+    },
+    {
+      "path": "logs/mcu_openocd_confirmed_nrst_low.txt",
+      "bytes": 394,
+      "sha256": "4549333c8ae9b22e54be0ac098712a9103facadee2bf7c069e728a2f4b8214c6"
+    },
+    {
+      "path": "logs/mcu_openocd_generic_gd32_underreset.txt",
+      "bytes": 568,
+      "sha256": "6e497e5b11a021822c83502cca3c087c2e5de8e955c4772a384386d5059e7343"
+    },
+    {
+      "path": "logs/mcu_openocd_hla_underreset_swapped.txt",
+      "bytes": 482,
+      "sha256": "5544bf331d666530e0fd5f7695acdac7fa9c174e3b55748565d80c350fdb49cc"
+    },
+    {
+      "path": "logs/mcu_openocd_hotplug.txt",
+      "bytes": 197,
+      "sha256": "81934905bbdb3f8e03bbaf6b0cdeb69dcbe9e76a51ed6067af1d9737e1787a81"
+    },
+    {
+      "path": "logs/mcu_openocd_manual_nrst_low.txt",
+      "bytes": 394,
+      "sha256": "4549333c8ae9b22e54be0ac098712a9103facadee2bf7c069e728a2f4b8214c6"
+    },
+    {
+      "path": "logs/mcu_openocd_swd100.txt",
+      "bytes": 341,
+      "sha256": "470ff97b24cf35ee436d1e758fd16fa3af2be00ba90af32a7b440b5fae31bce0"
+    },
+    {
+      "path": "logs/mcu_openocd_swd_restored.txt",
+      "bytes": 394,
+      "sha256": "4549333c8ae9b22e54be0ac098712a9103facadee2bf7c069e728a2f4b8214c6"
+    },
+    {
+      "path": "logs/mcu_swd_steady_state.txt",
+      "bytes": 8713,
+      "sha256": "6e47b792986508340de5ecf03bbe5f40ea787365120118075e46dae1387efd1f"
+    },
+    {
+      "path": "logs/network_adapters.json",
+      "bytes": 828,
+      "sha256": "52c1d31b218aa317ff2611923284ee8ea9b2374dc905b183a5d93b8b409eed54"
+    },
+    {
+      "path": "logs/pico_backup.txt",
+      "bytes": 12731,
+      "sha256": "a7393fbb9f8c8596f01b8a42e62d80e58cee75608f31d1ad2a0eb5a38dde8909"
+    },
+    {
+      "path": "logs/pico_baseline_v2.txt",
+      "bytes": 4968,
+      "sha256": "e039cbd57281ebacf84d12e5909f2cd65cc3b3c7dd3b021fd718f3837851d4d3"
+    },
+    {
+      "path": "logs/pico_final_v2_1_ram_load.txt",
+      "bytes": 2987,
+      "sha256": "ee9d9d076c85d60876c29d0c69147829532f3782a6899c1346014436643e15b0"
+    },
+    {
+      "path": "logs/pico_flash_reader_ram_load.txt",
+      "bytes": 2987,
+      "sha256": "ca8d7e1f05645e3550857b01539e1c95f7fae92622dcc32f55aaf814d4da10ee"
+    },
+    {
+      "path": "logs/pico_highspeed.txt",
+      "bytes": 2344,
+      "sha256": "50d29c436a1bfc89e585291ee895c902df7e4561f36ff245ae1df8a22c105cdb"
+    },
+    {
+      "path": "logs/pico_observer_final_load.txt",
+      "bytes": 2987,
+      "sha256": "ee9d9d076c85d60876c29d0c69147829532f3782a6899c1346014436643e15b0"
+    },
+    {
+      "path": "logs/pico_packed125M.txt",
+      "bytes": 1616,
+      "sha256": "820e248361f13d7cb01be590bf26db7d178c1f33fe1d4ad2f8c42ab156e50d50"
+    },
+    {
+      "path": "logs/pico_ram_load.txt",
+      "bytes": 2987,
+      "sha256": "ca8d7e1f05645e3550857b01539e1c95f7fae92622dcc32f55aaf814d4da10ee"
+    },
+    {
+      "path": "logs/pico_ram_load_highspeed.txt",
+      "bytes": 61,
+      "sha256": "89c450f0b610aa6160c3e3f97423de55f129ef7ae213cdb4f0bd86b1d35c5145"
+    },
+    {
+      "path": "logs/pico_ram_load_highspeed_retry.txt",
+      "bytes": 2987,
+      "sha256": "ca8d7e1f05645e3550857b01539e1c95f7fae92622dcc32f55aaf814d4da10ee"
+    },
+    {
+      "path": "logs/pico_ram_load_packed.txt",
+      "bytes": 2987,
+      "sha256": "07be8ffbef03fee0817f3427522db0781a8f463d0a2577875317edf62fc7eed6"
+    },
+    {
+      "path": "logs/pico_swd_probe_ram_load.txt",
+      "bytes": 2987,
+      "sha256": "2ae593defab9670f3e1cf69518795db7d7c3c9e5b1aad98b1c2013677e9b8a53"
+    },
+    {
+      "path": "logs/stlink_nrst_control_probe.txt",
+      "bytes": 642,
+      "sha256": "4f83ab7f1de7590f5e71d2b3878dd42aeadc6b8f1840478ccc5d47b5719b8445"
+    },
+    {
+      "path": "logs/stlink_nrst_verified.txt",
+      "bytes": 3118,
+      "sha256": "9ac1a8f5dd3a3d300dc910075f2701e1423c6a7554d518b9f38bf2bf8a8e2e0b"
+    },
+    {
+      "path": "logs/stlink_raw.txt",
+      "bytes": 3746,
+      "sha256": "0a3ad31c11ac4b6e7c13316f9e790b9638295cbec15befda7411b8024daab6da"
+    },
+    {
+      "path": "logs/swd_pico_basic.txt",
+      "bytes": 2828,
+      "sha256": "5118fb20e8feeb4c2c2abb57f8d7cd4814a1ac68e222760beabcac78a5ec8b12"
+    },
+    {
+      "path": "logs/swd_pico_details.txt",
+      "bytes": 7059,
+      "sha256": "56705d97bdbb52854a1b1582a59ef9f92137f89c6873da5846b2fdda898cc8e8"
+    },
+    {
+      "path": "logs/uart_pa9_capture.txt",
+      "bytes": 1646,
+      "sha256": "b4cdef9941f6bbba238d49f228d4ff897c19f13aa40e87616ef5916a9d65e5ba"
+    },
+    {
+      "path": "pico/capture_v2.py",
+      "bytes": 4381,
+      "sha256": "396541ce213cc9939db2a19ee66dde3939754b82ebb896aa1fc28a83ed5e378b"
+    },
+    {
+      "path": "pico/CMakeLists.txt",
+      "bytes": 1440,
+      "sha256": "8f0d096a1c489dcf6adfa56e2afead69643c5a730fc8e28cf6733734f8a53c8b"
+    },
+    {
+      "path": "pico/dump_spi_flash.py",
+      "bytes": 2691,
+      "sha256": "a62e6512b382093f4bdef4ac2ba482bbac5996a608475d5dcf653c849eb016fe"
+    },
+    {
+      "path": "pico/flash_reader.c",
+      "bytes": 3003,
+      "sha256": "53715a2ccdef39c543587eb095eef318c5fcff52d1ceab1bb022cbdf9e5123ff"
+    },
+    {
+      "path": "pico/mrv308_flash_reader.elf",
+      "bytes": 725008,
+      "sha256": "dd590d4961e1bed6891cb464fb0908c5cc113c90f2e3896bc48e6a74ebd6a84e"
+    },
+    {
+      "path": "pico/mrv308_flash_reader.uf2",
+      "bytes": 185344,
+      "sha256": "b5c3488f5df928b4bdf5f72b20478746ee74950613ac8671b1d6bf19000d968a"
+    },
+    {
+      "path": "pico/mrv308_observer_v2.elf",
+      "bytes": 743768,
+      "sha256": "7293805c655f51862f302e9d32b65f0903da5a815436bbfdeb16cb2d452b83a1"
+    },
+    {
+      "path": "pico/mrv308_observer_v2.uf2",
+      "bytes": 186368,
+      "sha256": "e2c97feb25d83003f56d8eb4c33bbebf6d1df141c84815cd5ad2c6c38aec40a0"
+    },
+    {
+      "path": "pico/mrv308_swd_probe.elf",
+      "bytes": 749136,
+      "sha256": "fc9e646f8d6dcbc7b88dfae821fae1f50c120b4b19dfe40919f42fe50788d553"
+    },
+    {
+      "path": "pico/mrv308_swd_probe.uf2",
+      "bytes": 185856,
+      "sha256": "e995b0be6819313bff24beba9886bcb19923ce1db207d5daaedf255a61fcdffe"
+    },
+    {
+      "path": "pico/observer.c",
+      "bytes": 5985,
+      "sha256": "c25060ef24ef8b642ee2762defd97c1bb5b7cddabd683189bd890d7c9bcf3239"
+    },
+    {
+      "path": "pico/swd_probe.c",
+      "bytes": 9641,
+      "sha256": "aee9f7e010a912697cb8495e2fe9fd704d537ca5244aa1cf0eaedd333f9689bb"
+    },
+    {
+      "path": "tools/analyze_flash.py",
+      "bytes": 3984,
+      "sha256": "46a49590243ada20badb7b5399f6227fe8b2c72302b2aaa40d54e5b642c31f42"
+    },
+    {
+      "path": "tools/annotate_mcu.py",
+      "bytes": 2999,
+      "sha256": "ec09b909269ddc6e9afe4d41d5ad98eac7304d06f70b8bf70fa9def413ff8f39"
+    },
+    {
+      "path": "tools/capture_v2.py",
+      "bytes": 4167,
+      "sha256": "5f84c7e08677ffffa0f169c39020b351856fddb87de990963a3f73445413d806"
+    },
+    {
+      "path": "tools/decode_spi.py",
+      "bytes": 3298,
+      "sha256": "b9309209d39fc20c6c821959ab006046beb8d6a1badcaac3b3c06efb4578f97c"
+    },
+    {
+      "path": "tools/decode_uart.py",
+      "bytes": 2139,
+      "sha256": "fd8a55ddf97dde57a0ff6fb5134a7970116bf79f71d74803d3bb38f3f3e57f59"
+    },
+    {
+      "path": "tools/extract_packages.py",
+      "bytes": 2012,
+      "sha256": "87ed4e0f3cab041558e06975581e61db4c3d609eeaaac450ffca7cd2fd97b306"
+    },
+    {
+      "path": "tools/extract_sources.py",
+      "bytes": 2793,
+      "sha256": "f745d35f875c304b759d8dfee0ad66589d4ef4f3f3c1f4ed15b20c7951f6851e"
+    },
+    {
+      "path": "tools/fpga_readback_isc.cfg",
+      "bytes": 1049,
+      "sha256": "8a3ea162b0d68724dd953b3429174dacd02e725ac74a732647e68e097bd1d26b"
+    },
+    {
+      "path": "tools/fpga_readback_nonisc.cfg",
+      "bytes": 773,
+      "sha256": "8d63f0614b70b8f8c97e155714eee30e45ac52895f38a0890d52990df15a900e"
+    },
+    {
+      "path": "tools/fpga_readback_safe.cfg",
+      "bytes": 1439,
+      "sha256": "df9e70e1265ff0201fd9c0d3ff90590f22eb99d99a9191e0b32501b690ae14ad"
+    },
+    {
+      "path": "tools/inspect_packages.py",
+      "bytes": 671,
+      "sha256": "924d1b00d08dfb02694f1c70b13d8f889e57aab34ba69890b4c3bf14d4b6e2cd"
+    },
+    {
+      "path": "tools/package_readback.py",
+      "bytes": 3226,
+      "sha256": "f60557f92b201edd37bbdcef55c72040c9f3a40c4809053264631c303fb4df3f"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 6923,
+      "sha256": "2f9c081ffb6c235e77c09cdba6fa30d4f40407c8146b2d2ad6e799b06cfa5f9e"
+    },
+    {
+      "path": "tools/stlink_readonly.py",
+      "bytes": 3813,
+      "sha256": "a4fb6a7c79d620a4a985764b707a90b2079f41ba2e37e0fc9c030bc29fe18849"
+    },
+    {
+      "path": "swd_pico/analyze_mcu_pico.py",
+      "bytes": 3320,
+      "sha256": "e43ca8c2a2a3efa8507fe53c4c8712fd838fe639e7c4ce9812456b0489abac71"
+    },
+    {
+      "path": "swd_pico/analyze_resident_bootloader.py",
+      "bytes": 4169,
+      "sha256": "21ff022c9982994dfa9e736821de0efcb15d970c1aaa6c947c34022b8cfe3a72"
+    },
+    {
+      "path": "swd_pico/mcu_steady_state.py",
+      "bytes": 2459,
+      "sha256": "a67b6f3cb7847d72b99744814c3de9ef6e8840af7eb779f6ccb8b20f1ae85eda"
+    },
+    {
+      "path": "swd_pico/mrv308_swd_probe.elf",
+      "bytes": 749136,
+      "sha256": "fc9e646f8d6dcbc7b88dfae821fae1f50c120b4b19dfe40919f42fe50788d553"
+    },
+    {
+      "path": "swd_pico/mrv308_swd_probe.uf2",
+      "bytes": 185856,
+      "sha256": "e995b0be6819313bff24beba9886bcb19923ce1db207d5daaedf255a61fcdffe"
+    },
+    {
+      "path": "swd_pico/pico_swd_details.py",
+      "bytes": 3308,
+      "sha256": "de9598183f6950ce4580c341c9a85e22b614799f745ea45952e0ac423cc61660"
+    },
+    {
+      "path": "swd_pico/README.md",
+      "bytes": 3299,
+      "sha256": "42723ad9e1f84ced012b96b9f86ba0fe1f99eae3b0dc06df0cd4bf9b7e7e3f1b"
+    },
+    {
+      "path": "swd_pico/swd_probe.c",
+      "bytes": 9641,
+      "sha256": "aee9f7e010a912697cb8495e2fe9fd704d537ca5244aa1cf0eaedd333f9689bb"
+    },
+    {
+      "path": "swd_pico/sweep_pico_swd.py",
+      "bytes": 4303,
+      "sha256": "303dfdcba124e6411be90763a5d7e2c27483b7c8a0a3f57f9748bd4b1676bd35"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "file": "hardware_capture_tx_20261203_130701.bin",
+  "raw_length": 354,
+  "fcs_ok": true,
+  "dst_mac": "ff:ff:ff:ff:ff:ff",
+  "src_mac": "02:4d:52:56:03:08",
+  "ethertype": "0800",
+  "src_ip": "0.0.0.0",
+  "dst_ip": "255.255.255.255",
+  "ip_checksum_ok": true,
+  "src_port": 68,
+  "dst_port": 67,
+  "udp_checksum_ok": true,
+  "bootp_op": 1,
+  "xid": "4d525631",
+  "yiaddr": "0.0.0.0",
+  "chaddr": "02:4d:52:56:03:08",
+  "dhcp_options": {
+    "53": "01",
+    "61": "01024d52560308",
+    "55": "0103063336"
+  }
+}

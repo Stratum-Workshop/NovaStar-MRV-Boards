@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-12-03T13:19:41.9854254+03:00",
+  "stale": false,
+  "fromCache": false,
+  "route": "HTTP 192.168.1.1:80",
+  "router": {
+    "name": "Keenetic Start",
+    "model": "Start (KN-1111)",
+    "firmware": "4.03.C.10.0-1"
+  },
+  "client": {
+    "name": "02:4d:52:56:03:08",
+    "ipAddress": "192.168.1.60",
+    "macAddress": "02:4d:52:56:03:08",
+    "interface": "Home",
+    "status": "В сети",
+    "statusColor": "#45D6A5",
+    "connectionType": "Провод",
+    "signal": "—",
+    "linkSpeed": "—",
+    "received": "0 Б",
+    "sent": "0 Б",
+    "downloadSpeed": "—",
+    "uploadSpeed": "—",
+    "registered": false
+  }
+}

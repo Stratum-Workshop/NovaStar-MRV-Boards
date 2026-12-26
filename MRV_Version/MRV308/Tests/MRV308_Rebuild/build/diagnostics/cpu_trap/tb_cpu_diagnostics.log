@@ -1,0 +1,2 @@
+CPU diagnostic injected-trap -> PASS; restarts=   13 PC=00000004 IR=ffffffff boot=00005197
+../evidence/fpga_research_2026-12-14/tb_cpu_diagnostics.v:30: $finish called at 5120000 (1ps)

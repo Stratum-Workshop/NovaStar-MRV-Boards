@@ -1,0 +1,32 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.v text eol=lf
+*.sv text eol=lf
+*.sdc text eol=lf
+*.upc text eol=lf
+*.json text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.bin binary
+# Exact byte hashes are part of these recorded artifacts. Never normalize them.
+**/fixtures/** -text
+**/evidence/** -text
+**/SHA256SUMS* -text
+**/source_manifest.json -text
+**/dhcp_fpga_2026-12-03/** -text
+**/telemetry_2026-12-03/** -text
+**/network_2026-12-03/** -text
+**/SVF_OpenOCD_Test/** -text
+**/rtl/** -text
+**/fpga_fw/** -text
+**/pico_bridge6/** -text
+**/pico_jtag/** -text
+**/jtag_pico_2026-12-04/** -text
+**/diagnostics/** -text
+**/Datasheets/** -text
+"**/Board Image/**" -text

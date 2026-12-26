@@ -1,0 +1,6 @@
+Host GCC: gcc.exe (GCC) 16.2.0
+Arm GCC: arm-none-eabi-gcc.exe (Arm GNU Toolchain 15.2.Rel1 (Build arm-15.86)) 15.2.1 20251203
+RISC-V GCC: riscv-none-elf-gcc.exe (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0
+Icarus: Icarus Verilog version 13.0 (stable) (v13_0)
+Python: Python 3.8.10
+PowerShell: 7.7.0

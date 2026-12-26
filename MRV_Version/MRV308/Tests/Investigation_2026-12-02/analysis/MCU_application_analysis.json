@@ -1,0 +1,134 @@
+{
+  "application_origin": "0x8000d00",
+  "payload_bytes": 24452,
+  "end_exclusive": "0x8006c84",
+  "initial_sp": "0x20001508",
+  "reset_vector": "0x8000e71",
+  "reset_handler_file_offset": "0x170",
+  "default_handler_file_offset": "0x18a",
+  "default_handler_address": "0x08000e8a",
+  "reset_handler_bytes": "0648804706480047",
+  "default_handler_bytes": "fee7",
+  "reset_calls_system_init": "0x08004ec8",
+  "c_runtime_entry": "0x08000e5a",
+  "resident_bootloader_range_not_backed_up": "0x08000000..0x08000cff",
+  "peripheral_literal_references": [
+    {
+      "instruction": "0x8001550",
+      "literal_address": "0x8001620",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x800236a",
+      "literal_address": "0x80023a8",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x800243c",
+      "literal_address": "0x80024dc",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x8003e48",
+      "literal_address": "0x8003e5c",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x8004224",
+      "literal_address": "0x800425c",
+      "value": "0x40013000",
+      "name": "SPI0"
+    },
+    {
+      "instruction": "0x8004270",
+      "literal_address": "0x80042e8",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x80042c6",
+      "literal_address": "0x80042f8",
+      "value": "0x40013000",
+      "name": "SPI0"
+    },
+    {
+      "instruction": "0x8004738",
+      "literal_address": "0x80047b8",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x80048b6",
+      "literal_address": "0x8004950",
+      "value": "0x40013000",
+      "name": "SPI0"
+    },
+    {
+      "instruction": "0x80049b0",
+      "literal_address": "0x8004a20",
+      "value": "0x40013000",
+      "name": "SPI0"
+    },
+    {
+      "instruction": "0x8004ec8",
+      "literal_address": "0x8004f14",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x8004fc6",
+      "literal_address": "0x8005080",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x8005134",
+      "literal_address": "0x80051b4",
+      "value": "0x40021000",
+      "name": "RCU"
+    },
+    {
+      "instruction": "0x8005178",
+      "literal_address": "0x80051b8",
+      "value": "0x40013800",
+      "name": "USART0"
+    },
+    {
+      "instruction": "0x800518c",
+      "literal_address": "0x80051b8",
+      "value": "0x40013800",
+      "name": "USART0"
+    },
+    {
+      "instruction": "0x80051aa",
+      "literal_address": "0x80051b8",
+      "value": "0x40013800",
+      "name": "USART0"
+    },
+    {
+      "instruction": "0x8005728",
+      "literal_address": "0x8005b24",
+      "value": "0xe000ed08",
+      "name": "SCB_VTOR"
+    },
+    {
+      "instruction": "0x80069f4",
+      "literal_address": "0x8006ad0",
+      "value": "0x40013000",
+      "name": "SPI0"
+    },
+    {
+      "instruction": "0x8006a26",
+      "literal_address": "0x8006ad0",
+      "value": "0x40013000",
+      "name": "SPI0"
+    }
+  ],
+  "direct_call_edges": 719,
+  "function_call_targets": 108,
+  "warning": "This is an external update application image, not a direct internal Flash backup. Do not write it at 0x08000000 or assume resident bootloader/option bytes were saved."
+}

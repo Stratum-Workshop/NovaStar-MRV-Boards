@@ -1,0 +1,50 @@
+﻿FPGA_U1_ball,bank,signal,group,direction_at_FPGA,connected_to,evidence,notes
+M1,B2,RXC,Ethernet U6,input,U6.27,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+M2,B2,RXC,Ethernet U7,input,U7.27,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+B1,B1,RXCTL,Ethernet U6,input,U6.26,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+K2,B2,RXCTL,Ethernet U7,input,U7.26,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+C2,B1,RXD0,Ethernet U6,input,U6.25,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+K1,B2,RXD0,Ethernet U7,input,U7.25,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+C1,B1,RXD1,Ethernet U6,input,U6.24,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+L2,B2,RXD1,Ethernet U7,input,U7.24,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+D2,B1,RXD2,Ethernet U6,input,U6.23,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+L1,B2,RXD2,Ethernet U7,input,U7.23,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+D1,B1,RXD3,Ethernet U6,input,U6.22,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+L3,B2,RXD3,Ethernet U7,input,U7.22,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+F2,B1,TXC,Ethernet U6,output,U6.20,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+N1,B2,TXC,Ethernet U7,output,U7.20,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+F1,B1,TXCTL,Ethernet U6,output,U6.19,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+N2,B2,TXCTL,Ethernet U7,output,U7.19,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+G2,B1,TXD0,Ethernet U6,output,U6.18,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+P1,B2,TXD0,Ethernet U7,output,U7.18,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+G1,B1,TXD1,Ethernet U6,output,U6.17,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+P2,B2,TXD1,Ethernet U7,output,U7.17,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+J2,B2,TXD2,Ethernet U6,output,U6.16,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+R1,B2,TXD2,Ethernet U7,output,U7.16,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+J1,B2,TXD3,Ethernet U6,output,U6.15,continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback,U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested
+T2,B3,TXD3,Ethernet U7,output,U7.15,continuity + PHY pinout,Connection and pin function established; separate second RJ link test not performed
+E1,B1,CLKOUT 25 MHz,Clock,input,U6.35,continuity + PHY clock register + running FPGA PLL/DHCP test,RTL port name clk_125mhz is historical; physical input is 25 MHz
+M6,B3,SPI SCK,MCU / configuration,input,U5.11 PA5; J6.9; U26.6 (Flash SCK),continuity + MCU SPI0 configuration + live capture + Pico/FPGA SPI test,SPI bus shared with external Flash
+L6,B2,SPI MOSI,MCU / configuration,input,U5.13 PA7; J6.7; U26.5 (Flash SI),continuity + MCU firmware + live capture + Pico/FPGA SPI test,
+N5,B3,SPI MISO,MCU / configuration,output/tri-state,U5.12 PA6; J6.3; U26.2 (Flash SO),continuity + live capture + FPGA status readout,Shared with Flash SO; selected devices must release MISO when inactive
+P8,B3,FPGA /CS,MCU / configuration,input,U5.10 PA4,continuity + MCU routines 0x0800671A/0x08006792,Factory protocol; custom diagnostic SPI used an idle gap instead of this pin
+N3,B3,MCU USART0_TX line,MCU / configuration,MCU drives this net,U5.19 PA9; J6.6,continuity + MCU USART registers + captured UART 115200 8N1,Identifies MCU TX; original FPGA UART receiver behavior is not reconstructed
+L4,B2,MCU USART0_RX line,MCU / configuration,not established for FPGA,U5.20 PA10; J6.8,continuity + MCU USART0_RX configuration,No confirmed FPGA UART transmission test on this net
+H2,B1,DATA0 configuration,MCU / configuration,input during PS configuration,U5.2 PF0,continuity + SL2-12E-F256 pinout + MCU GPIO configuration,User function after configuration not assigned
+H5,B1,nCONFIG,MCU / configuration,input,U5.3 PF1,continuity + SL2-12E-F256 pinout + MCU GPIO configuration,Active low; pull-up noted in map
+H1,B1,DCLK / shared PHY MDC,MCU / configuration,input in board PS mode,U5.25 PB4; U6.13 MDC; U7.13 MDC,continuity + package pinout + verified MDIO through MCU PB4,MDC transaction on this net verified without interrupting FPGA test
+D3,B8,74HC245 connected channel,Buffer wiring,not established,U15.12,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+A3,B8,74HC245 connected channel,Buffer wiring,not established,U15.13,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+B3,B8,74HC245 connected channel,Buffer wiring,not established,U15.14,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+A4,B8,74HC245 connected channel,Buffer wiring,not established,U15.15,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+B4,B8,74HC245 connected channel,Buffer wiring,not established,U25.14,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+A5,B8,74HC245 connected channel,Buffer wiring,not established,U25.15,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+B5,B8,74HC245 connected channel,Buffer wiring,not established,U25.16,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+A6,B8,74HC245 connected channel,Buffer wiring,not established,U25.17,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+B6,B8,74HC245 connected channel,Buffer wiring,not established,U25.18,confirmed continuity in RX708_3.fpgamap.json,HUB75 RGB/address/CLK/LAT/OE assignment not established
+A2,B8,S1/D1/J9 shared resistive network,Board control,not established,S1.3; J9.2 via R24; J9.5 via R20; D1.K via resistor network,confirmed continuity; resistor paths kept distinct,Logical function not established; these endpoints are not all direct shorts
+H3,B1,TCK,JTAG,input,USB-Blaster JTAG chain (board connector pad numbers not assigned),SL2-12E-F256 package table + successful IDCODE/program/full readback,Do not transfer development-board connector numbering to MRV308
+J5,B1,TMS,JTAG,input,USB-Blaster JTAG chain (board connector pad numbers not assigned),SL2-12E-F256 package table + successful IDCODE/program/full readback,Do not transfer development-board connector numbering to MRV308
+H4,B1,TDI,JTAG,input,USB-Blaster JTAG chain (board connector pad numbers not assigned),SL2-12E-F256 package table + successful IDCODE/program/full readback,Do not transfer development-board connector numbering to MRV308
+J4,B1,TDO,JTAG,output,USB-Blaster JTAG chain (board connector pad numbers not assigned),SL2-12E-F256 package table + successful IDCODE/program/full readback,Do not transfer development-board connector numbering to MRV308
+J3,B1,nCE tied LOW,Configuration strap,input held low,GND,confirmed continuity note + SL2-12E-F256 nCE package function,"This is nCE strapped to GND, not a dedicated power ground ball"

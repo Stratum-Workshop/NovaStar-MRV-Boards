@@ -1,0 +1,333 @@
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 21:24:40 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 20
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+#
+#########################   [User Specified Path]   ########################
+#  From    : 
+#  To      : phy0_tx_clk phy0_tx_ctl phy0_txd[0] phy0_txd[1] phy0_txd[2] phy0_txd[3]
+#  Through : 
+#  Exclude :  
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 5080 ps
+From  : phy0_tx_clk_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_tx_clk             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+=========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC   |      NET      | FO# |
+=========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |         | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |         | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7    | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |         | gtx_clk       | 906 |
+| phy0_tx_clk_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L7C | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --      | --            | --  |
+| phy0_tx_clk_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |         | phy0_tx_clk_c | 1   |
+| phy0_tx_clk/IOLDO               |        PIO         |     0 |   2925 |      net      | PL7C    | phy0_tx_clk_c |     |
+| phy0_tx_clk/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |         | phy0_tx_clk   | 2   |
+| phy0_tx_clk                     | mrv308_rebuild_top |     0 |   2925 |      net      |         | phy0_tx_clk   |     |
+=========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+
+
+********************
+* Path 2
+********************
+Slack : 5080 ps
+From  : phy0_tx_ctl_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_tx_ctl             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+=========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC   |      NET      | FO# |
+=========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |         | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |         | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7    | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |         | gtx_clk       | 906 |
+| phy0_tx_ctl_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L7D | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --      | --            | --  |
+| phy0_tx_ctl_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |         | phy0_tx_ctl_c | 1   |
+| phy0_tx_ctl/IOLDO               |        PIO         |     0 |   2925 |      net      | PL7D    | phy0_tx_ctl_c |     |
+| phy0_tx_ctl/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |         | phy0_tx_ctl   | 2   |
+| phy0_tx_ctl                     | mrv308_rebuild_top |     0 |   2925 |      net      |         | phy0_tx_ctl   |     |
+=========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+
+
+********************
+* Path 3
+********************
+Slack : 5080 ps
+From  : phy0_txd[1]_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_txd[1]             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+=========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC   |      NET      | FO# |
+=========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |         | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |         | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7    | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |         | gtx_clk       | 906 |
+| phy0_txd[1]_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L9B | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --      | --            | --  |
+| phy0_txd[1]_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |         | phy0_txd[1]_c | 1   |
+| phy0_txd[1]/IOLDO               |        PIO         |     0 |   2925 |      net      | PL9B    | phy0_txd[1]_c |     |
+| phy0_txd[1]/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |         | phy0_txd[1]   | 2   |
+| phy0_txd[1]                     | mrv308_rebuild_top |     0 |   2925 |      net      |         | phy0_txd[1]   |     |
+=========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+
+
+********************
+* Path 4
+********************
+Slack : 5080 ps
+From  : phy0_txd[3]_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_txd[3]             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC    |      NET      | FO# |
+==========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |          | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |          | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7     | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |          | gtx_clk       | 906 |
+| phy0_txd[3]_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L26D | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --       | --            | --  |
+| phy0_txd[3]_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |          | phy0_txd[3]_c | 1   |
+| phy0_txd[3]/IOLDO               |        PIO         |     0 |   2925 |      net      | PL26D    | phy0_txd[3]_c |     |
+| phy0_txd[3]/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |          | phy0_txd[3]   | 2   |
+| phy0_txd[3]                     | mrv308_rebuild_top |     0 |   2925 |      net      |          | phy0_txd[3]   |     |
+==========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+
+
+********************
+* Path 5
+********************
+Slack : 5080 ps
+From  : phy0_txd[2]_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_txd[2]             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC    |      NET      | FO# |
+==========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |          | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |          | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7     | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |          | gtx_clk       | 906 |
+| phy0_txd[2]_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L26C | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --       | --            | --  |
+| phy0_txd[2]_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |          | phy0_txd[2]_c | 1   |
+| phy0_txd[2]/IOLDO               |        PIO         |     0 |   2925 |      net      | PL26C    | phy0_txd[2]_c |     |
+| phy0_txd[2]/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |          | phy0_txd[2]   | 2   |
+| phy0_txd[2]                     | mrv308_rebuild_top |     0 |   2925 |      net      |          | phy0_txd[2]   |     |
+==========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+
+
+********************
+* Path 6
+********************
+Slack : 5080 ps
+From  : phy0_txd[0]_MGIOL/IOLDO [launch  clock : sys125, rising edge 1]
+To    : phy0_txd[0]             [capture clock : sys125, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+=========================================================================================================================
+|              NODE               |        CELL        | DELAY |   AT   |     TYPE      |   LOC   |      NET      | FO# |
+=========================================================================================================================
+| CLOCK'sys125                    |        N/A         |     0 | Tlat:0 |               |         | N/A           |     |
+| clock_generator/PLLInst_0/CLKOP |        PLL         |     0 |      0 | clock_latency |         | pll_clk       | 1   |
+| tx_clock/CLKI                   |        DCC         |   311 |    311 |      net      | DCC7    | pll_clk       |     |
+| tx_clock/CLKO                   |        DCC         |     0 |    311 |    DCC_DEL    |         | gtx_clk       | 906 |
+| phy0_txd[0]_MGIOL/CLK           |      IOLOGIC       |  1734 |   2045 |      net      | IOL_L9A | gtx_clk       |     |
+| --                              |         --         |    -- |     -- |      --       | --      | --            | --  |
+| phy0_txd[0]_MGIOL/IOLDO         |      IOLOGIC       |   880 |   2925 |   C2OUT_DEL   |         | phy0_txd[0]_c | 1   |
+| phy0_txd[0]/IOLDO               |        PIO         |     0 |   2925 |      net      | PL9A    | phy0_txd[0]_c |     |
+| phy0_txd[0]/PAD#bidir_out       |        PIO         |     0 |   2925 |  OP0PAD_DEL   |         | phy0_txd[0]   | 2   |
+| phy0_txd[0]                     | mrv308_rebuild_top |     0 |   2925 |      net      |         | phy0_txd[0]   |     |
+=========================================================================================================================
+Clock Path Delay     = 2045       (Tclkp)
+Data Path Delay      = 880        (Tdatp)
+    clock-to-q Delay = 880
+    total cell delay = 0
+    total wire delay = 0
+    logic Level      = 1
+
+[Data Capture Path]
+====================================================================================================
+|              NODE               | CELL | DELAY |    AT     |     TYPE      | LOC |   NET   | FO# |
+====================================================================================================
+| CLOCK'sys125                    | N/A  |     0 |      8000 |               |     | N/A     |     |
+| clock_generator/PLLInst_0/CLKOP | PLL  |     0 | Tcat:8000 | clock_latency |     | pll_clk | 1   |
+====================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tod
+      = 8000       + 5          - 0          - 2045       - 880        - 0          
+      = 5080
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tod   -- Output delay 
+

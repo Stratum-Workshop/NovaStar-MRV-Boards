@@ -1,0 +1,36 @@
+{'kind': 'flash_adapter', 'storage': 'RAM', 'sck': 1, 'mosi': 3, 'cs': 5, 'miso': 7, 'opcodes': [159, 5, 3], 'requires': 'MCU_RESET_AND_FPGA_HIGH_Z'}
+[{'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}, {'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}, {'kind': 'flash_id', 'jedec': 'c84016', 'status': 0, 'gpio_oe_after': 0}]
+READ 1 0 / 4194304 elapsed 0.0
+READ 1 262144 / 4194304 elapsed 1.8
+READ 1 524288 / 4194304 elapsed 3.6
+READ 1 786432 / 4194304 elapsed 5.3
+READ 1 1048576 / 4194304 elapsed 7.1
+READ 1 1310720 / 4194304 elapsed 8.9
+READ 1 1572864 / 4194304 elapsed 10.6
+READ 1 1835008 / 4194304 elapsed 12.4
+READ 1 2097152 / 4194304 elapsed 14.2
+READ 1 2359296 / 4194304 elapsed 15.9
+READ 1 2621440 / 4194304 elapsed 17.7
+READ 1 2883584 / 4194304 elapsed 19.5
+READ 1 3145728 / 4194304 elapsed 21.2
+READ 1 3407872 / 4194304 elapsed 23.0
+READ 1 3670016 / 4194304 elapsed 24.8
+READ 1 3932160 / 4194304 elapsed 26.6
+READ_COMPLETE 1 4194304 01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0
+READ 2 0 / 4194304 elapsed 0.0
+READ 2 262144 / 4194304 elapsed 1.8
+READ 2 524288 / 4194304 elapsed 3.6
+READ 2 786432 / 4194304 elapsed 5.3
+READ 2 1048576 / 4194304 elapsed 7.1
+READ 2 1310720 / 4194304 elapsed 8.9
+READ 2 1572864 / 4194304 elapsed 10.6
+READ 2 1835008 / 4194304 elapsed 12.4
+READ 2 2097152 / 4194304 elapsed 14.2
+READ 2 2359296 / 4194304 elapsed 15.9
+READ 2 2621440 / 4194304 elapsed 17.7
+READ 2 2883584 / 4194304 elapsed 19.5
+READ 2 3145728 / 4194304 elapsed 21.2
+READ 2 3407872 / 4194304 elapsed 23.0
+READ 2 3670016 / 4194304 elapsed 24.8
+READ 2 3932160 / 4194304 elapsed 26.6
+READ_COMPLETE 2 4194304 01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0

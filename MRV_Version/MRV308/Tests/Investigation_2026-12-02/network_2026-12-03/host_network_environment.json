@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-03",
+  "adapters": [
+    {
+      "Name": "Ethernet 2",
+      "InterfaceDescription": "Intel(R) I211 Gigabit Network Connection",
+      "Status": "Up",
+      "LinkSpeed": "1 Gbps",
+      "InterfaceGuid": "{91D2B8ED-0E03-4D23-9DBE-A4AD2770E509}",
+      "InterfaceIndex": 12
+    },
+    {
+      "Name": "Ethernet",
+      "InterfaceDescription": "Intel(R) Ethernet Connection (7) I219-V",
+      "Status": "Disconnected",
+      "LinkSpeed": "0 bps",
+      "InterfaceGuid": "{0C31C2D2-6952-4322-8801-9CD8428E2DAB}",
+      "InterfaceIndex": 3
+    },
+    {
+      "Name": "AmneziaVPN",
+      "InterfaceDescription": "WireGuard Tunnel",
+      "Status": "Up",
+      "LinkSpeed": "100 Gbps",
+      "InterfaceGuid": "{05B44401-F55A-1BE5-94C3-7FA54BB2D33E}",
+      "InterfaceIndex": 36
+    }
+  ],
+  "lan_routes": [
+    {
+      "InterfaceAlias": "AmneziaVPN",
+      "InterfaceIndex": 36,
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 0
+    },
+    {
+      "InterfaceAlias": "Ethernet 2",
+      "InterfaceIndex": 12,
+      "NextHop": "0.0.0.0",
+      "RouteMetric": 256
+    }
+  ],
+  "interface_metrics": [
+    {
+      "InterfaceAlias": "Ethernet 2",
+      "InterfaceIndex": 12,
+      "InterfaceMetric": 25
+    },
+    {
+      "InterfaceAlias": "AmneziaVPN",
+      "InterfaceIndex": 36,
+      "InterfaceMetric": 5
+    }
+  ],
+  "ipv4": [
+    {
+      "InterfaceAlias": "Ethernet 2",
+      "IPAddress": "192.168.1.32",
+      "PrefixLength": 24
+    },
+    {
+      "InterfaceAlias": "AmneziaVPN",
+      "IPAddress": "10.8.1.2",
+      "PrefixLength": 32
+    }
+  ],
+  "packet_capture": "Not acquired: PktMon driver stopped; starting it returned Windows Access Denied (5)."
+}

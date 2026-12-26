@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/fpga_backup_validation.json
+!/map_summary.json
+!/MCU_application_analysis.json
+!/MCU_resident_bootloader_analysis.json
+!/spi_decode_summary.json
+!/UART_verified_packets.json

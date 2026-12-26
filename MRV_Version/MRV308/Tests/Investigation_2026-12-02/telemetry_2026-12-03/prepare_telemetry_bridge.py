@@ -1,0 +1,23 @@
+from pathlib import Path
+b=Path(__file__).parent
+p=b/'pico_telemetry'
+s=(p/'bridge_4_baseline.c').read_text(encoding='utf-8-sig')
+s=s.replace('if(address!=0xe000edfc &&','if(address!=0x40021004 && address!=0x40021018 && address!=0x40021030 && address!=0x48000000 && address!=0x40012400 && address!=0x40012404 && address!=0x40012408 && address!=0x4001240c && address!=0x40012410 && address!=0x4001242c && address!=0x40012430 && address!=0x40012434 && address!=0xe000edfc &&')
+s=s.replace('int main(void){',(b/'telemetry_extra.inc').read_text(encoding='utf-8-sig')+'\nint main(void){')
+s=s.replace("else if(command[0]=='h')halt_for_mdio();", "else if(command[0]=='h')halt_for_mdio();\n            else if(command[0]=='t'){if(command[1]=='m')telemetry_mcu_adc();else if(command[1]=='p')telemetry_pico_adc();else telemetry_regs();}")
+s=s.replace('bridge-4.0','bridge-5.0')
+(p/'bridge.c').write_text(s,encoding='utf-8')
+(p/'CMakeLists.txt').write_text('''cmake_minimum_required(VERSION 3.13)
+include("${PICO_SDK_PATH}/external/pico_sdk_import.cmake")
+set(PICO_NO_FLASH 1 CACHE BOOL "RAM-only telemetry bridge" FORCE)
+project(mrv308_telemetry_bridge C CXX ASM)
+pico_sdk_init()
+add_executable(mrv308_telemetry_bridge bridge.c)
+target_link_libraries(mrv308_telemetry_bridge pico_stdlib hardware_gpio hardware_clocks hardware_adc)
+pico_enable_stdio_usb(mrv308_telemetry_bridge 1)
+pico_enable_stdio_uart(mrv308_telemetry_bridge 0)
+pico_set_program_name(mrv308_telemetry_bridge "MRV308 telemetry preliminary RAM")
+pico_set_program_version(mrv308_telemetry_bridge "5.0")
+pico_add_extra_outputs(mrv308_telemetry_bridge)
+''')
+print('TELEMETRY_BRIDGE_SOURCES_READY')

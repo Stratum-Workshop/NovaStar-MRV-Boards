@@ -1,0 +1,4 @@
+{"utc": "2026-12-04T11:59:38.318127+00:00", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T11:59:38.323112+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000000", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T11:59:38.323941+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-04T11:59:38.333528+00:00", "response": {"kind": "mdio_halted", "success": true, "nrst": 1, "gpioa_mode": "28000000", "flash_written": false}}

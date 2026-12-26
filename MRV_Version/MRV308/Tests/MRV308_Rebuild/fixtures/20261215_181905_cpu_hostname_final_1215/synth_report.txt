@@ -1,0 +1,48 @@
+
+######################oOOOo###########oOOOo##########################
+#  HqFpga(TM) Release V3.0.5 (Winter 2024) Build 020425
+#  [Netlist Report]
+#####################################################################
+Date   : Tue Dec 15 21:19:51 2026
+
+Library U_SYN
++--------------+-------+
+| Cell Name    | Count |
++--------------+-------+
+| xsDCC        |     3 |
+| xsIDDRX1     |     5 |
+| xsODDR       |     6 |
+| xsBRAM8KS    |    29 |
+| xsPLL        |     1 |
+| xsMUX2PFU    |   795 |
+| xsL6MUX2     |    64 |
+| xsBRAM8KTD   |    18 |
+| xsRAM16X4D   |    51 |
+| xsRAM16X4S   |    35 |
+| xsIOBI       |    10 |
+| xsIOBO       |    12 |
+| xsIOBB       |     1 |
+| xsDFF_K1G0   |   462 |
+| xsDFF_K1E1G0 |  2251 |
+| xsDFF_K1G1   |    17 |
+| xsDFF_K1E1G1 |    38 |
+| xsDFF_K1R1E1 |   839 |
+| xsDFF_K1S1E1 |    80 |
+| xsDFF_K1R1   |   116 |
+| xsDFF_K1S1   |     4 |
+| xsDFF_K1P1   |     8 |
+| xsLUT4       |  6535 |
+| xsINV        |    53 |
+| xsCC         |  1029 |
++--------------+-------+
+| Sum          | 12462 |
++--------------+-------+
+
+Library work
++--------------------+-------+
+| Cell Name          | Count |
++--------------------+-------+
+| mrv308_rebuild_top |     1 |
++--------------------+-------+
+| Sum                |     1 |
++--------------------+-------+

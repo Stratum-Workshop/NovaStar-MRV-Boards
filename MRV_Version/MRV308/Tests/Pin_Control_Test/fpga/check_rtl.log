@@ -1,0 +1,98 @@
+
+==========oOOOo===========================================oOOOo==========
+=  HqFpga(TM) V3.0.5 (Winter 2024) Build 020425
+=  SEALION series FPGA development tool
+=  Xian Intelligence Silicon Technology, Inc.(XiST)        _@)
+ _________________________________________________________/ (
+<_________________________________________________________  {}@8@@8@(*)
+                                                          \_(
+=  Copyright (c) 2020-2025 XiST                            @)
+=  All rights reserved.
+=========================================================================
+Info: Sat Nov 28 00:34:27 2026.
+Info: Launching program E:/Projects/ControlBoardRemake/HQFPGA/build/win_x64/bin/hqfpga.exe -cmd E:\Projects\ControlBoardRemake\MRV308\Pin_Control_Test\fpga\check_rtl.tcl -outdir E:\Projects\ControlBoardRemake\MRV308\Pin_Control_Test\fpga -log check_rtl.log -lang eng.
+Info: HqFpga is ready to work on host desktop-e2hf28b (Windows 10 64-bit).
+Info: Loading device data for SL2-12E-8F256C ....
+Info: Sealion hardware version : Rev1.
+Info:   Loading functional data....
+Info:   Loading timing data....
+Info:   Loading physical data....
+Info: Device data loaded successfully.
+
+#=============oOOOo================oOOOo=============
+# Design Analysis
+#====================================================
+Info: Analyzing Verilog file gpio_test.v.
+####
+Info: Design analysis total runtime : 0 seconds.
+####
+
+#=============oOOOo================oOOOo=============
+# RTL Synthesis
+#====================================================
+Info: Start MUX optimization.
+Info: Done MUX optimization.
+Info: Design top module is set as "gpio_test".
+Info: Start logic optimization.
+Info:     Total number of literals before LO: 25.
+Info:   Logic optimization on view : gpio_test.
+Info:     Number of literals before LO: 5.
+Info:     LO loop 1 : number of literals from 5 to 5.
+Info:     Number of literals after LO: 5.
+Info: Start register CE and data co-optimization.
+Info: Done register CE and data co-optimization.
+Info: Start logic decomposition.
+Info: Done logic decomposition.
+Info: Done logic optimization.
+####
+Info: RTL synthesis total runtime : 0 seconds.
+####
+
+#=============oOOOo================oOOOo=============
+# Timing Driven Optimization And Mapping
+#====================================================
+Info: Start timing driven optimization.
+Info:   No timing constraints applied, skip TDO.
+Info: Done timing driven optimization.
+Info: Inserted 4 IO cells.
+Info: Start technology mapping.
+Info:   Preprocess netlist....
+Info:   Compute Cones....
+Info:   Covering....
+Info:   Generate LUT netlist....
+Info:   Post process netlist....
+Info: Done technology Mapping.
+Info: Start legalization.
+Info: Done Legalization.
+####
+Info: Timing driven optimization and mapping total runtime : 0 seconds.
+####
+
+######################oOOOo###########oOOOo##########################
+#  HqFpga(TM) Release V3.0.5 (Winter 2024) Build 020425
+#  [Netlist Report]
+#####################################################################
+Date   : Sat Nov 28 00:34:28 2026
+
+Library U_SYN
++------------+-------+
+| Cell Name  | Count |
++------------+-------+
+| xsOSC      |     1 |
+| xsIOBO     |     4 |
+| xsDFF_K1G0 |    21 |
+| xsLUT4     |     1 |
+| xsINV      |     1 |
+| xsCC       |    11 |
++------------+-------+
+| Sum        |    39 |
++------------+-------+
+
+Library work
++-----------+-------+
+| Cell Name | Count |
++-----------+-------+
+| gpio_test |     1 |
++-----------+-------+
+| Sum       |     1 |
++-----------+-------+

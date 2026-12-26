@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  17864	      0	   1412	  19276	   4b4c	E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\fpga_fw\build\fw.elf

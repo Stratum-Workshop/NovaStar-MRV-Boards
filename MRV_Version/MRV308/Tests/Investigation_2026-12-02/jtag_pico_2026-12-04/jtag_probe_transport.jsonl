@@ -1,0 +1,137 @@
+{"utc": "2026-12-04T11:56:23.826994+00:00", "command": "?", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T11:56:23.829524+00:00", "command": "J P", "response": {"kind": "jtag_pins", "enabled": false, "tdo": 1, "tck": 1, "tms": 1, "tdi": 1}}
+{"utc": "2026-12-04T11:56:23.829858+00:00", "command": "J F 10", "response": {"error": "jtag_frequency"}}
+{"utc": "2026-12-04T11:56:23.830594+00:00", "command": "J I 8 ff", "response": {"error": "jtag_scan_bits"}}
+{"utc": "2026-12-04T11:57:11.364604+00:00", "command": "?", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T11:57:11.365602+00:00", "command": "J P", "response": {"kind": "jtag_pins", "enabled": false, "tdo": 1, "tck": 1, "tms": 1, "tdi": 1}}
+{"utc": "2026-12-04T11:57:11.367595+00:00", "command": "J F 10", "response": {"kind": "jtag_frequency", "requested_khz": 10, "half_cycles": 6250, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T11:57:11.370587+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.373580+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.378566+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.380561+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.384551+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.389538+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.391532+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.394778+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.400188+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.402022+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.405055+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.411179+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.412176+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.416166+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.421153+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.423147+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.426139+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.431126+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.433121+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.436112+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.441827+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.443862+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.445872+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.451746+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.453741+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.459725+00:00", "command": "J D 33 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "000000000", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.464712+00:00", "command": "J D 33 ffffffff", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "1fffffffe", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.470695+00:00", "command": "J D 33 a5a55a5a", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "14b4ab4b4", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.475682+00:00", "command": "J D 33 1234567", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "002468ace", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.478300+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.483688+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "00234180", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.485682+00:00", "command": "J F 100", "response": {"kind": "jtag_frequency", "requested_khz": 100, "half_cycles": 625, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T11:57:11.486679+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.488744+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.490739+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.491736+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.492734+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.494728+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.495673+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.497670+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.499614+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.500661+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.502184+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.503730+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.504786+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.506415+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.508467+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.509524+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.511128+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.513135+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.514160+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.515843+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.517952+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.519003+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.520574+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.522661+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.524907+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.525922+00:00", "command": "J D 33 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "000000000", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.528725+00:00", "command": "J D 33 ffffffff", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "1fffffffe", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.530720+00:00", "command": "J D 33 a5a55a5a", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "14b4ab4b4", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.532715+00:00", "command": "J D 33 1234567", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "002468ace", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.534709+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.536508+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "00234180", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.538532+00:00", "command": "J F 500", "response": {"kind": "jtag_frequency", "requested_khz": 500, "half_cycles": 125, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T11:57:11.539502+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.540521+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.542778+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.542778+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.544386+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.546350+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.547326+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.548321+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.550343+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.551659+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.553674+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.554652+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.555649+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.557644+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.559657+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.559657+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.561634+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.563139+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.564115+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.565140+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.567128+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.568125+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.568937+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.570952+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.572741+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.574736+00:00", "command": "J D 33 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "000000000", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.576732+00:00", "command": "J D 33 ffffffff", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "1fffffffe", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.578743+00:00", "command": "J D 33 a5a55a5a", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "14b4ab4b4", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.579739+00:00", "command": "J D 33 1234567", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "002468ace", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.581741+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.582738+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "00234180", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.585707+00:00", "command": "J F 1000", "response": {"kind": "jtag_frequency", "requested_khz": 1000, "half_cycles": 63, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T11:57:11.585707+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.587701+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.589616+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.590602+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.592593+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.593570+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.594578+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.595816+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.597840+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.598810+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.600806+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.602659+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.602659+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.604653+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.606261+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.607360+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.608555+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.610558+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.611330+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.612722+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.614278+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.615303+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T11:57:11.616535+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.618619+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.619157+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.621787+00:00", "command": "J D 33 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "000000000", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.622780+00:00", "command": "J D 33 ffffffff", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "1fffffffe", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.624594+00:00", "command": "J D 33 a5a55a5a", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "14b4ab4b4", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.626612+00:00", "command": "J D 33 1234567", "response": {"kind": "jtag_scan", "ir": false, "bits": 33, "tdo": "002468ace", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.627609+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.629778+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "00234180", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.631118+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.632114+00:00", "command": "J S IDLE", "response": {"kind": "jtag_state", "state": "IDLE"}}
+{"utc": "2026-12-04T11:57:11.632114+00:00", "command": "J X", "response": {"kind": "jtag_released"}}

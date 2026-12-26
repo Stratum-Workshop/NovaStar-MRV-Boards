@@ -1,0 +1,56 @@
+{
+  "build_id": "0x6B218499",
+  "build": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261215_181905_cpu_hostname_final_1215",
+  "run": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\evidence\\fpga_research_2026-12-14\\hardware_vendor_direct_182536",
+  "timing_accepted": true,
+  "timing": {
+    "domains": [
+      {
+        "clock": "ref25",
+        "period_ps": 40000,
+        "setup_wns_ps": 38991,
+        "hold_wns_ps": 514
+      },
+      {
+        "clock": "sys125",
+        "period_ps": 8000,
+        "setup_wns_ps": 492,
+        "hold_wns_ps": 90
+      },
+      {
+        "clock": "sys62",
+        "period_ps": 16000,
+        "setup_wns_ps": 525,
+        "hold_wns_ps": 264
+      },
+      {
+        "clock": "rx0",
+        "period_ps": 8000,
+        "setup_wns_ps": 479,
+        "hold_wns_ps": 76
+      }
+    ],
+    "failed_messages": [],
+    "unconstrained_clock": false,
+    "internal_met": true
+  },
+  "le": 10490,
+  "ebr": 47,
+  "backend": "explicit_byte9",
+  "configuration_rows_verified": 1125,
+  "ebr_words_transmitted": 2560,
+  "hardware_plan_exact_match": true,
+  "prior_diagnostic_code_initialization_bytes_verified": 24576,
+  "current_firmware_ram_roundtrip_bytes_verified": 24576,
+  "generated_soc_model_checks_passed": 39,
+  "memory_roundtrip_run": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\evidence\\fpga_research_2026-12-14\\hardware_vendor_direct_105537",
+  "ordinary_cpu_autoboot_passed": true,
+  "cpu_restarts": 0,
+  "hostname": "MRV308_Rebuild",
+  "mac_roundtrip_passed": true,
+  "phy_timing_mode_matched": true,
+  "full_network_acceptance": false,
+  "all_network_ebr_buffers_qualified": false,
+  "factory_restored": true,
+  "persistent_writes": false
+}

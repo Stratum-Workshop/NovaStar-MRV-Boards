@@ -1,0 +1,23 @@
+MRV308 actual observation / readout wiring, 2026-12-02
+GPIO0  - J6(10), through user level shifter (supply monitor, not raw 4.5V on Pico)
+GPIO1  - J6(9), MCU PA5, shared SPI SCK
+GPIO2  - J6(8), MCU PA10, USART0 RX
+GPIO3  - J6(7), MCU PA7, shared SPI MOSI
+GPIO4  - J6(6), MCU PA9, USART0 TX, 115200 8N1
+GPIO5  - J6(5), MCU PA15, external Flash /CS
+GPIO6  - J6(4), MCU NRST; ST-Link disconnected; Pico can assert open-drain reset; reset released at finish
+GPIO7  - J6(3), MCU PA6, shared SPI MISO
+GPIO8  - J6(1), MCU BOOT0
+GPIO9  - J11(2), MCU PA8
+GPIO28 - J12(2), MCU PB0. User corrected GPIO29 to GPIO28.
+Common GND required.
+
+Current Pico RAM image: mrv308_swd_probe.elf; GP10/11 and NRST are inputs between SWD commands.
+Flash reader image is a separate RAM tool, not the final running image.
+The flash reader may drive GP1/3/5 ONLY while MCU is physically reset and FPGA outputs are high-Z.
+Flash reader opcodes are hard-coded to READ 03, RDID 9F and RDSR 05.
+
+SWD added and hardware verified:
+GPIO10 - U5(21), PA13, SWDIO
+GPIO11 - U5(22), PA14, SWCLK
+Inverse GP11=DIO / GP10=CLK tested, no valid ACK.

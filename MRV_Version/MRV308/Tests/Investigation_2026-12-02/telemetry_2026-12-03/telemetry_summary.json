@@ -1,0 +1,138 @@
+{
+  "test_date_local": "2026-12-03 Europe/Moscow",
+  "user_multimeter": {
+    "MRV308_supply_V": 4.89,
+    "Pico_supply_V": 4.66,
+    "Pico_probe_point": "not specified by user; not assumed to be VSYS or 3V3"
+  },
+  "mcu_runs": [
+    {
+      "run": 0,
+      "raw_means": {
+        "2": 1220.125,
+        "8": 693.375,
+        "9": 2059.5,
+        "16": 1758.9375,
+        "17": 1473.3125
+      },
+      "VDDA_estimate_V": 3.3353412802782847,
+      "channel_voltage_estimates_V": {
+        "2": 0.9937810206592287,
+        "8": 0.5647478046918084,
+        "9": 1.6774445340007635,
+        "16": 1.4326390361854664
+      },
+      "MCU_temperature_typical_formula_C": 26.804157797679792,
+      "one_point_divider_ratio_from_user_VIN": 4.920601116688864
+    },
+    {
+      "run": 1,
+      "raw_means": {
+        "2": 1220.0625,
+        "8": 691.8125,
+        "9": 2057.5,
+        "16": 1758.75,
+        "17": 1475.0
+      },
+      "VDDA_estimate_V": 3.3315254237288134,
+      "channel_voltage_estimates_V": {
+        "2": 0.9925932203389831,
+        "8": 0.5628305084745763,
+        "9": 1.6738983050847458,
+        "16": 1.4308474576271186
+      },
+      "MCU_temperature_typical_formula_C": 27.243270189431698,
+      "one_point_divider_ratio_from_user_VIN": 4.926489421648481
+    },
+    {
+      "run": 2,
+      "raw_means": {
+        "2": 1223.5,
+        "8": 690.25,
+        "9": 2059.3125,
+        "16": 1761.6875,
+        "17": 1479.4375
+      },
+      "VDDA_estimate_V": 3.321532677115458,
+      "channel_voltage_estimates_V": {
+        "2": 0.9924042076802839,
+        "8": 0.5598749524734907,
+        "9": 1.6703476828186385,
+        "16": 1.428938363398251
+      },
+      "MCU_temperature_typical_formula_C": 27.711185441605114,
+      "one_point_divider_ratio_from_user_VIN": 4.927427717613404
+    }
+  ],
+  "calibration_assumptions": {
+    "VREFINT_nominal_V": 1.2,
+    "temperature_V25_nominal_V": 1.44,
+    "temperature_slope_V_per_C": 0.00408,
+    "absolute_temperature_calibrated": false,
+    "mcu_halted_during_test": true,
+    "ADC_clock_source": "APB2/8, configured 1 MHz at reset IRC8M",
+    "ADC_sample_cycles": 239.5,
+    "discarded_initial_conversions_per_channel": 4,
+    "retained_samples_per_channel_per_run": 16
+  },
+  "mcu_configuration_restored_all_runs": true,
+  "pico_ADC_observation": {
+    "channels": [
+      2,
+      3,
+      4
+    ],
+    "all_readings_full_scale": true,
+    "samples_per_channel": 384,
+    "valid_voltage_temperature_measurement": false,
+    "cause": "not isolated; no conversion to volts or degrees is justified"
+  },
+  "network_test": {
+    "utc": "2026-12-03T11:11:40.353383+00:00",
+    "source_ip": "192.168.1.32",
+    "target": "192.168.1.60",
+    "port": 8080,
+    "payload_bytes": 512,
+    "purpose": "controlled traffic and telemetry correlation; NOT an iperf or maximum-throughput test",
+    "sent": 1033,
+    "exact_echoes": 1033,
+    "failed_or_missing": 0,
+    "elapsed_s": 8.0,
+    "host_payload_tx_Mbps": 0.528896,
+    "host_payload_rx_Mbps": 0.528896,
+    "rtt_min_ms": 0.11799999999961841,
+    "rtt_max_ms": 7.165900000000391,
+    "counter_delta": {
+      "discovers": 0,
+      "offers": 0,
+      "acks": 0,
+      "udp_rx": 1033,
+      "udp_tx": 1033,
+      "rx0_frames": 1068,
+      "rx1_frames": 0,
+      "tx_frames": 1034,
+      "rx0_bad_fcs": 0,
+      "rx1_bad_fcs": 0,
+      "arp_failures": 0,
+      "uptime_seconds": 8
+    },
+    "success": true,
+    "counter_check": true
+  },
+  "mcu_temperature_typical_formula_range_C": [
+    26.804157797679792,
+    27.711185441605114
+  ],
+  "VDDA_estimate_range_V": [
+    3.321532677115458,
+    3.3353412802782847
+  ],
+  "PA2_sense_estimate_range_V": [
+    0.9924042076802839,
+    0.9937810206592287
+  ],
+  "PB1_sensor_node_estimate_range_V": [
+    1.6703476828186385,
+    1.6774445340007635
+  ]
+}

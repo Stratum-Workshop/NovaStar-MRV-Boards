@@ -1,0 +1,42 @@
+xPack Open On-Chip Debugger 0.12.0+dev-01850-geb6f2745b-dirty (2025-02-07-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : only one transport option; autoselecting 'jtag'
+Info : No lowlevel driver configured, using ftdi
+Info : usb blaster interface using libftdi
+Error: unable to get latency timer
+Info : Note: The adapter "usb_blaster" doesn't support configurable speed
+Info : JTAG tap: sl2.tap tap/device found: 0x0c1307fd (mfg: 0x3fe (Intelligence Silicon Technology), part: 0xc130, ver: 0x0)
+Warn : gdb services need one or more targets defined
+STATUS_BEFORE=00234180
+svf processing file: "C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/dhcp_fpga/mrv308_ip_sram_verified_sequence.svf"
+
+0%    
+5%    
+10%    
+15%    
+20%    
+25%    
+30%    
+35%    
+40%    
+45%    
+50%    
+55%    
+60%    
+65%    
+70%    
+75%    
+80%    
+85%    
+90%    
+95%    SVF_RESULT=0
+SVF_DETAIL=
+
+Time used: 0m10s762ms 
+svf file programmed successfully for 4553 commands with 0 errors
+STATUS_AFTER=002341a0
+IDCODE_AFTER=0c1307fd
+SRAM_FULL_READBACK_AND_DONE_PASSED
+shutdown command invoked

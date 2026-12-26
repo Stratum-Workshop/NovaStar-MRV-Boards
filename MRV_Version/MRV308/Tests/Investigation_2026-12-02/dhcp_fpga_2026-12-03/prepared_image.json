@@ -1,0 +1,23 @@
+{
+  "target": "SL2-12E-8F256C",
+  "rows": 1125,
+  "bits_per_row": 2376,
+  "row_bytes": 334125,
+  "raw_sha256": "8e8691bbeb49108c07f20af2a38edf53128e44cb516d6019c5384f68d4737bd3",
+  "svf_sha256": "17333dcee3c9f0d3f9df960e597d06479b551980f73d787a8d48e6b01002a434",
+  "setup_wns_ps": 755,
+  "hold_wns_ps": 80,
+  "reference_clock_mhz": 25,
+  "mac_clock_mhz": 125,
+  "ip_clock_mhz": 62.5,
+  "volatile_sram_only": true,
+  "hardware_programmed": true,
+  "template": "SVF_OpenOCD_Test/mrv308_sram_test.svf",
+  "initial_control": "0x40000000, readable SRAM; same proven sequence as original backup restore",
+  "hardware_full_readback_verified": true,
+  "program_log": "hardware_fpga_program_02.log",
+  "program_log_sha256": "b53cef4cb4ed4fda21c6944a8fee7fb49561a0c8f130711295f33f78fdf6c21b",
+  "dhcp_ip": "192.168.1.60",
+  "udp_15_of_15_verified": true,
+  "router_online_confirmed": true
+}

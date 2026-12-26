@@ -1,0 +1,276 @@
+﻿{
+    "started_utc":  "2026-12-15T10:42:11.3280646+00:00",
+    "variant":  "vendor_direct",
+    "khz":  500,
+    "check":  {
+                  "configuration_rows":  1125,
+                  "readback_rows":  1125,
+                  "ebr_blocks":  20,
+                  "ebr_words":  2560,
+                  "ebr_word_bits":  72,
+                  "bit_sha256":  "76cf5d0addae68b5a93e5c30d61cbcb487559aedb12e5551abdf43625716b8a5",
+                  "svf_sha256":  "b6135209da68d0a6fcd0f530e533666aa27f2ba2e08826fe2f0646a4254132b4",
+                  "id_label_fixes":  1,
+                  "profile":  "clean"
+              },
+    "persistent_writes":  false,
+    "executed":  9747,
+    "done":  true,
+    "factory_restored":  true,
+    "bridge":  {
+                   "kind":  "rebuild_bridge",
+                   "version":  "rebuild-6.2",
+                   "storage":  "Flash",
+                   "halted":  false,
+                   "nrst_low":  false,
+                   "refused":  0,
+                   "fpga_cs":  "PA4 via SWD GPIOA_BOP",
+                   "target_memory_write_supported":  false,
+                   "jtag_pins":  {
+                                     "tdo":  18,
+                                     "tck":  19,
+                                     "tms":  20,
+                                     "tdi":  21
+                                 },
+                   "jtag_max_bits":  4096,
+                   "jtag_pause_end":  true,
+                   "power_gpio":  14,
+                   "power_active_high":  true
+               },
+    "status":  "002341a0",
+    "identity":  {
+                     "kind":  "fpga_read",
+                     "addr":  "0000",
+                     "ok":  true,
+                     "hex":  "4d5242316b2116166b211616"
+                 },
+    "code_probe":  {
+                       "lane_hashes":  {
+                                           "fw_lane1.hex":  "38c63e1b0b848f16fabd57ea739e401fb383a9790060f279e8f436e93c6129b5",
+                                           "fw_lane0.hex":  "4db99e46369570541adec59f807642cf346d3392c98f4889ebeb4ddae684a8f1",
+                                           "fw_lane0b.hex":  "0aff187856cac62137b61ee32f5108f5c4c3fad439cdef78cfc48d783aa8ed24",
+                                           "fw_lane3b.hex":  "4a8dd866683bff42b46212023882cc327b0ddfc6c53e56e23e244aae15e1ce1d",
+                                           "fw_lane2b.hex":  "a52ab5165da6159c346f4a0f3592d8ee46012de58ed5309a04e3e19befaf24ce",
+                                           "fw_lane1b.hex":  "a3a82ca5e7e636f1f7f037978563d88dd51fce7d0c8408318e74cd3c9f9868bf",
+                                           "fw_lane2.hex":  "04d298d459d9c1ae50bfd3c2afe2fded9138e3d1741b3a272818ad363064175a",
+                                           "fw_lane3.hex":  "18daea78c4cb16aa84c28cc8cf7bac9771c719a86e16f18308abc331bf1c4c4a"
+                                       },
+                       "init_only":  true,
+                       "initial":  [
+                                       {
+                                           "expected":  "00005197",
+                                           "actual":  "00005197",
+                                           "address":  0
+                                       },
+                                       {
+                                           "expected":  "dc818193",
+                                           "actual":  "dc818193",
+                                           "address":  1
+                                       },
+                                       {
+                                           "expected":  "00006117",
+                                           "actual":  "00006117",
+                                           "address":  2
+                                       },
+                                       {
+                                           "expected":  "ff810113",
+                                           "actual":  "ff810113",
+                                           "address":  3
+                                       },
+                                       {
+                                           "expected":  "b3430313",
+                                           "actual":  "b3430313",
+                                           "address":  7
+                                       },
+                                       {
+                                           "expected":  "0ff7f793",
+                                           "actual":  "0ff7f793",
+                                           "address":  4095
+                                       },
+                                       {
+                                           "expected":  "00f76863",
+                                           "actual":  "00f76863",
+                                           "address":  4096
+                                       },
+                                       {
+                                           "expected":  "0000ffff",
+                                           "actual":  "0000ffff",
+                                           "address":  4463
+                                       },
+                                       {
+                                           "expected":  "00000000",
+                                           "actual":  "00000000",
+                                           "address":  6143
+                                       }
+                                   ],
+                       "write_test_passed":  true,
+                       "uploaded_words":  0,
+                       "verified_words":  6144,
+                       "released":  true,
+                       "address_register":  {
+                                                "kind":  "fpga_read",
+                                                "addr":  "0040",
+                                                "ok":  true,
+                                                "hex":  "00001234"
+                                            },
+                       "after_tap_reset":  [
+                                               {
+                                                   "expected":  "00005197",
+                                                   "actual":  "00005197",
+                                                   "address":  0
+                                               },
+                                               {
+                                                   "expected":  "dc818193",
+                                                   "actual":  "dc818193",
+                                                   "address":  1
+                                               },
+                                               {
+                                                   "expected":  "00006117",
+                                                   "actual":  "00006117",
+                                                   "address":  2
+                                               },
+                                               {
+                                                   "expected":  "ff810113",
+                                                   "actual":  "ff810113",
+                                                   "address":  3
+                                               },
+                                               {
+                                                   "expected":  "b3430313",
+                                                   "actual":  "b3430313",
+                                                   "address":  7
+                                               },
+                                               {
+                                                   "expected":  "0ff7f793",
+                                                   "actual":  "0ff7f793",
+                                                   "address":  4095
+                                               },
+                                               {
+                                                   "expected":  "00f76863",
+                                                   "actual":  "00f76863",
+                                                   "address":  4096
+                                               },
+                                               {
+                                                   "expected":  "0000ffff",
+                                                   "actual":  "0000ffff",
+                                                   "address":  4463
+                                               },
+                                               {
+                                                   "expected":  "00000000",
+                                                   "actual":  "00000000",
+                                                   "address":  6143
+                                               }
+                                           ],
+                       "address_after_word_write":  {
+                                                        "kind":  "fpga_read",
+                                                        "addr":  "0040",
+                                                        "ok":  true,
+                                                        "hex":  "00000001"
+                                                    },
+                       "write_test_actual":  "a5c39e71",
+                       "release_word":  "00005197"
+                   },
+    "cpu_restarts_before":  {
+                                "kind":  "fpga_read",
+                                "addr":  "002c",
+                                "ok":  true,
+                                "hex":  "00000000"
+                            },
+    "cpu_restarts_after":  {
+                               "kind":  "fpga_read",
+                               "addr":  "002c",
+                               "ok":  true,
+                               "hex":  "00000000"
+                           },
+    "cpu_diagnostics":  {
+                            "kind":  "fpga_read",
+                            "addr":  "0030",
+                            "ok":  true,
+                            "hex":  "000000000000000000005197"
+                        },
+    "hostname":  {
+                     "kind":  "fpga_read",
+                     "addr":  "0108",
+                     "ok":  true,
+                     "hex":  "4d52563330385f52656275696c64000000000000000000000000000000000000"
+                 },
+    "cpu_gate_passed":  true,
+    "phy_clock":  {
+                      "kind":  "phy_access",
+                      "phy":  2,
+                      "page":  "0a43",
+                      "reg":  25,
+                      "write":  false,
+                      "before":  "0023",
+                      "after":  "0023",
+                      "success":  true
+                  },
+    "phy_rx_delay":  {
+                         "kind":  "phy_access",
+                         "phy":  2,
+                         "page":  "0d08",
+                         "reg":  21,
+                         "write":  false,
+                         "before":  "0011",
+                         "after":  "0011",
+                         "success":  true
+                     },
+    "phy_link":  {
+                     "kind":  "phy_access",
+                     "phy":  2,
+                     "page":  "0a43",
+                     "reg":  26,
+                     "write":  false,
+                     "before":  "302e",
+                     "after":  "302e",
+                     "success":  true
+                 },
+    "mac_before":  {
+                       "kind":  "fpga_read",
+                       "addr":  "0100",
+                       "ok":  true,
+                       "hex":  "024d52560308"
+                   },
+    "mac_roundtrip":  {
+                          "kind":  "fpga_read",
+                          "addr":  "0100",
+                          "ok":  true,
+                          "hex":  "02aa12345678"
+                      },
+    "mac_restored":  {
+                         "kind":  "fpga_read",
+                         "addr":  "0100",
+                         "ok":  true,
+                         "hex":  "024d52560308"
+                     },
+    "release":  {
+                    "kind":  "released",
+                    "debug_cleared":  true,
+                    "note":  "factory firmware boots and reconfigures the FPGA from Flash"
+                },
+    "final_bridge":  {
+                         "kind":  "rebuild_bridge",
+                         "version":  "rebuild-6.2",
+                         "storage":  "Flash",
+                         "halted":  false,
+                         "nrst_low":  false,
+                         "refused":  0,
+                         "fpga_cs":  "PA4 via SWD GPIOA_BOP",
+                         "target_memory_write_supported":  false,
+                         "jtag_pins":  {
+                                           "tdo":  18,
+                                           "tck":  19,
+                                           "tms":  20,
+                                           "tdi":  21
+                                       },
+                         "jtag_max_bits":  4096,
+                         "jtag_pause_end":  true,
+                         "power_gpio":  14,
+                         "power_active_high":  true
+                     },
+    "final_power":  {
+                        "kind":  "board_power",
+                        "gpio":  14,
+                        "active_high":  true,
+                        "on":  true
+                    }
+}

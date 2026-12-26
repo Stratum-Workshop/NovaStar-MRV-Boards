@@ -1,0 +1,10 @@
+{
+  "matching_requirement_ids": 54,
+  "required_device_name": "MRV308_Rebuild",
+  "version": "1.1",
+  "date": "2026-12-04",
+  "sha256": {
+    "\u0422\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f.md": "474aac74b10fb7a1d3838e87eb7fa064f28b5f850924f6a652775d5816c8df51",
+    "Requirements.md": "cf88e8df21a50a12dedc7c635a5b9e790b8733efa6a4728cf299fc7c54422367"
+  }
+}

@@ -1,0 +1,50 @@
+{'kind': 'swd_probe', 'version': '1.0', 'storage': 'RAM', 'pins': [10, 11], 'nrst_gpio': 6, 'target_memory_write_supported': False}
+{'kind': 'probe', 'dio': 10, 'clk': 11, 'khz_nominal': 1000, 'method': 1, 'reset_mode': 0, 'turnaround': 1, 'phase': 0, 'pull': 1, 'nrst_before': 1, 'nrst_during': 1, 'elapsed_us': 409, 'stable_arm_dpidr': True, 'ack': [1, 1, 1], 'data': ['2ba01477', '2ba01477', '2ba01477'], 'parity_ok': [1, 1, 1]}
+CPUID {'kind': 'memory', 'address': 'e000ed00', 'words': ['410fc241'], 'completed': 1, 'ack': 1, 'parity_ok': 1, 'name': 'CPUID'}
+VTOR {'kind': 'memory', 'address': 'e000ed08', 'words': ['08000d00'], 'completed': 1, 'ack': 1, 'parity_ok': 1, 'name': 'VTOR'}
+DHCSR {'kind': 'memory', 'address': 'e000edf0', 'words': ['03010000'], 'completed': 1, 'ack': 1, 'parity_ok': 1, 'name': 'DHCSR'}
+DBG_ID_E0042000 {'kind': 'memory', 'address': 'e0042000', 'words': ['17040410', '00000000', '00000000'], 'completed': 3, 'ack': 1, 'parity_ok': 1, 'name': 'DBG_ID_E0042000'}
+GPIOA {'kind': 'memory', 'address': '48000000', 'words': ['6828a930', '00000000', 'cc3cff30', '64005500', '0000dfa3', '00008010', '00000000', '00000000', '00000000', '00000110'], 'completed': 10, 'ack': 1, 'parity_ok': 1, 'name': 'GPIOA'}
+GPIOB {'kind': 'memory', 'address': '48000400', 'words': ['0000014c', '00000000', '00000fcc', '00000940', '0000ffe4', '00000000', '00000000', '00000000', '00000000', '00000000'], 'completed': 10, 'ack': 1, 'parity_ok': 1, 'name': 'GPIOB'}
+GPIOF {'kind': 'memory', 'address': '48001400', 'words': ['00000005', '00000000', '0000000f', '00000005', '000000f3', '00000003', '00000000', '00000000', '00000000', '00000000'], 'completed': 10, 'ack': 1, 'parity_ok': 1, 'name': 'GPIOF'}
+RCU {'kind': 'memory', 'address': '40021000', 'words': ['03009183', '0028800a', '00000000', '00000000', '00000000', '00460015', '00005200', '00000001', '00000018', '0c800000', '00000000', '00000000', '00000100', '00009480'], 'completed': 14, 'ack': 1, 'parity_ok': 1, 'name': 'RCU'}
+SPI0_CFG {'kind': 'memory', 'address': '40013000', 'words': ['00000347', '00000000', '00000002'], 'completed': 3, 'ack': 1, 'parity_ok': 1, 'name': 'SPI0_CFG'}
+USART0_CFG {'kind': 'memory', 'address': '40013800', 'words': ['0000000d', '00000000', '00000000', '000001a1', '00000000', '00000000', '00000000', '006000d0'], 'completed': 8, 'ack': 1, 'parity_ok': 1, 'name': 'USART0_CFG'}
+FMC_OBSTAT {'kind': 'memory', 'address': '4002201c', 'words': ['ffffff00'], 'completed': 1, 'ack': 1, 'parity_ok': 1, 'name': 'FMC_OBSTAT'}
+ADC_CFG_00_20 {'kind': 'memory', 'address': '40012400', 'words': ['0000000e', '00000100', '0080f001', '001c0000', '10000480', '00000000', '00000000', '00000000', '00000000'], 'completed': 9, 'ack': 1, 'parity_ok': 1, 'name': 'ADC_CFG_00_20'}
+ADC_CFG_2C_38 {'kind': 'memory', 'address': '4001242c', 'words': ['00000000', '00000000', '00000000', '00282440'], 'completed': 4, 'ack': 1, 'parity_ok': 1, 'name': 'ADC_CFG_2C_38'}
+PIN {'port': 'GPIOA', 'pin': 0, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 1, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 2, 'mode': 'analog', 'open_drain': False, 'speed_code': 3, 'pull': 'none', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 3, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 4, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 0, 'output_latch': 1, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 5, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 6, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 7, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 8, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 9, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 1}
+PIN {'port': 'GPIOA', 'pin': 10, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 1}
+PIN {'port': 'GPIOA', 'pin': 11, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 12, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 13, 'mode': 'alternate', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 14, 'mode': 'alternate', 'open_drain': False, 'speed_code': 0, 'pull': 'pulldown', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOA', 'pin': 15, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 1, 'output_latch': 1, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 0, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 1, 'mode': 'analog', 'open_drain': False, 'speed_code': 3, 'pull': 'none', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 2, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 3, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 4, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 0, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 5, 'mode': 'input', 'open_drain': False, 'speed_code': 3, 'pull': 'pulldown', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 6, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 7, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 8, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 9, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 10, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 11, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 12, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 13, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 14, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOB', 'pin': 15, 'mode': 'input', 'open_drain': False, 'speed_code': 0, 'pull': 'none', 'input_level': 1, 'output_latch': 0, 'alternate_function': 0}
+PIN {'port': 'GPIOF', 'pin': 0, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 1, 'output_latch': 1, 'alternate_function': 0}
+PIN {'port': 'GPIOF', 'pin': 1, 'mode': 'output', 'open_drain': False, 'speed_code': 3, 'pull': 'pullup', 'input_level': 1, 'output_latch': 1, 'alternate_function': 0}
+{'kind': 'released', 'gpio_oe': 0}

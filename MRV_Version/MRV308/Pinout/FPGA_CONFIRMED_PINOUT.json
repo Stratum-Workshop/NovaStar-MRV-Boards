@@ -1,0 +1,505 @@
+{
+  "board": "MRV308",
+  "fpga": "U1 SL2-12E-8F256C",
+  "map_updated_at": "2026-12-02T18:45:59.1869505Z",
+  "map_sha256": "151366fbdf5b551c6309e1f3499a1bc0d6378fd67285bc0f65dc55009e245e6b",
+  "positions_follow_current_map": true,
+  "pins": [
+    {
+      "FPGA_U1_ball": "M1",
+      "bank": "B2",
+      "signal": "RXC",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.27",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "M2",
+      "bank": "B2",
+      "signal": "RXC",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.27",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "B1",
+      "bank": "B1",
+      "signal": "RXCTL",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.26",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "K2",
+      "bank": "B2",
+      "signal": "RXCTL",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.26",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "C2",
+      "bank": "B1",
+      "signal": "RXD0",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.25",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "K1",
+      "bank": "B2",
+      "signal": "RXD0",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.25",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "C1",
+      "bank": "B1",
+      "signal": "RXD1",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.24",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "L2",
+      "bank": "B2",
+      "signal": "RXD1",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.24",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "D2",
+      "bank": "B1",
+      "signal": "RXD2",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.23",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "L1",
+      "bank": "B2",
+      "signal": "RXD2",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.23",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "D1",
+      "bank": "B1",
+      "signal": "RXD3",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.22",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "L3",
+      "bank": "B2",
+      "signal": "RXD3",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "input",
+      "connected_to": "U7.22",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "F2",
+      "bank": "B1",
+      "signal": "TXC",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.20",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "N1",
+      "bank": "B2",
+      "signal": "TXC",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.20",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "F1",
+      "bank": "B1",
+      "signal": "TXCTL",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.19",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "N2",
+      "bank": "B2",
+      "signal": "TXCTL",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.19",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "G2",
+      "bank": "B1",
+      "signal": "TXD0",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.18",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "P1",
+      "bank": "B2",
+      "signal": "TXD0",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.18",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "G1",
+      "bank": "B1",
+      "signal": "TXD1",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.17",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "P2",
+      "bank": "B2",
+      "signal": "TXD1",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.17",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "J2",
+      "bank": "B2",
+      "signal": "TXD2",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.16",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "R1",
+      "bank": "B2",
+      "signal": "TXD2",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.16",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "J1",
+      "bank": "B2",
+      "signal": "TXD3",
+      "group": "Ethernet U6",
+      "direction_at_FPGA": "output",
+      "connected_to": "U6.15",
+      "evidence": "continuity + PHY pinout + DHCP/ARP/UDP + PHY loopback",
+      "notes": "U6 is first tested RJ / MDIO 2; second RJ data transfer not separately tested"
+    },
+    {
+      "FPGA_U1_ball": "T2",
+      "bank": "B3",
+      "signal": "TXD3",
+      "group": "Ethernet U7",
+      "direction_at_FPGA": "output",
+      "connected_to": "U7.15",
+      "evidence": "continuity + PHY pinout",
+      "notes": "Connection and pin function established; separate second RJ link test not performed"
+    },
+    {
+      "FPGA_U1_ball": "E1",
+      "bank": "B1",
+      "signal": "CLKOUT 25 MHz",
+      "group": "Clock",
+      "direction_at_FPGA": "input",
+      "connected_to": "U6.35",
+      "evidence": "continuity + PHY clock register + running FPGA PLL/DHCP test",
+      "notes": "RTL port name clk_125mhz is historical; physical input is 25 MHz"
+    },
+    {
+      "FPGA_U1_ball": "M6",
+      "bank": "B3",
+      "signal": "SPI SCK",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input",
+      "connected_to": "U5.11 PA5; J6.9; U26.6 (Flash SCK)",
+      "evidence": "continuity + MCU SPI0 configuration + live capture + Pico/FPGA SPI test",
+      "notes": "SPI bus shared with external Flash"
+    },
+    {
+      "FPGA_U1_ball": "L6",
+      "bank": "B2",
+      "signal": "SPI MOSI",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input",
+      "connected_to": "U5.13 PA7; J6.7; U26.5 (Flash SI)",
+      "evidence": "continuity + MCU firmware + live capture + Pico/FPGA SPI test",
+      "notes": ""
+    },
+    {
+      "FPGA_U1_ball": "N5",
+      "bank": "B3",
+      "signal": "SPI MISO",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "output/tri-state",
+      "connected_to": "U5.12 PA6; J6.3; U26.2 (Flash SO)",
+      "evidence": "continuity + live capture + FPGA status readout",
+      "notes": "Shared with Flash SO; selected devices must release MISO when inactive"
+    },
+    {
+      "FPGA_U1_ball": "P8",
+      "bank": "B3",
+      "signal": "FPGA /CS",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input",
+      "connected_to": "U5.10 PA4",
+      "evidence": "continuity + MCU routines 0x0800671A/0x08006792",
+      "notes": "Factory protocol; custom diagnostic SPI used an idle gap instead of this pin"
+    },
+    {
+      "FPGA_U1_ball": "N3",
+      "bank": "B3",
+      "signal": "MCU USART0_TX line",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "MCU drives this net",
+      "connected_to": "U5.19 PA9; J6.6",
+      "evidence": "continuity + MCU USART registers + captured UART 115200 8N1",
+      "notes": "Identifies MCU TX; original FPGA UART receiver behavior is not reconstructed"
+    },
+    {
+      "FPGA_U1_ball": "L4",
+      "bank": "B2",
+      "signal": "MCU USART0_RX line",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "not established for FPGA",
+      "connected_to": "U5.20 PA10; J6.8",
+      "evidence": "continuity + MCU USART0_RX configuration",
+      "notes": "No confirmed FPGA UART transmission test on this net"
+    },
+    {
+      "FPGA_U1_ball": "H2",
+      "bank": "B1",
+      "signal": "DATA0 configuration",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input during PS configuration",
+      "connected_to": "U5.2 PF0",
+      "evidence": "continuity + SL2-12E-F256 pinout + MCU GPIO configuration",
+      "notes": "User function after configuration not assigned"
+    },
+    {
+      "FPGA_U1_ball": "H5",
+      "bank": "B1",
+      "signal": "nCONFIG",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input",
+      "connected_to": "U5.3 PF1",
+      "evidence": "continuity + SL2-12E-F256 pinout + MCU GPIO configuration",
+      "notes": "Active low; pull-up noted in map"
+    },
+    {
+      "FPGA_U1_ball": "H1",
+      "bank": "B1",
+      "signal": "DCLK / shared PHY MDC",
+      "group": "MCU / configuration",
+      "direction_at_FPGA": "input in board PS mode",
+      "connected_to": "U5.25 PB4; U6.13 MDC; U7.13 MDC",
+      "evidence": "continuity + package pinout + verified MDIO through MCU PB4",
+      "notes": "MDC transaction on this net verified without interrupting FPGA test"
+    },
+    {
+      "FPGA_U1_ball": "D3",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U15.12",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "A3",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U15.13",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "B3",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U15.14",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "A4",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U15.15",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "B4",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U25.14",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "A5",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U25.15",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "B5",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U25.16",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "A6",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U25.17",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "B6",
+      "bank": "B8",
+      "signal": "74HC245 connected channel",
+      "group": "Buffer wiring",
+      "direction_at_FPGA": "not established",
+      "connected_to": "U25.18",
+      "evidence": "confirmed continuity in RX708_3.fpgamap.json",
+      "notes": "HUB75 RGB/address/CLK/LAT/OE assignment not established"
+    },
+    {
+      "FPGA_U1_ball": "A2",
+      "bank": "B8",
+      "signal": "S1/D1/J9 shared resistive network",
+      "group": "Board control",
+      "direction_at_FPGA": "not established",
+      "connected_to": "S1.3; J9.2 via R24; J9.5 via R20; D1.K via resistor network",
+      "evidence": "confirmed continuity; resistor paths kept distinct",
+      "notes": "Logical function not established; these endpoints are not all direct shorts"
+    },
+    {
+      "FPGA_U1_ball": "H3",
+      "bank": "B1",
+      "signal": "TCK",
+      "group": "JTAG",
+      "direction_at_FPGA": "input",
+      "connected_to": "USB-Blaster JTAG chain (board connector pad numbers not assigned)",
+      "evidence": "SL2-12E-F256 package table + successful IDCODE/program/full readback",
+      "notes": "Do not transfer development-board connector numbering to MRV308"
+    },
+    {
+      "FPGA_U1_ball": "J5",
+      "bank": "B1",
+      "signal": "TMS",
+      "group": "JTAG",
+      "direction_at_FPGA": "input",
+      "connected_to": "USB-Blaster JTAG chain (board connector pad numbers not assigned)",
+      "evidence": "SL2-12E-F256 package table + successful IDCODE/program/full readback",
+      "notes": "Do not transfer development-board connector numbering to MRV308"
+    },
+    {
+      "FPGA_U1_ball": "H4",
+      "bank": "B1",
+      "signal": "TDI",
+      "group": "JTAG",
+      "direction_at_FPGA": "input",
+      "connected_to": "USB-Blaster JTAG chain (board connector pad numbers not assigned)",
+      "evidence": "SL2-12E-F256 package table + successful IDCODE/program/full readback",
+      "notes": "Do not transfer development-board connector numbering to MRV308"
+    },
+    {
+      "FPGA_U1_ball": "J4",
+      "bank": "B1",
+      "signal": "TDO",
+      "group": "JTAG",
+      "direction_at_FPGA": "output",
+      "connected_to": "USB-Blaster JTAG chain (board connector pad numbers not assigned)",
+      "evidence": "SL2-12E-F256 package table + successful IDCODE/program/full readback",
+      "notes": "Do not transfer development-board connector numbering to MRV308"
+    },
+    {
+      "FPGA_U1_ball": "J3",
+      "bank": "B1",
+      "signal": "nCE tied LOW",
+      "group": "Configuration strap",
+      "direction_at_FPGA": "input held low",
+      "connected_to": "GND",
+      "evidence": "confirmed continuity note + SL2-12E-F256 nCE package function",
+      "notes": "This is nCE strapped to GND, not a dedicated power ground ball"
+    }
+  ],
+  "excluded": [
+    "Unmapped SDRAM/HUB75 functions",
+    "E2 GND(?) ambiguous note",
+    "F4/H14/MSEL board routing not measured",
+    "Archived connections"
+  ]
+}

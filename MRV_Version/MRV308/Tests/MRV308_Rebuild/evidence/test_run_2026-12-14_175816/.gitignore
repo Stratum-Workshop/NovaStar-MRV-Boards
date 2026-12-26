@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/README.md
+!/summary.json
+!/tools.txt
+!/test_*.log
+!/rtl_*.log
+!/backup_verify.json

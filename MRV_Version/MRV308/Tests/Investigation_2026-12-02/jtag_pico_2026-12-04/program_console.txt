@@ -1,0 +1,56 @@
+VALIDATED 4553 commands
+PRE-ERASE BACKUP 125/1125
+PRE-ERASE BACKUP 250/1125
+PRE-ERASE BACKUP 375/1125
+PRE-ERASE BACKUP 500/1125
+PRE-ERASE BACKUP 625/1125
+PRE-ERASE BACKUP 750/1125
+PRE-ERASE BACKUP 875/1125
+PRE-ERASE BACKUP 1000/1125
+PRE-ERASE BACKUP 1125/1125
+{
+  "utc": "2026-12-04T12:00:17.044622+00:00",
+  "rows": 1125,
+  "bits_per_row": 2376,
+  "bytes": 334125,
+  "sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+  "matches_program_source": true,
+  "matching_rows": 1125,
+  "read_before_sram_erase": true,
+  "control_isc": "40000000"
+}
+SVF 500/4553 programmed=235 compared=0
+SVF 1000/4553 programmed=485 compared=0
+SVF 1500/4553 programmed=735 compared=0
+SVF 2000/4553 programmed=985 compared=0
+SVF 2500/4553 programmed=1125 compared=107
+SVF 3000/4553 programmed=1125 compared=357
+SVF 3500/4553 programmed=1125 compared=607
+SVF 4000/4553 programmed=1125 compared=857
+SVF 4500/4553 programmed=1125 compared=1107
+SVF 4553/4553 programmed=1125 compared=1125
+{
+  "utc": "2026-12-04T11:59:56.659086+00:00",
+  "svf": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\Investigation_2026-12-02\\dumps\\fpga_original_sram_restore_VERIFIED.svf",
+  "svf_sha256": "7877e2816f9617e34179334717298f38d12911058e9e440e82b35a18a97f6b9f",
+  "commands": 4553,
+  "executed": 4553,
+  "tdo_comparisons": 1133,
+  "row_compares": 1125,
+  "row_programs": 1125,
+  "mismatches": 0,
+  "success": true,
+  "pre_erase_backup": {
+    "utc": "2026-12-04T12:00:17.044622+00:00",
+    "rows": 1125,
+    "bits_per_row": 2376,
+    "bytes": 334125,
+    "sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12",
+    "matches_program_source": true,
+    "matching_rows": 1125,
+    "read_before_sram_erase": true,
+    "control_isc": "40000000"
+  },
+  "elapsed_seconds": 66.625,
+  "final_status": "002341a0"
+}

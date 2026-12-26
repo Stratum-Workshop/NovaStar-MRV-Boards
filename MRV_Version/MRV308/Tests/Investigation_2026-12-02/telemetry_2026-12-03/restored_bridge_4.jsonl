@@ -1,0 +1,20 @@
+{"utc": "2026-12-03T11:17:07.892333+00:00", "response": {"kind": "swd_probe", "version": "bridge-4.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-03T11:17:07.897320+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:07.898318+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:07.906946+00:00", "response": {"kind": "mdio_halted", "success": true, "nrst": 1, "gpioa_mode": "28000000", "flash_written": false}}
+{"utc": "2026-12-03T11:17:08.019920+00:00", "response": {"kind": "swd_probe", "version": "bridge-4.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-03T11:17:08.021890+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:08.023910+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:08.448022+00:00", "response": {"kind": "phy_access", "phy": 2, "page": "0d08", "reg": 17, "write": true, "before": "0109", "after": "0109", "success": true}}
+{"utc": "2026-12-03T11:17:08.578014+00:00", "response": {"kind": "swd_probe", "version": "bridge-4.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-03T11:17:08.580009+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:08.581006+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:09.005730+00:00", "response": {"kind": "phy_access", "phy": 2, "page": "0d08", "reg": 21, "write": true, "before": "0011", "after": "0011", "success": true}}
+{"utc": "2026-12-03T11:17:09.127805+00:00", "response": {"kind": "swd_probe", "version": "bridge-4.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-03T11:17:09.130808+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:09.131803+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:09.555942+00:00", "response": {"kind": "phy_access", "phy": 3, "page": "0d08", "reg": 17, "write": true, "before": "0109", "after": "0109", "success": true}}
+{"utc": "2026-12-03T11:17:09.677445+00:00", "response": {"kind": "swd_probe", "version": "bridge-4.0", "storage": "RAM", "pins": [10, 11], "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-03T11:17:09.680312+00:00", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:09.681310+00:00", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:17:10.106254+00:00", "response": {"kind": "phy_access", "phy": 3, "page": "0d08", "reg": 21, "write": true, "before": "0011", "after": "0011", "success": true}}

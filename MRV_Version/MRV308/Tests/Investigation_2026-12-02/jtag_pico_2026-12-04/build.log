@@ -1,0 +1,18 @@
+[0/1] Re-running CMake...
+PICO_SDK_PATH is C:/Users/globi/.pico-sdk/sdk/2.3.0
+Target board (PICO_BOARD) is 'pico'.
+Using board configuration from C:/Users/globi/.pico-sdk/sdk/2.3.0/src/boards/include/boards/pico.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+BTstack available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/btstack
+cyw43-driver available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/cyw43-driver
+mbedtls available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/mbedtls
+lwIP available at C:/Users/globi/.pico-sdk/sdk/2.3.0/lib/lwip
+C library type is newlib
+Using picotool from C:/Users/globi/.pico-sdk/picotool/2.3.0/picotool/picotool.exe
+-- Configuring done (0.7s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/globi/.codex/visualizations/2026/12/02/01a23824-97ce-75f2-a308-6e13566906f5/mrv308_tools/jtag_pico_2026-12-04/pico_bridge/build
+[1/3] Building C object CMakeFiles/mrv308_jtag_bridge.dir/bridge.c.obj
+[2/3] Linking CXX executable mrv308_jtag_bridge.elf

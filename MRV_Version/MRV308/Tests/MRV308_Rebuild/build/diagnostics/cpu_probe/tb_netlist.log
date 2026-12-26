@@ -1,0 +1,7 @@
+NETLIST addr=0000 actual=00005197 expected=00005197
+NETLIST addr=0001 actual=dc818193 expected=dc818193
+NETLIST addr=0002 actual=00006117 expected=00006117
+NETLIST addr=0000 actual=00005197 expected=00005197
+NETLIST addr=0000 actual=a5c39e71 expected=a5c39e71
+Post-route netlist probe           0 failures -> PASS
+MRV308_Rebuild/evidence/fpga_research_2026-12-14/tb_probe_netlist.v:41: $finish called at 1056000 (1ps)

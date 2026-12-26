@@ -1,0 +1,10 @@
+tb_tcp_engine.v:64: syntax error
+tb_tcp_engine.v:64: error: Syntax error in parameter value assignment list.
+tb_tcp_engine.v:64: error: Invalid module instantiation
+iverilog failed
+At E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\tb\run_tcp_engine.ps1:19 char:32
++     if ($LASTEXITCODE -ne 0) { throw "iverilog failed" }
++                                ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (iverilog failed:String) [], RuntimeException
+    + FullyQualifiedErrorId : iverilog failed
+ 

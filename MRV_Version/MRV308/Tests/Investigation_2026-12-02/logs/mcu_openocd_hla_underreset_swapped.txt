@@ -1,0 +1,12 @@
+Open On-Chip Debugger 0.12.0+dev (2026-07-03-16:10)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+DEPRECATED! use 'hla layout', not 'hla_layout'
+DEPRECATED! use 'hla vid_pid', not 'hla_vid_pid'
+Warn : DEPRECATED! use 'transport select swd', not 'transport select hla_swd'
+adapter speed: 100 kHz
+DEPRECATED! use 'swj_newdap' not 'hla newtap'
+invalid command name "swj_newdap"
+Traceback (most recent call last):
+, in hla newtap

@@ -1,0 +1,2 @@
+39 checks, 0 failed -> PASS
+tb_mrv_soc.v:333: $finish called at 4101368000 (1ps)

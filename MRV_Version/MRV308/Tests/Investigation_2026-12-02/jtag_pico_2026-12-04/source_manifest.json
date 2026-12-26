@@ -1,0 +1,10 @@
+{
+  "baseline": "C:\\Users\\globi\\.codex\\visualizations\\2026\\12\\02\\01a23824-97ce-75f2-a308-6e13566906f5\\mrv308_tools\\jtag_pico_2026-12-04\\pico_bridge\\bridge_4_baseline.c",
+  "baseline_sha256": "8997bbc6adaeba17a9b10df64e33967448d72a59496ef5f59216e39f8de8e8b5",
+  "jtag_pinout": {
+    "TDO": 18,
+    "TCK": 19,
+    "TMS": 20,
+    "TDI": 21
+  }
+}

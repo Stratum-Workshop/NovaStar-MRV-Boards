@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-02",
+  "files": [
+    {
+      "path": "README_BACKUPS_RU.md",
+      "bytes": 1571,
+      "sha256": "9894365e60be004ccef154e77120d97d7dceb584623056e9c13d56e08abc00e7"
+    },
+    {
+      "path": "REPORT_RU.md",
+      "bytes": 29235,
+      "sha256": "3ad7b4564bb01a470f5701d8cc6077f809c9e27ca4dd74a42d2c34d8906178e1"
+    },
+    {
+      "path": "RP2040_PINOUT_actual_2026-12-02.txt",
+      "bytes": 951,
+      "sha256": "416907fd966ffe6de580bcd3fd543ef383ae9d42d76bdd718238b1efb40eda9d"
+    },
+    {
+      "path": "analysis/fpga_backup_validation.json",
+      "bytes": 808,
+      "sha256": "8ad61af3e69f97bd7f498c3898154bda9b1be8d6d9bc94f8b728b96ad06cc61b"
+    },
+    {
+      "path": "analysis/MCU_application_analysis.json",
+      "bytes": 3495,
+      "sha256": "0e85f3a6588ea3998e8a3bbb65330eec3dce383f2ab9a1459cc2cd132d9b4b67"
+    },
+    {
+      "path": "analysis/UART_verified_packets.json",
+      "bytes": 828,
+      "sha256": "24fe9f883d438cad34e129ed40b691af6e473de574cda062f5396754041b8a20"
+    },
+    {
+      "path": "dumps/external_spi/external_spi_flash_read1.bin",
+      "bytes": 4194304,
+      "sha256": "01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0"
+    },
+    {
+      "path": "dumps/external_spi/external_spi_flash_read2.bin",
+      "bytes": 4194304,
+      "sha256": "01bf5f9a97ec14ca743f339b9cc7305a4a3415c7cb698959d1b5509861fe87c0"
+    },
+    {
+      "path": "dumps/external_spi/jedec_identification.json",
+      "bytes": 309,
+      "sha256": "9ecf91f1a4c0a6fc0384ce5206076b0af64fcde301ac5bdc50d9f3c88793d1e3"
+    },
+    {
+      "path": "dumps/external_spi/verification.json",
+      "bytes": 245,
+      "sha256": "031d74896c8867923eb384f2027e63fbaa4bc969c2466f785bc63d038182a52a"
+    },
+    {
+      "path": "dumps/extracted_firmware/extraction_manifest.json",
+      "bytes": 4384,
+      "sha256": "b5848024717e30c30b5e291aec38aa784b6e243c77ecbfe32874d664a3810c6d"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_bitstream_header.txt",
+      "bytes": 357,
+      "sha256": "b02b2164f7f87457843996d1ddc813f021983d0b8589a46b45b5880a214bf128"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_package.bin",
+      "bytes": 182459,
+      "sha256": "a99c8ca12a26e9491a475530e3cedb17f3d0d5e31157e9af1322be14c409a306"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_package_header.bin",
+      "bytes": 256,
+      "sha256": "f4afffeab8388e13ef454c27283a452ef74a045098a5e5d06a98b6142ce5d369"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.0_payload.bin",
+      "bytes": 182203,
+      "sha256": "fcc2973a35e96aa0d49e20ff1d8fbb98ea3e12901f2ace036c70ae46fe6fc5a7"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_bitstream_header.txt",
+      "bytes": 357,
+      "sha256": "923ebe4e36a8899620f1ca7f800bfb55f3678da64bbf9b32ebce782298821003"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_package.bin",
+      "bytes": 182459,
+      "sha256": "2c4b36b355963ef827bcd192566949801dc3f6205807aa6c76ae105ee4721bc0"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_package_header.bin",
+      "bytes": 256,
+      "sha256": "b8cc4f4f4f8b0f64c2b18b79f04adf79107509c81db63a47afa37aec6a92341d"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_FPGA_V4.5.2.1_payload.bin",
+      "bytes": 182203,
+      "sha256": "11927469f80c02c7d6095bdeea2edf29968bc6fe2afa108ff26ed3b201abc71c"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_application_08000D00.bin",
+      "bytes": 24452,
+      "sha256": "6a7b789ac2663af66a2508d7ca3a872b898e69664f33fd31ed8b90560bc436d4"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_application_analysis.elf",
+      "bytes": 25220,
+      "sha256": "5895de00abef77e0116dd31ad51f900602d2f5a0081ba907c55454061331b1b7"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_package.bin",
+      "bytes": 24708,
+      "sha256": "2e6ba9e87534ef75ab7d303b2dd498ead317b90ceeefc26e3f48cbc7b0bf1fdf"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_package_header.bin",
+      "bytes": 256,
+      "sha256": "a88e2101ad581c1135350a0ff2acb25df59bed09f3512c123eab8b2b5ab10fec"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_payload.bin",
+      "bytes": 24452,
+      "sha256": "6a7b789ac2663af66a2508d7ca3a872b898e69664f33fd31ed8b90560bc436d4"
+    },
+    {
+      "path": "dumps/extracted_firmware/MRV308_MCU_V1.1.3.0_stored_rounded_24KiB.bin",
+      "bytes": 24576,
+      "sha256": "525f01c86e411b0817dde8a1bc25c9c4daeee236a772fb4ac94bad66669e8743"
+    },
+    {
+      "path": "dumps/fpga_original_sram_1125x2376_lsbfirst.bin",
+      "bytes": 334125,
+      "sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12"
+    },
+    {
+      "path": "dumps/fpga_original_sram_restore_VERIFIED.svf",
+      "bytes": 2199770,
+      "sha256": "7877e2816f9617e34179334717298f38d12911058e9e440e82b35a18a97f6b9f"
+    },
+    {
+      "path": "dumps/fpga_sram_isc_attempt.hex",
+      "bytes": 670500,
+      "sha256": "7becf0b3dc35fe0cf1272f29772fbc01cef005e2c4b96071183536bf129193ad"
+    },
+    {
+      "path": "dumps/fpga_sram_isc_repeat.hex",
+      "bytes": 670500,
+      "sha256": "7becf0b3dc35fe0cf1272f29772fbc01cef005e2c4b96071183536bf129193ad"
+    },
+    {
+      "path": "dumps/pico_current_flash.bin",
+      "bytes": 16777216,
+      "sha256": "a2be386ddc872f4a349e1c3105cf6a646ea85a49ea093ef7863a6ad8cc3ffc6a"
+    }
+  ]
+}

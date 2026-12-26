@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-04T12:02:30.179494+00:00",
+  "bridge": {
+    "kind": "swd_probe",
+    "version": "bridge-6.0",
+    "storage": "RAM",
+    "pins": [
+      10,
+      11
+    ],
+    "jtag_pins": {
+      "tdo": 18,
+      "tck": 19,
+      "tms": 20,
+      "tdi": 21
+    },
+    "jtag_max_bits": 4096,
+    "nrst_gpio": 6,
+    "target_memory_write_supported": false
+  },
+  "release": {
+    "kind": "released_stock_mcu"
+  }
+}

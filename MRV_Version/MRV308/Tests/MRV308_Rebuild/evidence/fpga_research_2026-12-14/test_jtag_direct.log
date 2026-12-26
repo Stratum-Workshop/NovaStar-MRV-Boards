@@ -1,0 +1,67 @@
+DIRECT 1000/9227
+DIRECT 2000/9227
+DIRECT 3000/9227
+DIRECT 4000/9227
+DIRECT 5000/9227
+DIRECT 6000/9227
+DIRECT 7000/9227
+DIRECT 8000/9227
+DIRECT 9000/9227
+DIRECT 1000/9227
+DIRECT 2000/9227
+DIRECT 3000/9227
+DIRECT 4000/9227
+DIRECT 5000/9227
+DIRECT 6000/9227
+DIRECT 7000/9227
+DIRECT 8000/9227
+DIRECT 9000/9227
+{
+  "utc": "2026-12-15T09:52:46.137000+00:00",
+  "svf": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\evidence\\fpga_research_2026-12-14\\vendor_converter\\candidate.svf",
+  "svf_sha256": "1de00a586a30e7afceec7b84aca03b077ef18f04f21c6434e1b268f862eead19",
+  "bit_check": {
+    "configuration_rows": 1125,
+    "readback_rows": 1125,
+    "ebr_blocks": 18,
+    "ebr_words": 2304,
+    "ebr_word_bits": 72,
+    "bit_sha256": "7217e0d243c5e0c2e284a1bbd8cbab34f00a20fa7b36cb10a554c6a1cb75fbf7",
+    "svf_sha256": "1de00a586a30e7afceec7b84aca03b077ef18f04f21c6434e1b268f862eead19",
+    "id_label_fixes": 1
+  },
+  "khz": 500,
+  "executed": 9227,
+  "row_programs": 1125,
+  "row_compares": 1125,
+  "ebr_words": 2304,
+  "tdo_comparisons": 1132,
+  "success": true,
+  "persistent_writes": false,
+  "profile": "clean",
+  "status": "002341a0",
+  "done": true,
+  "status_matches_verified_sram": true,
+  "elapsed_seconds": 0.26500000059604645
+}
+Configuration loaded. EBR/CPU acceptance still requires stable cpu_restarts and the hostname gate.
+DIRECT 1000/9227
+DIRECT 2000/9227
+DIRECT 3000/9227
+DIRECT 4000/9227
+DIRECT 5000/9227
+DIRECT 6000/9227
+DIRECT 7000/9227
+DIRECT 8000/9227
+DIRECT 9000/9227
+DIRECT 1000/9227
+DIRECT 2000/9227
+DIRECT 3000/9227
+DIRECT 4000/9227
+DIRECT 5000/9227
+DIRECT 6000/9227
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.632s
+
+OK

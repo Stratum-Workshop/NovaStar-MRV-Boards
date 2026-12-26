@@ -1,0 +1,15 @@
+xPack Open On-Chip Debugger 0.12.0+dev-01850-geb6f2745b-dirty (2025-02-07-10:08)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : only one transport option; autoselecting 'jtag'
+none separate
+Info : No lowlevel driver configured, using ftdi
+Info : usb blaster interface using libftdi
+Error: unable to get latency timer
+Info : Note: The adapter "usb_blaster" doesn't support configurable speed
+Info : JTAG tap: sl2.tap tap/device found: 0x0c1307fd (mfg: 0x3fe (Intelligence Silicon Technology), part: 0xc130, ver: 0x0)
+Warn : gdb services need one or more targets defined
+FINAL_FACTORY_STATUS=00234180
+FINAL_FACTORY_ID=0c1307fd
+shutdown command invoked

@@ -1,0 +1,5 @@
+warning: Some modules have no timescale. This may cause
+       : confusing timing results.	Affected modules are:
+       :   -- module tcp_engine declared here: ..\rtl\tcp_engine.v:37
+..\rtl\tcp_engine.v:635: warning: @* is sensitive to all 8 words in array 'slot_free'.
+PASS

@@ -1,0 +1,271 @@
+
+==========oOOOo===========================================oOOOo==========
+=  HqFpga(TM) V3.0.5 (Winter 2024) Build 020425
+=  SEALION series FPGA development tool
+=  Xian Intelligence Silicon Technology, Inc.(XiST)        _@)
+ _________________________________________________________/ (
+<_________________________________________________________  {}@8@@8@(*)
+                                                          \_(
+=  Copyright (c) 2020-2025 XiST                            @)
+=  All rights reserved.
+=========================================================================
+Info: Tue Dec 15 13:24:22 2026.
+Info: Launching program E:/Projects/Tests/ControlBoardRemake/MRV308/HQFPGA/build/win_x64/bin/hqfpga.exe -cmd E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/diagnostics/ebr_smoke/build.tcl -outdir E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/diagnostics/ebr_smoke -log build_retry.log -lang eng.
+Info: HqFpga is ready to work on host desktop-e2hf28b (Windows 10 64-bit).
+Info: Loading device data for SL2-12E-8F256C ....
+Info: Sealion hardware version : Rev1.
+Info:   Loading functional data....
+Info:   Loading timing data....
+Info:   Loading physical data....
+Info: Device data loaded successfully.
+
+#=============oOOOo================oOOOo=============
+# Design Analysis
+#====================================================
+Info: Analyzing Verilog file mrv308_rebuild_top.v.
+Info: Analyzing Verilog file spi_regs_slave.v.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\clock_pll.v.
+####
+Info: Design analysis total runtime : 0 seconds.
+####
+
+#=============oOOOo================oOOOo=============
+# RTL Synthesis
+#====================================================
+WARN(ELAB-W-5): mrv308_rebuild_top.v(25), 'for loop' statement is ignored in initial context.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "bus_pop" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "snapshot" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "events_clear" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "events_clear_mask" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "transactions" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(14), On instance "spi(spi_regs_slave[1])", output port "aborted" is unconnected.
+Info: mrv308_rebuild_top.v(23), Found single-port RAM, depth=1024, width=8.
+Info: Start MUX optimization.
+Info: Done MUX optimization.
+Info: Design top module is set as "mrv308_rebuild_top".
+Info: Start logic optimization.
+Info:     Total number of literals before LO: 1879.
+Info:   Logic optimization on view : mrv308_rebuild_top.
+Info:     Number of literals before LO: 1324.
+Info:     LO loop 1 : number of literals from 1324 to 881.
+Info:     Number of literals after LO: 881.
+Info: Convert FF clock_generator/usr_rst_sync_reg to constant ZERO  due to constant data input.
+Info: Convert FF clock_generator/usr_rstm_sync_reg to constant ZERO  due to constant data input.
+Info:   Optimized 1 chains with 14 elements.
+Info: Start register CE and data co-optimization.
+Info: Done register CE and data co-optimization.
+Info: Start logic decomposition.
+Info: Done logic decomposition.
+Info: Degraded fragmented SET/RESET control logic for 1 DFFs.
+Info: Degraded fragmented control logic for 1 DFFs, totally
+Info: Done logic optimization.
+####
+Info: RTL synthesis total runtime : 1 seconds.
+####
+Info: Reading SDC file clock.sdc ....
+Info: End of reading SDC.
+
+#=============oOOOo================oOOOo=============
+# Timing Driven Optimization And Mapping
+#====================================================
+Info: Start timing driven optimization.
+Info:   Slack before TDO: 7700.000000.
+Info:   Slack after  TDO: 7700.000000.
+Info: Done timing driven optimization.
+Info: Inserted 5 IO cells.
+Info: Start technology mapping.
+Info:   Preprocess netlist....
+Info:   Compute Cones....
+Info:   Covering....
+Info:   Generate LUT netlist....
+Info:   Post process netlist....
+Info: Done technology Mapping.
+Info: Start legalization.
+Info: Done Legalization.
+####
+Info: Timing driven optimization and mapping total runtime : 1 seconds.
+####
+Info: Reading UPC file pins.upc ....
+Info: End of reading UPC.
+Info: nl.sweep starts ....
+Info: Totally 0 instances are removed by nl.sweep.
+Info: nl.sweep ends.
+Info: add switch -iob_dff 0 for packing
+
+#=============oOOOo================oOOOo=============
+# Packing
+#====================================================
+Info: Start packing.
+Info: Push spi/out_sr_reg[7] to OREG.
+Info: Push spi/sck_s_reg[0] to IREG.
+Info: Push spi/mosi_s_reg[0] to IREG.
+Info: Push spi/cs_s_reg[0] to IREG.
+WARN(PK0122): Port spi_miso has Oreg/Oddr in IOLOGIC, but no paired Treg.
+Info:   Built physical netlist for    5 PIOs .
+Info:   Built physical netlist for    4 IOLOGICs .
+Info:   Built physical netlist for    2 EBRs .
+Info:   Built physical netlist for    1 DCCs .
+Info:   Built physical netlist for    1 PLLs .
+Info:   Built physical netlist for   50 SLICEs .
+Info: Area ratio limited : 98%.
+Info: Logic Element (LE) Utilization : 343/12032 2%.
+Info: SLICE                188.
+Info:     LOGIC            154.
+Info:     CCU2              34.
+Info: PIO                    5.
+Info: IOLOGIC                4.
+Info:     REG                4.
+Info: EBR                    2.
+Info:     SP8KC              2.
+Info: DCC                    1.
+Info: PLL                    1.
+Info: Done Packing.
+
+Info: Start building physical netlist....
+Info:   Built physical netlist for  138 SLICEs .
+Info: Done building physical netlist.
+####
+Info: Packing total runtime : 0 seconds.
+
+#=============oOOOo================oOOOo=============
+# Placement
+#====================================================
+Info: Start placement.
+Info: Placement mode: timing.
+Info: timing effort: std.
+Info: Best achievable WNS = 10000
+Info: Port spi_miso is fixed at N5.
+Info: Port clk_125mhz is fixed at E1.
+Info: Port spi_sck is fixed at M6.
+Info: Port spi_mosi is fixed at L6.
+Info: Port spi_cs_n is fixed at P8.
+----
+Info: Placement stage 1/3 (signature=115,60,1).
+----
+Info: progress   3%, WL =  12240, WNS =  -5671.
+Info: progress   7%, WL =  12794, WNS =  -3093.
+Info: progress  10%, WL =  11500, WNS =  -2264.
+Info: progress  13%, WL =   9919, WNS =  -1035.
+Info: progress  17%, WL =  10152, WNS =  -1133.
+Info: progress  20%, WL =   8737, WNS =   -455.
+Info: progress  23%, WL =  10074, WNS =    964.
+Info: progress  27%, WL =   7367, WNS =   2726.
+Info: progress  30%, WL =   6219, WNS =   2565.
+-
+Info: progress  33%, WL =   4768, WNS =   2825.
+Info: progress  37%, WL =   4314, WNS =   5095.
+Info: progress  40%, WL =   3624, WNS =   4745.
+Info: progress  43%, WL =   2582, WNS =   5115.
+Info: progress  47%, WL =   2173, WNS =   6655.
+Info: progress  48%, WL =   1954, WNS =   6957.
+Info: progress  50%, WL =   1910, WNS =   6915.
+Info: progress  53%, WL =   1759, WNS =   6846.
+Info: progress  57%, WL =   1507, WNS =   7525.
+Info: progress  60%, WL =   1537, WNS =   7345.
+Info: progress  63%, WL =   1400, WNS =   6415.
+Info: progress  65%, WL =   1342, WNS =   8255.
+Info: progress  67%, WL =   1344, WNS =   7965.
+Info: progress  70%, WL =   1283, WNS =   7355.
+Info: progress  73%, WL =   1187, WNS =   7705.
+Info: progress  75%, WL =   1156, WNS =   8165.
+Info: progress  77%, WL =   1161, WNS =   7965.
+Info: progress  80%, WL =   1138, WNS =   7955.
+Info: progress  83%, WL =   1100, WNS =   7905.
+Info: progress  87%, WL =   1075, WNS =   7995.
+Info: progress  90%, WL =   1056, WNS =   7995.
+Info: progress  92%, WL =   1043, WNS =   8595.
+Info: progress  93%, WL =   1028, WNS =   8595.
+Info: progress  97%, WL =   1034, WNS =   8595.
+Info: progress  99%, WL =   1031, WNS =   8595.
+Info: progress 100%, WL =   1028, WNS =   8595.
+----
+Info: Placement stage 2/3 (signature=0,10,1).
+----
+Info: progress   0%, WL =   1024, WNS =   8595.
+Info: progress  10%, WL =    918, WNS =   8595.
+Info: progress  20%, WL =    910, WNS =   8595.
+Info: progress  30%, WL =    909, WNS =   8595.
+Info: progress  50%, WL =    923, WNS =   8595.
+Info: progress  70%, WL =    917, WNS =   8595.
+Info: progress  90%, WL =    917, WNS =   8595.
+Info: progress 100%, WL =    909, WNS =   8595.
+----
+Info: Placement stage 3/3 (signature=103,10,1).
+----
+Info: progress   0%, WL =    908, WNS =   8595.
+Info: progress  10%, WL =    899, WNS =   8595.
+Info: progress  30%, WL =    915, WNS =   8595.
+Info: progress  50%, WL =    915, WNS =   8595.
+Info: progress  70%, WL =    915, WNS =   8595.
+Info: progress  90%, WL =    915, WNS =   8595.
+Info: progress 100%, WL =    899, WNS =   8595.
+----
+Info: PLACEMENT final WNS = 8595.
+----
+Info: Done placement.
+
+Info: Start legalization.
+Info: Done Legalization.
+####
+Info: Placement total runtime : 1 seconds.
+####
+
+#=============oOOOo================oOOOo=============
+# Routing
+#====================================================
+Info: Routing mode : timing.
+Info: Effort : std.
+Info: Loading device and checking netlist ....
+Info: Total 204 instances in current netlist.
+Info: Total 549 nets (1379 sinks) need to be routed.
+Info: Net core_clk is set as PCLK by router.
+Info: Net pc is set as PCLK by router.
+Info: Net clk_125mhz_c is set as PCLK by router.
+
+Info: Start routing.
+
+Info: Round  0 : unrouted nets 298  , overused pins 798  .
+Info: Round  1 : unrouted nets 63   , overused pins 54   .
+Info: Round  2 : unrouted nets 28   , overused pins 16   .
+Info: Round  3 : unrouted nets 8    , overused pins 4    .
+Info: Round  4 : unrouted nets 2    , overused pins 2    .
+Info: Round  5 : unrouted nets 0    , overused pins 0    .
+
+Info: Done routing.
+
+Info: Updating physical netlist....
+Info:   Built physical netlist for  124 SLICEs .
+Info: Updating physical netlist done.
+####
+Info: Routing total runtime : 2 seconds.
+####
+ 
+Info: Generating WNS report ...
+=============================================
+Clock Name   Req Period  Setup WNS   Hold WNS
+---------------------------------------------
+ref25             40000      38907        430
+sys125             8000         --         --
+sys62             16000       8344        352
+=============================================
+[Overall Summary]
+Info(wns-ok): Setup WNS = 8344, Met timing target.
+Info(wns-ok): Hold  WNS = 352, Met timing target.
+====
+Info: Done WNS report.
+Info:   (Check file "E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/diagnostics/ebr_smoke/mrv308_rebuild_top_slack.rpt" for further detail).
+====
+Info: Output Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\build\diagnostics\ebr_smoke\smoke_netlist.v ....
+Info: Verilog writen successfully.
+
+#=============oOOOo================oOOOo=============
+# Bitstream Generation
+#====================================================
+Info: Loading Device Info ....
+Info: Loading Design ....
+Info: Generating bitstream file mrv308_rebuild.bit ....
+Info: Done.
+####
+Info: Bitstream generation total runtime : 6 seconds.
+####
+SMOKE_BUILD_COMPLETE

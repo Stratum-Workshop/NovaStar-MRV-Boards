@@ -1,0 +1,15 @@
+Open On-Chip Debugger 0.12.0+dev (2026-07-03-16:10)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+adapter speed: 100 kHz
+swj_newdap
+Info : The selected transport took over low-level target control. The results might differ compared to plain JTAG/SWD
+srst_only separate srst_nogate srst_open_drain connect_assert_srst
+adapter srst delay: 100
+Info : clock speed 100 kHz
+Info : STLINK V2J37S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.121548
+Error: init mode failed (unable to connect to the target)
+
+

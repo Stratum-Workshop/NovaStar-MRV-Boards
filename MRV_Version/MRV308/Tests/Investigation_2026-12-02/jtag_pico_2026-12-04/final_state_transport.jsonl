@@ -1,0 +1,29 @@
+{"utc": "2026-12-04T12:02:30.179494+00:00", "command": "?", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T12:02:30.181489+00:00", "command": "z", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T12:02:30.183483+00:00", "command": "z", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-04T12:02:30.183483+00:00", "command": "z", "response": {"kind": "released_stock_mcu"}}
+{"utc": "2026-12-04T12:02:33.195710+00:00", "command": "J F 500", "response": {"kind": "jtag_frequency", "requested_khz": 500, "half_cycles": 125, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T12:02:33.196704+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T12:02:33.197677+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "49", "state": "IDLE"}}
+{"utc": "2026-12-04T12:02:33.199781+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T12:02:33.201404+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "49", "state": "IDLE"}}
+{"utc": "2026-12-04T12:02:33.203061+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "002352a0", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.981500+00:00", "command": "?", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T12:04:24.984493+00:00", "command": "J F 500", "response": {"kind": "jtag_frequency", "requested_khz": 500, "half_cycles": 125, "clk_sys_hz": 125000000}}
+{"utc": "2026-12-04T12:04:24.984493+00:00", "command": "J S RESET", "response": {"kind": "jtag_state", "state": "RESET"}}
+{"utc": "2026-12-04T12:04:24.986491+00:00", "command": "J I 8 e0", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.987484+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "0c1307fd", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.989479+00:00", "command": "J I 8 3c", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.991492+00:00", "command": "J D 32 0", "response": {"kind": "jtag_scan", "ir": false, "bits": 32, "tdo": "00234180", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.992471+00:00", "command": "J I 8 ff", "response": {"kind": "jtag_scan", "ir": true, "bits": 8, "tdo": "05", "state": "IDLE"}}
+{"utc": "2026-12-04T12:04:24.993468+00:00", "command": "J X", "response": {"kind": "jtag_released"}}
+{"utc": "2026-12-04T12:04:24.998471+00:00", "command": "p 10 11 1000 1 0 1 0 1", "response": {"kind": "probe", "dio": 10, "clk": 11, "khz_nominal": 1000, "method": 1, "reset_mode": 0, "turnaround": 1, "phase": 0, "pull": 1, "nrst_before": 1, "nrst_during": 1, "elapsed_us": 412, "stable_arm_dpidr": true, "ack": [1, 1, 1], "data": ["2ba01477", "2ba01477", "2ba01477"], "parity_ok": [1, 1, 1]}}
+{"utc": "2026-12-04T12:04:25.000450+00:00", "command": "i", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000000", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T12:04:25.001448+00:00", "command": "i", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-04T12:04:25.003443+00:00", "command": "m e000edf0 1", "response": {"kind": "memory", "address": "e000edf0", "words": ["03010000"], "completed": 1, "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T12:04:25.005436+00:00", "command": "m e000edfc 1", "response": {"kind": "memory", "address": "e000edfc", "words": ["00000000"], "completed": 1, "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T12:04:25.006434+00:00", "command": "m e000ed08 1", "response": {"kind": "memory", "address": "e000ed08", "words": ["08000d00"], "completed": 1, "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-04T12:04:25.007431+00:00", "command": "x", "response": {"kind": "released", "gpio_oe": 0}}
+{"utc": "2026-12-04T12:04:25.008428+00:00", "command": "J P", "response": {"kind": "jtag_pins", "enabled": false, "tdo": 1, "tck": 1, "tms": 1, "tdi": 1}}
+{"utc": "2026-12-04T12:04:25.009425+00:00", "command": "J X", "response": {"kind": "jtag_released"}}
+{"utc": "2026-12-04T12:04:25.010423+00:00", "command": "x", "response": {"kind": "released", "gpio_oe": 0}}

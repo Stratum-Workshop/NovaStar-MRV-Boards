@@ -1,0 +1,339 @@
+{
+  "completed_utc": "2026-12-14T15:09:30.529819+00:00",
+  "outcome": "hardware_acceptance_failed",
+  "suites": [
+    {
+      "name": "test_sntp",
+      "passed": true,
+      "checks": 199,
+      "log": "test_sntp.log"
+    },
+    {
+      "name": "test_journal",
+      "passed": true,
+      "checks": 218,
+      "log": "test_journal.log"
+    },
+    {
+      "name": "test_store",
+      "passed": true,
+      "checks": 95,
+      "log": "test_store.log"
+    },
+    {
+      "name": "test_recovery",
+      "passed": true,
+      "checks": 63,
+      "log": "test_recovery.log"
+    },
+    {
+      "name": "test_calib",
+      "passed": true,
+      "checks": 55,
+      "log": "test_calib.log"
+    },
+    {
+      "name": "test_http",
+      "passed": true,
+      "checks": 267,
+      "log": "test_http.log"
+    },
+    {
+      "name": "test_telemetry",
+      "passed": true,
+      "checks": 664,
+      "log": "test_telemetry.log"
+    },
+    {
+      "name": "test_iperf3",
+      "passed": true,
+      "checks": 387,
+      "log": "test_iperf3.log"
+    },
+    {
+      "name": "test_jobs",
+      "passed": true,
+      "checks": 124,
+      "log": "test_jobs.log"
+    },
+    {
+      "name": "test_main",
+      "passed": true,
+      "checks": 92,
+      "log": "test_main.log"
+    },
+    {
+      "name": "test_fw",
+      "passed": true,
+      "checks": 150,
+      "log": "test_fw.log"
+    },
+    {
+      "name": "tb_spi_regs_slave",
+      "passed": true,
+      "checks": null,
+      "log": "tb_spi_regs_slave.log"
+    },
+    {
+      "name": "tb_icmp_engine",
+      "passed": true,
+      "checks": null,
+      "log": "tb_icmp_engine.log"
+    },
+    {
+      "name": "tb_dhcp_client",
+      "passed": true,
+      "checks": null,
+      "log": "tb_dhcp_client.log"
+    },
+    {
+      "name": "tb_tcp_engine",
+      "passed": true,
+      "checks": 1001,
+      "log": "tb_tcp_engine.log"
+    },
+    {
+      "name": "tb_fast_path",
+      "passed": true,
+      "checks": 362,
+      "log": "tb_fast_path.log"
+    },
+    {
+      "name": "tb_rv32_core",
+      "passed": true,
+      "checks": 24306,
+      "log": "tb_rv32_core.log"
+    },
+    {
+      "name": "tb_mrv_soc",
+      "passed": true,
+      "checks": 39,
+      "log": "tb_mrv_soc.log"
+    },
+    {
+      "name": "test_jtag_extra",
+      "passed": true,
+      "checks": null,
+      "log": "test_jtag_extra.log"
+    },
+    {
+      "name": "test_jtag_burst",
+      "passed": true,
+      "checks": null,
+      "log": "test_jtag_burst.log"
+    }
+  ],
+  "suites_passed": 20,
+  "suites_total": 20,
+  "gd32_checks": 2164,
+  "numbered_checks": 28022,
+  "stack_reserve_bytes": 1796,
+  "stack_minimum_bytes": 1536,
+  "offline": {
+    "success": true,
+    "backups_checked": 577,
+    "web_raw_bytes": 44468,
+    "web_gzip_bytes": 15322,
+    "web_image_bytes": 16384,
+    "app_bytes": 54848,
+    "mcu_package_bytes": 62464,
+    "hex_matches_binary": true,
+    "python_syntax_files": 20,
+    "sources_hashed": 132
+  },
+  "fpga": {
+    "path": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261214_145940_test_run_1214",
+    "build_id": "0x6B20045C",
+    "routed": true,
+    "le": 10573,
+    "ebr": 45,
+    "timing": {
+      "domains": [
+        {
+          "clock": "ref25",
+          "period_ps": 40000,
+          "setup_wns_ps": 38991,
+          "hold_wns_ps": 514
+        },
+        {
+          "clock": "sys125",
+          "period_ps": 8000,
+          "setup_wns_ps": 151,
+          "hold_wns_ps": 124
+        },
+        {
+          "clock": "sys62",
+          "period_ps": 16000,
+          "setup_wns_ps": 630,
+          "hold_wns_ps": 391
+        },
+        {
+          "clock": "rx0",
+          "period_ps": 8000,
+          "setup_wns_ps": 511,
+          "hold_wns_ps": -619
+        }
+      ],
+      "failed_messages": [],
+      "unconstrained_clock": false,
+      "internal_met": false
+    },
+    "timing_accepted": false,
+    "timing_accepted_with_waivers": true
+  },
+  "initial_board": {
+    "statuses": [
+      "002352a0"
+    ],
+    "register_failures": 512,
+    "success": false
+  },
+  "jtag_after_power_cycle": {
+    "success": true,
+    "register_pairs": 512,
+    "register_failures": 0,
+    "bypass_bits": 524288,
+    "bypass_bit_errors": 0,
+    "readback_equal": true,
+    "readback_sha256": "d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12"
+  },
+  "supplied_candidate_burst": {
+    "utc": "2026-12-14T15:05:37.292519+00:00",
+    "svf": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261206_134917_release_w3\\mrv308_rebuild_burst.svf",
+    "svf_sha256": "ae7c87c34b9afaef1f1e45913e2035285763b204a18c32b33d91053ae3e0b580",
+    "khz": 100,
+    "bit_check": {
+      "lines": 1478,
+      "bits": 2841864,
+      "line_widths": {
+        "80": 2,
+        "64": 6,
+        "32": 3,
+        "2376": 1124,
+        "2392": 1,
+        "128": 18,
+        "512": 324
+      },
+      "ebr_init_lines": 324,
+      "bit": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261206_134917_release_w3\\mrv308_rebuild.bit",
+      "bit_sha256": "fa879d50d288f5b50a9f9b2742190ab411bf4cc95a4577974725b210a0afe17c",
+      "svf_frequency_hz": 50000000.0
+    },
+    "commands": 1499,
+    "executed": 1499,
+    "burst_lines": 1478,
+    "burst_bits": 2841864,
+    "tdo_comparisons": 1,
+    "success": false,
+    "status": "068340a0",
+    "done": false,
+    "elapsed_seconds": 49.936999999918044,
+    "final_status": "068340a0"
+  },
+  "fresh_burst": {
+    "utc": "2026-12-14T15:07:08.677626+00:00",
+    "svf": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261214_145940_test_run_1214\\mrv308_rebuild_burst.svf",
+    "svf_sha256": "415b154893eec19aa11be889e1676c2d83dd578b79364d0187b4a513fb506145",
+    "khz": 100,
+    "bit_check": {
+      "lines": 1478,
+      "bits": 2841864,
+      "line_widths": {
+        "80": 2,
+        "64": 6,
+        "32": 3,
+        "2376": 1124,
+        "2392": 1,
+        "128": 18,
+        "512": 324
+      },
+      "ebr_init_lines": 324,
+      "bit": "E:\\Projects\\Tests\\ControlBoardRemake\\MRV308\\MRV308_Rebuild\\build\\out\\20261214_145940_test_run_1214\\mrv308_rebuild.bit",
+      "bit_sha256": "7217e0d243c5e0c2e284a1bbd8cbab34f00a20fa7b36cb10a554c6a1cb75fbf7",
+      "svf_frequency_hz": 50000000.0
+    },
+    "commands": 1499,
+    "executed": 1499,
+    "burst_lines": 1478,
+    "burst_bits": 2841864,
+    "tdo_comparisons": 1,
+    "success": false,
+    "status": "068340a0",
+    "done": false,
+    "elapsed_seconds": 49.73400000017136,
+    "final_status": "068340a0"
+  },
+  "ebr_network_acceptance": "blocked_by_burst_DONE_0",
+  "persistent_writes": false,
+  "final_board": {
+    "factory_restored": true,
+    "factory_samples": [
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      },
+      {
+        "capture": 5,
+        "idcode": "0c1307fd",
+        "status": "00234180"
+      }
+    ],
+    "bridge": {
+      "kind": "rebuild_bridge",
+      "version": "rebuild-6.2",
+      "storage": "Flash",
+      "halted": false,
+      "nrst_low": false,
+      "refused": 0,
+      "fpga_cs": "PA4 via SWD GPIOA_BOP",
+      "target_memory_write_supported": false,
+      "jtag_pins": {
+        "tdo": 18,
+        "tck": 19,
+        "tms": 20,
+        "tdi": 21
+      },
+      "jtag_max_bits": 4096,
+      "jtag_pause_end": true,
+      "power_gpio": 14,
+      "power_active_high": true
+    },
+    "power": {
+      "kind": "board_power",
+      "gpio": 14,
+      "active_high": true,
+      "on": true
+    }
+  }
+}

@@ -1,0 +1,897 @@
+
+==========oOOOo===========================================oOOOo==========
+=  HqFpga(TM) V3.0.5 (Winter 2024) Build 020425
+=  SEALION series FPGA development tool
+=  Xian Intelligence Silicon Technology, Inc.(XiST)        _@)
+ _________________________________________________________/ (
+<_________________________________________________________  {}@8@@8@(*)
+                                                          \_(
+=  Copyright (c) 2020-2025 XiST                            @)
+=  All rights reserved.
+=========================================================================
+Info: Tue Dec 15 21:19:06 2026.
+Info: Launching program E:/Projects/Tests/ControlBoardRemake/MRV308/HQFPGA/build/win_x64/bin/hqfpga.exe -cmd E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/out/20261215_181905_cpu_hostname_final_1215/build.tcl -outdir E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/out/20261215_181905_cpu_hostname_final_1215 -log build.log -lang eng.
+Info: HqFpga is ready to work on host desktop-e2hf28b (Windows 10 64-bit).
+BUILD_STEP_BEGIN=dv.setup SEALION SL2-12E-8F256C
+Info: Loading device data for SL2-12E-8F256C ....
+Info: Sealion hardware version : Rev1.
+Info:   Loading functional data....
+Info:   Loading timing data....
+Info:   Loading physical data....
+Info: Device data loaded successfully.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=rtl.set -infer_rom off
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.analyze {mrv308_rebuild_top.v stream_glue.v mrv_soc.v rv32_core.v fast_path.v spi_regs_slave.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/clock_pll.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/sync_reset.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/eth_mac_1g.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/axis_gmii_rx.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/axis_gmii_tx.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/lfsr.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/mac_ctrl_rx.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/mac_ctrl_tx.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/mac_pause_ctrl_rx.v E:/Projects/Tests/ControlBoardRemake/MRV308/Investigation_2026-12-02/dhcp_fpga_2026-12-03/rtl/mac_pause_ctrl_tx.v}
+
+#=============oOOOo================oOOOo=============
+# Design Analysis
+#====================================================
+Info: Analyzing Verilog file mrv308_rebuild_top.v.
+Info: Analyzing Verilog file stream_glue.v.
+Info: Analyzing Verilog file mrv_soc.v.
+Info: Analyzing Verilog file rv32_core.v.
+Info: Analyzing Verilog file fast_path.v.
+Info: Analyzing Verilog file spi_regs_slave.v.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\clock_pll.v.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\sync_reset.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\sync_reset.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\sync_reset.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\sync_reset.v(61), `resetall is not supported yet in this version, ignored.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v(644), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v(191), The parameter "MAC_CTRL_ENABLE" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\eth_mac_1g.v(192), The parameter "TX_USER_WIDTH_INT" declaration becomes localparam in module with formal parameter declaration list.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(87), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(88), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(368), `resetall is not supported yet in this version, ignored.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(98), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(99), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(458), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(93), The parameter "MIN_LEN_WIDTH" declaration becomes localparam in module with formal parameter declaration list.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(306), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(307), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(437), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(438), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(447), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\lfsr.v(355), The parameter "STYLE_INT" declaration becomes localparam in module with formal parameter declaration list.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(125), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(126), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(130), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(131), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(448), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(112), The parameter "BYTE_LANES" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(116), The parameter "CYCLE_COUNT" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(114), The parameter "HDR_SIZE" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(120), The parameter "OFFSET" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_rx.v(118), The parameter "PTR_WIDTH" declaration becomes localparam in module with formal parameter declaration list.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(114), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(115), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(119), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(120), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(421), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(101), The parameter "BYTE_LANES" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(105), The parameter "CYCLE_COUNT" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(103), The parameter "HDR_SIZE" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(109), The parameter "OFFSET" declaration becomes localparam in module with formal parameter declaration list.
+WARN(SFE-W-48): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_ctrl_tx.v(107), The parameter "PTR_WIDTH" declaration becomes localparam in module with formal parameter declaration list.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v(95), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v(96), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_rx.v(221), `resetall is not supported yet in this version, ignored.
+Info: Analyzing Verilog file E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v(27), `resetall is not supported yet in this version, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v(29), `default_nettype is not supported yet in this version, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v(104), System task $error is not a synthesizable construct, ignored.
+WARN(SFE-W-3): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v(105), System task $finish is not a synthesizable construct, ignored.
+WARN(SFE-W-2): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\mac_pause_ctrl_tx.v(313), `resetall is not supported yet in this version, ignored.
+####
+Info: Design analysis total runtime : 0 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.rtlsyn -top mrv308_rebuild_top
+
+#=============oOOOo================oOOOo=============
+# RTL Synthesis
+#====================================================
+WARN(ELAB-W-5): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(86), 'conditional' statement is ignored in initial context.
+WARN(ELAB-W-5): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(97), 'conditional' statement is ignored in initial context.
+WARN(ELAB-W-74): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(176), On instance "eth_crc_8(lfsr[1])", output port "data_out" is unconnected.
+WARN(ELAB-W-74): E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(171), On instance "eth_crc_8(lfsr[1])", output port "data_out" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_axis_ptp_ts" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_axis_ptp_ts_tag" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_axis_ptp_ts_valid" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "rx_lfc_req" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "rx_pfc_req" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_pause_ack" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_start_packet" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "tx_error_underflow" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "rx_start_packet" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_mcf" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_mcf" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_lfc_pkt" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_lfc_xon" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_lfc_xoff" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_lfc_paused" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_pfc_pkt" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_pfc_xon" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_pfc_xoff" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_tx_pfc_paused" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_lfc_pkt" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_lfc_xon" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_lfc_xoff" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_lfc_paused" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_pfc_pkt" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_pfc_xon" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_pfc_xoff" is unconnected.
+WARN(ELAB-W-74): mrv308_rebuild_top.v(120), On instance "mac(eth_mac_1g[1])", output port "stat_rx_pfc_paused" is unconnected.
+Info: stream_glue.v(287), Found single-port RAM, depth=16, width=40.
+Info: stream_glue.v(288), Found dual-port RAM, depth=16, width=40.
+Info: stream_glue.v(287), Found single-port RAM, depth=16, width=40.
+Info: stream_glue.v(288), Found dual-port RAM, depth=16, width=40.
+Info: fast_path.v(155), Found dual-port RAM, depth=64, width=10.
+Info: fast_path.v(173), Found dual-port RAM, depth=64, width=1.
+Info: rv32_core.v(53), Found dual-port RAM, depth=32, width=32.
+Info: mrv_soc.v(2431), Found dual-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2431), Found dual-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2431), Found dual-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2431), Found dual-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2412), Found single-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2412), Found single-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2412), Found single-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2412), Found single-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2412), Found single-port RAM, depth=8, width=10.
+Info: mrv_soc.v(2472), Found single-port RAM, depth=2048, width=8.
+Info: mrv_soc.v(2472), Found single-port RAM, depth=2048, width=8.
+Info: mrv_soc.v(2472), Found single-port RAM, depth=2048, width=8.
+Info: mrv_soc.v(2472), Found single-port RAM, depth=2048, width=8.
+Info: mrv_soc.v(2490), Found single-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2503), Found dual-port RAM, depth=16, width=11.
+Info: mrv_soc.v(2554), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2554), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2554), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2554), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2674), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2674), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2674), Found dual-port RAM, depth=1024, width=8.
+Info: mrv_soc.v(2674), Found dual-port RAM, depth=1024, width=8.
+Info: fast_path.v(758), Skip FSM optimization of "t_state_reg" -- at state "001", input bit size (19) exceeds limit (10).
+Info: fast_path.v(314), Optimizing FSM.
+Info:                State register : j_state_reg.
+Info:                State encoding : AUTO.
+Info:    state# before optimization : 7.
+Info:    state# after  optimization : 7.
+Info: E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_rx.v(257), Optimizing FSM.
+Info:                State register : state_reg_reg.
+Info:                State encoding : AUTO.
+Info:    state# before optimization : 3.
+Info:    state# after  optimization : 3.
+Info: E:\Projects\Tests\ControlBoardRemake\MRV308\Investigation_2026-12-02\dhcp_fpga_2026-12-03\rtl\axis_gmii_tx.v(405), Optimizing FSM.
+Info:                State register : state_reg_reg.
+Info:                State encoding : ONEHOT.
+Info:    state# before optimization : 7.
+Info:    state# after  optimization : 7.
+Info: rv32_core.v(201), Optimizing FSM.
+Info:                State register : state_reg.
+Info:                State encoding : AUTO.
+Info:    state# before optimization : 6.
+Info:    state# after  optimization : 6.
+Info: Start MUX optimization.
+Info: Done MUX optimization.
+Info: Design top module is set as "mrv308_rebuild_top".
+Info: Start logic optimization.
+Info:     Total number of literals before LO: 76677.
+Info:   Logic optimization on view : lfsr[1].
+Info:     Number of literals before LO: 66984.
+Info:     LO loop 1 : number of literals from 66984 to 66952.
+Info:     Number of literals after LO: 66952.
+Info:   Logic optimization on view : MACRO_DFF_1.
+Info:     Number of literals before LO: 0.
+Info:     LO loop 1 : number of literals from 0 to 0.
+Info:     Number of literals after LO: 0.
+Info:   Logic optimization on view : sync_reset[1].
+Info:     Number of literals before LO: 0.
+Info:     LO loop 1 : number of literals from 0 to 0.
+Info:     Number of literals after LO: 0.
+Info:   Logic optimization on view : mrv308_rebuild_top.
+Info:     Number of literals before LO: 178767.
+Info:     LO loop 1 : number of literals from 178767 to 160006.
+Info:     Number of literals after LO: 160006.
+Info: Convert FF fp/rx_ev_reg[15] to constant ZERO  due to constant CE/SCLR/SSET.
+Info: Convert FF pair_hold_reg[48] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[49] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[50] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[51] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[52] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[53] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[54] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[55] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[56] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[57] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[58] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[59] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[60] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[61] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[62] to constant ZERO  due to constant data input.
+Info: Convert FF pair_hold_reg[63] to constant ZERO  due to constant data input.
+Info: Convert FF soc/h_len_reg[11] to constant ZERO  due to constant data input.
+Info: Convert FF soc/h_len_reg[12] to constant ZERO  due to constant data input.
+Info: Convert FF soc/h_len_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF soc/h_len_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF soc/h_len_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[10] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[11] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[12] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF soc/o_val_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rto_us_reg[0] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_busy_amt_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_busy_amt_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_busy_amt_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_mac_amt_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_mac_amt_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_mac_amt_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_mac_amt_reg[12] to constant ZERO  due to constant data input.
+Info: Convert FF fp/t_state_reg[2] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[12] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[11] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[10] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[9] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[8] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[7] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[6] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[5] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[4] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[3] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[2] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[1] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/a2_reg[0] to constant ZERO  due to constant data input.
+Info: Convert FF clock_generator/usr_rst_sync_reg to constant ZERO  due to constant data input.
+Info: Convert FF clock_generator/usr_rstm_sync_reg to constant ZERO  due to constant data input.
+Info: Convert FF fp/rx_bank/sw_mask_reg[11] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/sw_mask_reg[12] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/sw_mask_reg[13] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/sw_mask_reg[14] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/sw_mask_reg[15] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[8] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[9] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[10] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[11] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[12] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[13] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[14] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/sw_mask_reg[15] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/pend_reg[15] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/pend_reg[14] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/pend_reg[13] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/pend_reg[12] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rx_bank/pend_reg[11] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[15] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[14] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[13] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[12] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[11] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[10] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[9] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/tx_bank/pend_reg[8] to constant ZERO  due to it having AND feedback.
+Info: Convert FF soc/cpu/pc_reg[0] to constant ZERO  due to it having AND feedback.
+Info: Convert FF fp/rto_us_reg[1] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a0_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a0_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a0_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a2_reg[15] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a2_reg[14] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a2_reg[13] to constant ZERO  due to constant data input.
+Info: Convert FF fp/tx_bank/a2_reg[12] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rto_us_reg[2] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rto_us_reg[3] to constant ZERO  due to constant data input.
+Info: Convert FF fp/rto_us_reg[4] to constant ZERO  due to constant data input.
+Info:   Optimized 4 chains with 46 elements.
+Info: Start register CE and data co-optimization.
+Info: Done register CE and data co-optimization.
+Info: Start logic decomposition.
+Info: Done logic decomposition.
+Info: Degraded fragmented CE control logic for 60 DFFs.
+Info: Degraded fragmented SET/RESET control logic for 19 DFFs.
+Info: Degraded fragmented control logic for 61 DFFs, totally
+Info: Done logic optimization.
+####
+Info: RTL synthesis total runtime : 22 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=sdc.read timing_release.sdc
+Info: Reading SDC file timing_release.sdc ....
+Info: End of reading SDC.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.tdomap
+
+#=============oOOOo================oOOOo=============
+# Timing Driven Optimization And Mapping
+#====================================================
+Info: Start timing driven optimization.
+Info:   Slack before TDO: 3641.000000.
+Info:   Slack after  TDO: 3641.000000.
+Info: Done timing driven optimization.
+Info: Inserted 23 IO cells.
+Info: Start technology mapping.
+Info:   Preprocess netlist....
+Info:   Compute Cones....
+Info:   Covering....
+Info:   Generate LUT netlist....
+Info:   Post process netlist....
+WARN(BIND301): Ignored initial value 1 of instance sr_tx/sync_reg_reg[0] (not supported in this device).
+WARN(BIND301): Ignored initial value 1 of instance sr_tx/sync_reg_reg[1] (not supported in this device).
+WARN(BIND301): Ignored initial value 1 of instance sr_tx/sync_reg_reg[2] (not supported in this device).
+WARN(BIND301): Ignored initial value 1 of instance sr_tx/sync_reg_reg[3] (not supported in this device).
+WARN(BIND301): Ignored initial value 1 of instance sr_rx/sync_reg_reg[0] (not supported in this device).
+Info: ... Message BIND301 is set to appear no more than 5 times, skipping successive same message.
+Info: Done technology Mapping.
+Info: Start legalization.
+Info: Done Legalization.
+WARN(NCHK402-4): The following port(s) is driven by constant 0....
+ phy1_tx_clk
+ phy1_txd[3:0]
+ phy1_tx_ctl
+####
+Info: Timing driven optimization and mapping total runtime : 11 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=nl.report -file synth_report.txt
+Info: Netlist report has been written to file E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\build\out\20261215_181905_cpu_hostname_final_1215\synth_report.txt.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=upc.read pins_release.upc
+Info: Reading UPC file pins_release.upc ....
+Info: End of reading UPC.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.pack 
+Info: nl.sweep starts ....
+Info: Totally 0 instances are removed by nl.sweep.
+Info: nl.sweep ends.
+WARN(NCHK315): Instance sr_tx/sync_reg_reg[0] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_tx/sync_reg_reg[1] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_tx/sync_reg_reg[2] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_tx/sync_reg_reg[3] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_rx/sync_reg_reg[0] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_rx/sync_reg_reg[1] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_rx/sync_reg_reg[2] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+WARN(NCHK315): Instance sr_rx/sync_reg_reg[3] has asynchronous control pin driven by combinational logic and may be affected by glitch.
+Info: add switch -iob_dff 0 for packing
+
+#=============oOOOo================oOOOo=============
+# Packing
+#====================================================
+Info: Start packing.
+Info: Push spi/out_sr_reg[7] to OREG.
+Info: Push spi/sck_s_reg[0] to IREG.
+Info: Push spi/mosi_s_reg[0] to IREG.
+Info: Push cs_s_reg[0] to IREG.
+Info: Push spi/cs_s_reg[0] to IREG.
+WARN(PK0122): Port spi_miso has Oreg/Oddr in IOLOGIC, but no paired Treg.
+WARN(PK0120): Reg spi/cs_s_reg[0] is driven by Port spi_cs_n | PADDI, but not packed into IOLOGIC, CLK is different with IOLOGIC input CLK.
+Info:   Built physical netlist for   23 PIOs .
+Info:   Built physical netlist for   15 IOLOGICs .
+Info:   Built physical netlist for   47 EBRs .
+Info:   Built physical netlist for    3 DCCs .
+Info:   Built physical netlist for    1 PLLs .
+Info:   Built physical netlist for 2082 SLICEs .
+Info: Area ratio limited : 98%.
+Info: Logic Element (LE) Utilization : 10490/12032 87%.
+Info: SLICE               5375.
+Info:     LOGIC           4088.
+Info:     CCU2            1029.
+Info:     RAMD             258.
+Info: PIO                   23.
+Info: IOLOGIC               15.
+Info:     REG                4.
+Info:     DDR               11.
+Info: EBR                   47.
+Info:     DP8KC             18.
+Info:     SP8KC             29.
+Info: DCC                    3.
+Info: PLL                    1.
+Info: Done Packing.
+
+Info: Start building physical netlist....
+Info:   Built physical netlist for 3293 SLICEs .
+Info: Done building physical netlist.
+####
+Info: Packing total runtime : 8 seconds.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.place -effort high
+
+#=============oOOOo================oOOOo=============
+# Placement
+#====================================================
+Info: Start placement.
+Info: Placement mode: timing.
+Info: timing effort: high.
+Info: Best achievable WNS = 1000
+Info: Port spi_miso is fixed at N5.
+Info: Port clk_125mhz is fixed at E1.
+Info: Port phy0_rx_clk is fixed at M1.
+Info: Port phy0_rxd[3] is fixed at D1.
+Info: Port phy0_rxd[2] is fixed at D2.
+Info: Port phy0_rxd[1] is fixed at C1.
+Info: Port phy0_rxd[0] is fixed at C2.
+Info: Port phy0_rx_ctl is fixed at B1.
+Info: Port spi_sck is fixed at M6.
+Info: Port spi_mosi is fixed at L6.
+Info: Port spi_cs_n is fixed at P8.
+Info: Port phy0_tx_clk is fixed at F2.
+Info: Port phy0_txd[3] is fixed at J1.
+Info: Port phy0_txd[2] is fixed at J2.
+Info: Port phy0_txd[1] is fixed at G1.
+Info: Port phy0_txd[0] is fixed at G2.
+Info: Port phy0_tx_ctl is fixed at F1.
+Info: Port phy1_tx_clk is fixed at N1.
+Info: Port phy1_txd[3] is fixed at T2.
+Info: Port phy1_txd[2] is fixed at R1.
+Info: Port phy1_txd[1] is fixed at P2.
+Info: Port phy1_txd[0] is fixed at P1.
+Info: Port phy1_tx_ctl is fixed at N2.
+----
+Info: Placement stage 1/5 (signature=478,80,1).
+----
+Info: progress   1%, WL = 377932, WNS = -19673.
+Info: progress   3%, WL = 376386, WNS = -21770.
+Info: progress   4%, WL = 371334, WNS = -16661.
+Info: progress   5%, WL = 367674, WNS = -21711.
+Info: progress   8%, WL = 347595, WNS = -23561.
+Info: progress  10%, WL = 337502, WNS = -14276.
+Info: progress  13%, WL = 324519, WNS = -16250.
+Info: progress  15%, WL = 312307, WNS = -16074.
+Info: progress  16%, WL = 303858, WNS = -11732.
+Info: progress  18%, WL = 299965, WNS = -10094.
+Info: progress  19%, WL = 291072, WNS =  -8711.
+Info: progress  20%, WL = 284769, WNS =  -8661.
+Info: progress  21%, WL = 272679, WNS =  -7187.
+Info: progress  23%, WL = 269414, WNS =  -7688.
+Info: progress  25%, WL = 256007, WNS =  -6051.
+Info: progress  28%, WL = 243990, WNS =  -4702.
+Info: progress  29%, WL = 240236, WNS =  -3833.
+Info: progress  30%, WL = 235114, WNS =  -4431.
+Info: progress  31%, WL = 226064, WNS =  -3561.
+Info: progress  33%, WL = 220768, WNS =  -2762.
+Info: progress  35%, WL = 209642, WNS =  -2388.
+Info: progress  36%, WL = 207468, WNS =  -2312.
+Info: progress  38%, WL = 202030, WNS =  -1782.
+Info: progress  40%, WL = 197663, WNS =  -1900.
+Info: progress  41%, WL = 196755, WNS =  -1730.
+Info: progress  43%, WL = 189896, WNS =   -942.
+Info: progress  45%, WL = 180177, WNS =  -1001.
+Info: progress  46%, WL = 179616, WNS =  -1007.
+Info: progress  48%, WL = 178904, WNS =  -1211.
+Info: progress  49%, WL = 172505, WNS =   -791.
+Info: progress  50%, WL = 170681, WNS =  -1243.
+Info: progress  53%, WL = 162963, WNS =  -1180.
+Info: progress  55%, WL = 159150, WNS =  -1080.
+Info: progress  57%, WL = 159145, WNS =  -1573.
+Info: progress  59%, WL = 159983, WNS =   -445.
+Info: progress  60%, WL = 158785, WNS =   -600.
+Info: progress  63%, WL = 155745, WNS =   -812.
+Info: progress  64%, WL = 154773, WNS =   -251.
+Info: progress  65%, WL = 153454, WNS =    -37.
+Info: progress  68%, WL = 154227, WNS =    -31.
+Info: progress  70%, WL = 150579, WNS =    -71.
+Info: progress  71%, WL = 150938, WNS =    123.
+Info: progress  73%, WL = 151688, WNS =    219.
+Info: progress  75%, WL = 109183, WNS =   -701.
+Info: progress  78%, WL = 101431, WNS =   -594.
+Info: progress  80%, WL = 100493, WNS =  -1211.
+Info: progress  83%, WL = 103754, WNS =   -351.
+Info: progress  85%, WL = 104420, WNS =   -710.
+Info: progress  88%, WL = 108955, WNS =   -299.
+Info: progress  90%, WL = 117006, WNS =  -1172.
+Info: progress  93%, WL = 115622, WNS =    -44.
+Info: progress  95%, WL = 118618, WNS =    213.
+Info: progress  98%, WL =  94990, WNS =   -111.
+Info: progress  99%, WL =  91213, WNS =    120.
+Info: progress 100%, WL =  91213, WNS =    120.
+----
+Info: Placement stage 2/5 (signature=0,20,1).
+----
+Info: progress   0%, WL =  91949, WNS =    199.
+Info: progress   5%, WL =  91630, WNS =   -252.
+Info: progress  10%, WL =  94358, WNS =    670.
+Info: progress  15%, WL =  89051, WNS =     69.
+Info: progress  20%, WL =  87715, WNS =    666.
+Info: progress  25%, WL =  86760, WNS =    506.
+Info: progress  35%, WL =  85711, WNS =    199.
+Info: progress  40%, WL =  85670, WNS =    702.
+Info: progress  45%, WL =  85118, WNS =    650.
+Info: progress  55%, WL =  84559, WNS =    740.
+Info: progress  60%, WL =  84309, WNS =    802.
+Info: progress  65%, WL =  84252, WNS =    728.
+Info: progress  75%, WL =  84001, WNS =    803.
+Info: progress  85%, WL =  83865, WNS =    769.
+Info: progress  95%, WL =  83688, WNS =    700.
+Info: progress 100%, WL =  84001, WNS =    803.
+----
+Info: Placement stage 3/5 (signature=0,20,1).
+----
+Info: progress   5%, WL =  84054, WNS =    850.
+Info: progress  15%, WL =  83847, WNS =     79.
+Info: progress  25%, WL =  83740, WNS =    210.
+Info: progress  35%, WL =  83635, WNS =    290.
+Info: progress  45%, WL =  83457, WNS =    653.
+Info: progress  55%, WL =  83354, WNS =    532.
+Info: progress  65%, WL =  83245, WNS =    729.
+Info: progress  75%, WL =  83145, WNS =    439.
+Info: progress  85%, WL =  83201, WNS =    589.
+Info: progress  95%, WL =  83013, WNS =    210.
+Info: progress 100%, WL =  84054, WNS =    850.
+----
+Info: Placement stage 4/5 (signature=0,20,1).
+----
+Info: progress   5%, WL =  83863, WNS =    689.
+Info: progress  15%, WL =  83629, WNS =    626.
+Info: progress  25%, WL =  83570, WNS =    300.
+Info: progress  35%, WL =  83313, WNS =    510.
+Info: progress  45%, WL =  83792, WNS =    510.
+Info: progress  55%, WL =  84822, WNS =    329.
+Info: progress  65%, WL =  83594, WNS =    129.
+Info: progress  75%, WL =  84035, WNS =    510.
+Info: progress  85%, WL =  83452, WNS =    560.
+Info: progress  90%, WL =  83378, WNS =    802.
+Info: progress  95%, WL =  83211, WNS =    240.
+Info: progress 100%, WL =  83378, WNS =    802.
+----
+Info: Placement stage 5/5 (signature=0,20,1).
+----
+Info: progress   5%, WL =  83122, WNS =    290.
+Info: progress  15%, WL =  83282, WNS =    169.
+Info: progress  25%, WL =  83391, WNS =    -91.
+Info: progress  35%, WL =  84431, WNS =    -91.
+Info: progress  45%, WL =  83909, WNS =   -241.
+Info: progress  55%, WL =  83683, WNS =   -361.
+Info: progress  65%, WL =  83439, WNS =    679.
+Info: progress  75%, WL =  83141, WNS =    778.
+Info: progress  80%, WL =  83050, WNS =    778.
+Info: progress  85%, WL =  82955, WNS =    579.
+Info: progress  95%, WL =  82872, WNS =    199.
+Info: progress 100%, WL =  83050, WNS =    778.
+----
+Info: PLACEMENT final WNS = 778.
+----
+Info: Done placement.
+
+Info: Start legalization.
+Info: Done Legalization.
+####
+Info: Placement total runtime : 210 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.route -effort extra
+
+#=============oOOOo================oOOOo=============
+# Routing
+#====================================================
+Info: Start building routing graph.
+Info: Loading device and checking netlist ....
+Info: Finish building routing graph.
+
+Info: Auto assign net gtx_clk to Primary clock idx 7.
+Info: Auto assign net core_clk to Primary clock idx 6.
+Info: Auto assign net rx_clk to Primary clock idx 5.
+Info: Auto assign net clk_125mhz_c to Primary clock idx 4.
+Info: Auto assign net rst_core to Secondary clock idx 7.
+Info: Auto assign net rst_rx to Secondary clock idx 6.
+Info: Auto assign net rst_tx to Secondary clock idx 5.
+Info: Auto assign net mac/axis_gmii_rx_inst/n_2696 to Secondary clock idx 4.
+Info: Auto assign net pll_locked to Secondary clock idx 3.
+Info: Auto assign net rst_comb to Secondary clock idx 2.
+Info: Auto assign net spi_cs_n_c to Secondary clock idx 1.
+Info: Pre-route design to collect info.
+Info: Pre-routing 1 th net of 8095.
+Info: Pre-routing 1001 th net of 8095.
+Info: Pre-routing 2001 th net of 8095.
+Info: Pre-routing 3001 th net of 8095.
+Info: Pre-routing 4001 th net of 8095.
+Info: Pre-routing 5001 th net of 8095.
+Info: Pre-routing 6001 th net of 8095.
+Info: Pre-routing 7001 th net of 8095.
+Info: Pre-routing 8001 th net of 8095.
+Info: Estimate upbound of worst-slack is 99.000.
+Info: Routing round [1] ----------------.
+Info: Routing 1 th sink of 44496 (0 unrouted).
+Info: Routing 1001 th sink of 44496 (8 unrouted).
+Info: Routing 2001 th sink of 44496 (25 unrouted).
+Info: Routing 3001 th sink of 44496 (34 unrouted).
+Info: Routing 4001 th sink of 44496 (49 unrouted).
+Info: Routing 5001 th sink of 44496 (55 unrouted).
+Info: Routing 6001 th sink of 44496 (62 unrouted).
+Info: Routing 7001 th sink of 44496 (64 unrouted).
+Info: Routing 8001 th sink of 44496 (66 unrouted).
+Info: Routing 9001 th sink of 44496 (70 unrouted).
+Info: Routing 10001 th sink of 44496 (71 unrouted).
+Info: Routing 11001 th sink of 44496 (71 unrouted).
+Info: Routing 12001 th sink of 44496 (71 unrouted).
+Info: Routing 13001 th sink of 44496 (71 unrouted).
+Info: Routing 14001 th sink of 44496 (71 unrouted).
+Info: Routing 15001 th sink of 44496 (71 unrouted).
+Info: Routing 16001 th sink of 44496 (71 unrouted).
+Info: Routing 17001 th sink of 44496 (71 unrouted).
+Info: Routing 18001 th sink of 44496 (71 unrouted).
+Info: Routing 19001 th sink of 44496 (71 unrouted).
+Info: Routing 20001 th sink of 44496 (71 unrouted).
+Info: Routing 21001 th sink of 44496 (71 unrouted).
+Info: Routing 22001 th sink of 44496 (71 unrouted).
+Info: Routing 23001 th sink of 44496 (71 unrouted).
+Info: Routing 24001 th sink of 44496 (71 unrouted).
+Info: Routing 25001 th sink of 44496 (71 unrouted).
+Info: Routing 26001 th sink of 44496 (71 unrouted).
+Info: Routing 27001 th sink of 44496 (71 unrouted).
+Info: Routing 28001 th sink of 44496 (71 unrouted).
+Info: Routing 29001 th sink of 44496 (71 unrouted).
+Info: Routing 30001 th sink of 44496 (72 unrouted).
+Info: Routing 31001 th sink of 44496 (72 unrouted).
+Info: Routing 32001 th sink of 44496 (72 unrouted).
+Info: Routing 33001 th sink of 44496 (72 unrouted).
+Info: Routing 34001 th sink of 44496 (72 unrouted).
+Info: Routing 35001 th sink of 44496 (72 unrouted).
+Info: Routing 36001 th sink of 44496 (73 unrouted).
+Info: Routing 37001 th sink of 44496 (73 unrouted).
+Info: Routing 38001 th sink of 44496 (73 unrouted).
+Info: Routing 39001 th sink of 44496 (73 unrouted).
+Info: Routing 40001 th sink of 44496 (78 unrouted).
+Info: Routing 41001 th sink of 44496 (80 unrouted).
+Info: Routing 42001 th sink of 44496 (187 unrouted).
+Info: Routing 43001 th sink of 44496 (354 unrouted).
+Info: Routing 44001 th sink of 44496 (456 unrouted).
+Info: Unrouted sinks : 484.
+Info: Unrouted + conflict sinks : 1161.
+Info: Routing round [2] ----------------.
+Info: Routing 1 th sink of 1161 (0 unrouted).
+Info: Routing 1001 th sink of 1161 (67 unrouted).
+Info: Unrouted sinks : 88.
+Info: Unrouted + conflict sinks : 201.
+Info: Routing round [3] ----------------.
+Info: Routing 1 th sink of 201 (0 unrouted).
+Info: Unrouted sinks : 44.
+Info: Unrouted + conflict sinks : 121.
+Info: Routing round [4] ----------------.
+Info: Routing 1 th sink of 121 (0 unrouted).
+Info: Unrouted sinks : 39.
+Info: Unrouted + conflict sinks : 95.
+Info: Routing round [5] ----------------.
+Info: Routing 1 th sink of 95 (0 unrouted).
+Info: Unrouted sinks : 22.
+Info: Unrouted + conflict sinks : 72.
+Info: Routing round [6] ----------------.
+Info: Routing 1 th sink of 72 (0 unrouted).
+Info: Unrouted sinks : 23.
+Info: Unrouted + conflict sinks : 58.
+Info: Routing round [7] ----------------.
+Info: Routing 1 th sink of 58 (0 unrouted).
+Info: Unrouted sinks : 15.
+Info: Unrouted + conflict sinks : 35.
+Info: Routing round [8] ----------------.
+Info: Routing 1 th sink of 35 (0 unrouted).
+Info: Unrouted sinks : 9.
+Info: Unrouted + conflict sinks : 32.
+Info: Routing round [9] ----------------.
+Info: Routing 1 th sink of 32 (0 unrouted).
+Info: Unrouted sinks : 4.
+Info: Unrouted + conflict sinks : 8.
+Info: Routing round [10] ----------------.
+Info: Routing 1 th sink of 8 (0 unrouted).
+Info: Unrouted sinks : 2.
+Info: Unrouted + conflict sinks : 4.
+Info: Routing round [11] ----------------.
+Info: Routing 1 th sink of 4 (0 unrouted).
+Info: Unrouted sinks : 2.
+Info: Unrouted + conflict sinks : 4.
+Info: Routing round [12] ----------------.
+Info: Routing 1 th sink of 4 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [13] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [14] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [15] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [16] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [17] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [18] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [19] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 1.
+Info: Unrouted + conflict sinks : 2.
+Info: Routing round [20] ----------------.
+Info: Routing 1 th sink of 2 (0 unrouted).
+Info: Unrouted sinks : 0.
+Info: Routing succeed.
+Info: Updating physical netlist....
+Info:   Built physical netlist for 4531 SLICEs .
+Info: Updating physical netlist done.
+####
+Info: Routing total runtime : 65 seconds.
+####
+ 
+Info: Generating WNS report ...
+=============================================
+Clock Name   Req Period  Setup WNS   Hold WNS
+---------------------------------------------
+ref25             40000      38991        514
+sys125             8000        492         90
+sys62             16000        525        264
+rx0                8000        479         76
+=============================================
+[Overall Summary]
+Info(wns-ok): Setup WNS = 479, Met timing target.
+Info(wns-ok): Hold  WNS = 76, Met timing target.
+====
+Info: Done WNS report.
+Info:   (Check file "E:/Projects/Tests/ControlBoardRemake/MRV308/MRV308_Rebuild/build/out/20261215_181905_cpu_hostname_final_1215/mrv308_rebuild_top_slack.rpt" for further detail).
+====
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=nl.report -file route_report.txt
+Info: Netlist report has been written to file E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\build\out\20261215_181905_cpu_hostname_final_1215\route_report.txt.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=ta.report
+
+############################################################################
+# Timing Analysis Report Tue Dec 15 21:24:36 2026
+############################################################################
+#  Analysis type                                               : Setup
+#  Analyze/report paths between unconstrained IO and registers : No
+#  Analyze/report cross clock domain paths                     : Yes
+#  Analyze/report min pulse width checks                       : No
+#  Dynmic Loop Breaking during analysis                        : No
+#  Report timing nodes inside physical hierarchy               : No
+#  Report timing nodes on user hierarchical modules            : No
+#  Maximum number of paths to report                           : 1
+#  Maximum number of paths to report on one checkpoint         : 1
+#  Maximum number of paths to report from one path start point : Unlimited 
+############################################################################
+
+********************
+* Path 1
+********************
+Slack : 479 ps
+From  : SLICE_1085/Q0 [launch  clock : rx0, rising edge 1]
+To    : SLICE_16/DI0  [capture clock : rx0, rising edge 2]
+Type  : Setup 
+
+[Data Launch Path]
+==============================================================================================================================================================
+|           NODE           |        CELL        | DELAY |   AT   |     TYPE      |   LOC   |                            NET                            | FO# |
+==============================================================================================================================================================
+| CLOCK'rx0                |        N/A         |     0 | Tlat:0 |               |         | N/A                                                       |     |
+| phy0_rx_clk              | mrv308_rebuild_top |     0 |      0 | clock_latency |         | phy0_rx_clk                                               | 1   |
+| phy0_rx_clk/PAD#bidir_in |        PIO         |     0 |      0 |      net      | PL26B   | phy0_rx_clk                                               | 1   |
+| phy0_rx_clk/PADDI        |        PIO         |   903 |    903 |   PADI_DEL    |         | phy0_rx_clk_c                                             | 1   |
+| rx_clock0/CLKI           |        DCC         |   286 |   1189 |      net      | DCC5    | phy0_rx_clk_c                                             |     |
+| rx_clock0/CLKO           |        DCC         |     0 |   1189 |    DCC_DEL    |         | rx_clk                                                    | 914 |
+| SLICE_1085/CLK           |       SLICE        |  1624 |   2813 |      net      | R26C24C | rx_clk                                                    |     |
+| --                       |         --         |    -- |     -- |      --       | --      | --                                                        | --  |
+| SLICE_1085/Q0            |       SLICE        |   325 |   3138 |    REG_DEL    |         | fp/p_udpcsum[1]                                           | 3   |
+| SLICE_1085/B0            |       SLICE        |   610 |   3748 |      net      | R26C24C | fp/p_udpcsum[1]                                           |     |
+| SLICE_1085/F0            |       SLICE        |   271 |   4019 |   CTOF_DEL    |         | fp/frame_ok_iHQX384_decomp_andor_decomp_1_dec_out_nHQX235 | 1   |
+| SLICE_22/B0              |       SLICE        |  1084 |   5103 |      net      | R27C23C | fp/frame_ok_iHQX384_decomp_andor_decomp_1_dec_out_nHQX235 |     |
+| SLICE_22/F0              |       SLICE        |   271 |   5374 |   CTOF_DEL    |         | fp/frame_ok_iHQX384_decomp_andor_decomp_1                 | 1   |
+| SLICE_21/D1              |       SLICE        |  1335 |   6709 |      net      | R33C14D | fp/frame_ok_iHQX384_decomp_andor_decomp_1                 |     |
+| SLICE_21/F1              |       SLICE        |   271 |   6980 |   CTOF_DEL    |         | fp/frame_ok_iHQX384_decomp                                | 1   |
+| SLICE_21/C0              |       SLICE        |   239 |   7219 |      net      | R33C14D | fp/frame_ok_iHQX384_decomp                                |     |
+| SLICE_21/F0              |       SLICE        |   271 |   7490 |   CTOF_DEL    |         | fp/frame_ok_iHQX384_rkd_15                                | 1   |
+| SLICE_1129/C0            |       SLICE        |   503 |   7993 |      net      | R35C14D | fp/frame_ok_iHQX384_rkd_15                                |     |
+| SLICE_1129/F0            |       SLICE        |   271 |   8264 |   CTOF_DEL    |         | fp/frame_ok                                               | 1   |
+| SLICE_16/D0              |       SLICE        |  1534 |   9798 |      net      | R28C22D | fp/frame_ok                                               |     |
+| SLICE_16/F0              |       SLICE        |   271 |  10069 |   CTOF_DEL    |         | fp/e_bad_iHQX357_inverted_out                             | 1   |
+| SLICE_16/DI0             |       SLICE        |     0 |  10069 |      net      | R28C22D | fp/e_bad_iHQX357_inverted_out                             |     |
+==============================================================================================================================================================
+Clock Path Delay     = 2813       (Tclkp)
+Data Path Delay      = 7256       (Tdatp)
+    clock-to-q Delay = 325
+    total cell delay = 1626
+    total wire delay = 5305
+    logic Level      = 6
+
+[Data Capture Path]
+======================================================================================================================
+|           NODE           |        CELL        | DELAY |     AT     |     TYPE      |   LOC   |      NET      | FO# |
+======================================================================================================================
+| CLOCK'rx0                |        N/A         |     0 |       8000 |               |         | N/A           |     |
+| phy0_rx_clk              | mrv308_rebuild_top |     0 |       8000 | clock_latency |         | phy0_rx_clk   | 1   |
+| phy0_rx_clk/PAD#bidir_in |        PIO         |     0 |       8000 |      net      | PL26B   | phy0_rx_clk   | 1   |
+| phy0_rx_clk/PADDI        |        PIO         |   903 |       8903 |   PADI_DEL    |         | phy0_rx_clk_c | 1   |
+| rx_clock0/CLKI           |        DCC         |   286 |       9189 |      net      | DCC5    | phy0_rx_clk_c |     |
+| rx_clock0/CLKO           |        DCC         |     0 |       9189 |    DCC_DEL    |         | rx_clk        | 914 |
+| SLICE_16/CLK             |       SLICE        |  1475 | Tcat:10664 |      net      | R28C22D | rx_clk        |     |
+======================================================================================================================
+
+[Slack Calculation]
+================================================================================
+Slack = Tcat       + Tckpm      - Tlat       - Tclkp      - Tdatp      - Tsu(DIN_SET)
+      = 10664      + 0          - 0          - 2813       - 7256       - 116        
+      = 479
+================================================================================
+Tcat  -- Data capture clock arrival time 
+Tckpm -- Clock Pessimism 
+Tlat  -- Data launch clock initial arrival time 
+Tclkp -- Clock path delay 
+Tdatp -- Data Path delay 
+Tsu   -- Library setup time 
+
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.save routed.dump
+Info: Saving design to file E:\Projects\Tests\ControlBoardRemake\MRV308\MRV308_Rebuild\build\out\20261215_181905_cpu_hostname_final_1215\routed.dump.
+Info: Design saved successfully.
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=ta.report -no_sta -type setup -n 400 -m 1 -ms 2 -o> slack_setup_400.rpt
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=ta.report -no_sta -type setup -n 20 -m 1 -to {phy0_tx_clk phy0_tx_ctl phy0_txd[0] phy0_txd[1] phy0_txd[2] phy0_txd[3]} -o> tx_ports.rpt
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=ta.report -no_sta -type hold -n 100 -m 1 -o> slack_hold_100.rpt
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.bitgen mrv308_rebuild.bit
+
+#=============oOOOo================oOOOo=============
+# Bitstream Generation
+#====================================================
+Info: Loading Device Info ....
+Info: Loading Design ....
+Info: Generating bitstream file mrv308_rebuild.bit ....
+Info: Done.
+####
+Info: Bitstream generation total runtime : 6 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=design.bitgen mrv308_rebuild_bin.bit -bin -compress
+
+#=============oOOOo================oOOOo=============
+# Bitstream Generation
+#====================================================
+Info: Loading Device Info ....
+Info: Loading Design ....
+Info: BitGen options : -bin -compress .
+Info: Generating bitstream file mrv308_rebuild_bin.bit ....
+Info: Done.
+####
+Info: Bitstream generation total runtime : 7 seconds.
+####
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=xist_bit2svf mrv308_rebuild.bit mrv308_rebuild_vendor.svf
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_STEP_BEGIN=xist_bit2burstsvf mrv308_rebuild.bit mrv308_rebuild_burst.svf
+BUILD_STEP_RESULT=0 MESSAGE=
+BUILD_ALL_STEPS_COMPLETED

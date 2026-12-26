@@ -1,0 +1,3 @@
+{"utc": "2026-12-04T12:03:17.301716+00:00", "command": "?", "response": {"kind": "swd_probe", "version": "bridge-6.0", "storage": "RAM", "pins": [10, 11], "jtag_pins": {"tdo": 18, "tck": 19, "tms": 20, "tdi": 21}, "jtag_max_bits": 4096, "nrst_gpio": 6, "target_memory_write_supported": false}}
+{"utc": "2026-12-04T12:03:17.302712+00:00", "command": "J X", "response": {"kind": "jtag_released"}}
+{"utc": "2026-12-04T12:03:17.303662+00:00", "command": "x", "response": {"kind": "released", "gpio_oe": 0}}

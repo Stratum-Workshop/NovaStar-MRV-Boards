@@ -1,0 +1,49 @@
+{"utc": "2026-12-03T11:06:25.331269+00:00", "run": 0, "action": "regs", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:25.333262+00:00", "run": 0, "action": "regs", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:25.334267+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "e000ed00", "value": "410fc241"}}
+{"utc": "2026-12-03T11:06:25.336254+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "e000edf0", "value": "00030003"}}
+{"utc": "2026-12-03T11:06:25.337252+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "e000ed08", "value": "00000000"}}
+{"utc": "2026-12-03T11:06:25.339246+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "40021000", "value": "00009183"}}
+{"utc": "2026-12-03T11:06:25.340243+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "40021004", "value": "00000000"}}
+{"utc": "2026-12-03T11:06:25.341241+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "40021014", "value": "00060014"}}
+{"utc": "2026-12-03T11:06:25.342238+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "40021018", "value": "00000000"}}
+{"utc": "2026-12-03T11:06:25.343236+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "40021030", "value": "00000000"}}
+{"utc": "2026-12-03T11:06:25.345230+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "48000000", "value": "28000000"}}
+{"utc": "2026-12-03T11:06:25.346227+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_register", "address": "48000400", "value": "00004100"}}
+{"utc": "2026-12-03T11:06:25.347224+00:00", "run": 0, "action": "regs", "response": {"kind": "telemetry_regs_finished", "success": true}}
+{"utc": "2026-12-03T11:06:25.669601+00:00", "run": 0, "action": "mcu", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:25.670599+00:00", "run": 0, "action": "mcu", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:25.716198+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 2, "min": 1219, "max": 1221, "sum": 19522, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:25.752434+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 8, "min": 686, "max": 700, "sum": 11094, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:25.787169+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 9, "min": 2058, "max": 2061, "sum": 32952, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:25.822023+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 16, "min": 1757, "max": 1762, "sum": 28143, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:25.856465+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 17, "min": 1470, "max": 1477, "sum": 23573, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:25.866761+00:00", "run": 0, "action": "mcu", "response": {"kind": "mcu_adc_finished", "success": true, "configuration_restored": true, "mcu_still_halted": true, "rcu_cfg0_before": "00000000", "rcu_cfg2_before": "00000000", "elapsed_us": 195589, "flash_written": false}}
+{"utc": "2026-12-03T11:06:26.878879+00:00", "run": 1, "action": "mcu", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:26.879876+00:00", "run": 1, "action": "mcu", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:26.926155+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 2, "min": 1220, "max": 1221, "sum": 19521, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:26.961717+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 8, "min": 676, "max": 713, "sum": 11069, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:26.996054+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 9, "min": 2056, "max": 2058, "sum": 32920, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:27.031160+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 16, "min": 1756, "max": 1761, "sum": 28140, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:27.066315+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 17, "min": 1472, "max": 1479, "sum": 23600, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:27.077422+00:00", "run": 1, "action": "mcu", "response": {"kind": "mcu_adc_finished", "success": true, "configuration_restored": true, "mcu_still_halted": true, "rcu_cfg0_before": "00000000", "rcu_cfg2_before": "00000000", "elapsed_us": 195603, "flash_written": false}}
+{"utc": "2026-12-03T11:06:28.083498+00:00", "run": 2, "action": "mcu", "response": {"kind": "attach", "setup_writes_ok": true, "ctrlstat": "f0000040", "ack": 1, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:28.084495+00:00", "run": 2, "action": "mcu", "response": {"kind": "apidr", "ack": 1, "data": "24770011", "parity_bit": 0, "parity_ok": 1}}
+{"utc": "2026-12-03T11:06:28.130542+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 2, "min": 1223, "max": 1225, "sum": 19576, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:28.165928+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 8, "min": 646, "max": 737, "sum": 11044, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:28.200716+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 9, "min": 2058, "max": 2060, "sum": 32949, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:28.236649+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 16, "min": 1759, "max": 1765, "sum": 28187, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:28.271293+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_sample", "channel": 17, "min": 1477, "max": 1481, "sum": 23671, "count": 16, "adc_resolution_bits": 12, "sample_cycles": 239.5}}
+{"utc": "2026-12-03T11:06:28.280761+00:00", "run": 2, "action": "mcu", "response": {"kind": "mcu_adc_finished", "success": true, "configuration_restored": true, "mcu_still_halted": true, "rcu_cfg0_before": "00000000", "rcu_cfg2_before": "00000000", "elapsed_us": 195600, "flash_written": false}}
+{"utc": "2026-12-03T11:06:28.393818+00:00", "run": 0, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 2, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:28.394813+00:00", "run": 0, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 3, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:28.396928+00:00", "run": 0, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 4, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:28.397897+00:00", "run": 0, "action": "pico", "response": {"kind": "pico_adc_finished", "core_clock_hz": 125000000, "nrst": 1, "mcu_halted_mode": true}}
+{"utc": "2026-12-03T11:06:29.411889+00:00", "run": 1, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 2, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:29.412853+00:00", "run": 1, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 3, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:29.414848+00:00", "run": 1, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 4, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:29.415845+00:00", "run": 1, "action": "pico", "response": {"kind": "pico_adc_finished", "core_clock_hz": 125000000, "nrst": 1, "mcu_halted_mode": true}}
+{"utc": "2026-12-03T11:06:30.433338+00:00", "run": 2, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 2, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:30.435332+00:00", "run": 2, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 3, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:30.437327+00:00", "run": 2, "action": "pico", "response": {"kind": "pico_adc_sample", "channel": 4, "min": 4095, "max": 4095, "sum": 524160, "count": 128, "adc_reference_assumed_V": 3.3}}
+{"utc": "2026-12-03T11:06:30.438325+00:00", "run": 2, "action": "pico", "response": {"kind": "pico_adc_finished", "core_clock_hz": 125000000, "nrst": 1, "mcu_halted_mode": true}}

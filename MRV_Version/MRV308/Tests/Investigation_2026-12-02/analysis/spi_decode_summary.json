@@ -1,0 +1,86 @@
+{
+  "sampling_hz": 125000000,
+  "packet_group_gap_samples_threshold": 40,
+  "estimated_sck_hz": 24024744.3504608,
+  "sck_period_samples_histogram": {
+    "5": 24268,
+    "6": 6180
+  },
+  "packet_edge_counts": {
+    "80": 821,
+    "75": 1,
+    "32": 1,
+    "48": 1
+  },
+  "complete_40bit_frames": 821,
+  "mosi_frequencies": {
+    "53000000ff": 639,
+    "53000100ff": 90,
+    "53000200ff": 92
+  },
+  "miso_frequencies": {
+    "0102000000": 255,
+    "0106000000": 62,
+    "0102000001": 39,
+    "0200000000": 73,
+    "0302000002": 19,
+    "0000003000": 15,
+    "0002000000": 21,
+    "0302000000": 87,
+    "0002000001": 6,
+    "0000000000": 17,
+    "0102000002": 40,
+    "0000001000": 67,
+    "0106000001": 20,
+    "0002000002": 7,
+    "0100000000": 35,
+    "0100000001": 1,
+    "0102000003": 6,
+    "0106000006": 3,
+    "0106000002": 12,
+    "0600000000": 12,
+    "0102000006": 3,
+    "0302000001": 8,
+    "0100000006": 3,
+    "0100000003": 7,
+    "0100000002": 3
+  },
+  "miso_delay1_frequencies": {
+    "0204000000": 455,
+    "0204000002": 90,
+    "0400000000": 92,
+    "0204000004": 92,
+    "0000002000": 92
+  },
+  "mosi_delay1_equal_fraction": 1.0,
+  "miso_delay1_equal_fraction": 0.0,
+  "all_complete_frames_flash_cs_inactive": true,
+  "capture_duration_validation": [
+    {
+      "file": "capture_00_125000000Hz.json",
+      "expected_us": 1048.576,
+      "measured_us": 1049
+    },
+    {
+      "file": "capture_01_125000000Hz.json",
+      "expected_us": 1048.576,
+      "measured_us": 1049
+    },
+    {
+      "file": "capture_02_125000000Hz.json",
+      "expected_us": 1048.576,
+      "measured_us": 1049
+    },
+    {
+      "file": "capture_03_125000000Hz.json",
+      "expected_us": 1048.576,
+      "measured_us": 1049
+    },
+    {
+      "file": "capture_04_125000000Hz.json",
+      "expected_us": 1048.576,
+      "measured_us": 1049
+    }
+  ],
+  "interpretation": "CPOL=1, rising-edge capture (mode 3 candidate). SCK/MOSI/MISO from measured MCU PA5/PA7/PA6 nets. NSS PA4 not captured; frame grouping is inferred from clock gaps. No protocol meaning is assigned to command 0x53 without further evidence."
+}

@@ -1,0 +1,82 @@
+﻿From,To,Status,Net,Note,Series_element_not_direct_net
+U6.26,U1.B1,confirmed,,,False
+U6.25,U1.C2,confirmed,,,False
+U6.22,U1.D1,confirmed,,,False
+U6.24,U1.C1,confirmed,,,False
+U6.23,U1.D2,confirmed,,,False
+U6.35,U1.E1,confirmed,,,False
+U6.27,U1.M1,confirmed,,,False
+U6.20,U1.F2,confirmed,,,False
+U6.19,U1.F1,confirmed,,,False
+U6.18,U1.G2,confirmed,,,False
+U6.17,U1.G1,confirmed,,,False
+U6.16,U1.J2,confirmed,,,False
+U6.15,U1.J1,confirmed,,,False
+U7.26,U1.K2,confirmed,,,False
+U7.25,U1.K1,confirmed,,,False
+U7.24,U1.L2,confirmed,,,False
+U7.23,U1.L1,confirmed,,,False
+U7.22,U1.L3,confirmed,,,False
+U7.27,U1.M2,confirmed,,,False
+U7.20,U1.N1,confirmed,,,False
+U7.19,U1.N2,confirmed,,,False
+U7.18,U1.P1,confirmed,,,False
+U7.17,U1.P2,confirmed,,,False
+U7.16,U1.R1,confirmed,,,False
+U7.15,U1.T2,confirmed,,,False
+U5.2,U1.H2,confirmed,,,False
+U6.14,U7.14,confirmed,,,False
+U6.12,U7.12,confirmed,,,False
+U5.26,U7.12,confirmed,,,False
+U5.25,U7.13,confirmed,,,False
+U5.28,U7.14,confirmed,,,False
+U6.13,U7.13,confirmed,,,False
+U6.13,U1.H1,confirmed,,,False
+J6.1,U5.1,confirmed,,,False
+J6.4,U5.4,confirmed,,,False
+J6.5,U5.23,confirmed,,,False
+U5.24,U26.3,confirmed,,,False
+J6.8,U5.20,confirmed,,,False
+J6.6,U5.19,confirmed,,,False
+J11.2,U5.18,confirmed,,,False
+U5.3,U1.H5,confirmed,,R96(2.1k(?)) - VCC,True
+J6.10,U5.8,confirmed,,"10 - R55(2.1k(?)) - PA2
+PA2 - C6 - GND
+PA2 - R56(560(?)) - GND",True
+U5.10,U1.P8,confirmed,,,False
+J6.9,U5.11,confirmed,,,False
+U5.11,U1.M6,confirmed,,R27(2.1) - VCC,True
+J6.7,U5.13,confirmed,,,False
+U5.13,U1.L6,confirmed,,,False
+J12.2,U5.14,confirmed,,,False
+J6.3,U5.12,confirmed,,,False
+U5.12,U1.N5,confirmed,,,False
+U5.20,U1.L4,confirmed,,,False
+U5.19,U1.N3,confirmed,,,False
+U5.11,U26.6,confirmed,,R27(2.1) - VCC,True
+U5.13,U26.5,confirmed,,,False
+U5.23,U26.1,confirmed,,,False
+U5.12,U26.2,confirmed,,,False
+U7.38,U7.30,confirmed,,,False
+U15.12,U1.D3,confirmed,,,False
+U15.13,U1.A3,confirmed,,,False
+U15.14,U1.B3,confirmed,,,False
+U15.15,U1.A4,confirmed,,,False
+U15.16,U25.13,confirmed,,,False
+U15.17,U25.12,confirmed,,,False
+U25.11,U15.18,confirmed,,,False
+U1.B4,U25.14,confirmed,,,False
+U1.A5,U25.15,confirmed,,,False
+U1.B5,U25.16,confirmed,,,False
+U1.A6,U25.17,confirmed,,,False
+U1.B6,U25.18,confirmed,,,False
+J9.2,U1.A2,confirmed,,через R24(100),True
+J9.5,U1.A2,confirmed,,через R20(33),True
+D1.K,U1.A2,confirmed,,через R19(360) - R23,True
+S1.3,U1.A2,confirmed,,на подтяжку R33  и на R24,False
+J6.10,U35.1,confirmed,,,False
+U35.3,U35.1,confirmed,,,False
+U36.1,U37.1,confirmed,,,False
+U36.1,U36.4,confirmed,,,False
+U37.1,U37.4,confirmed,,,False
+J6.10,U37.1,confirmed,,,False

@@ -1,0 +1,80 @@
+{
+  "requirements_identifiers": [
+    "ARC-01",
+    "ARC-02",
+    "ARC-03",
+    "ARC-04",
+    "ARC-05",
+    "OPT-01",
+    "OPT-02",
+    "OPT-03",
+    "OPT-04",
+    "OPT-05",
+    "OPT-06",
+    "NET-01",
+    "NET-02",
+    "NET-03",
+    "NET-04",
+    "NET-05",
+    "NET-06",
+    "WEB-01",
+    "WEB-02",
+    "WEB-03",
+    "WEB-04",
+    "WEB-05",
+    "WEB-06",
+    "TIME-01",
+    "TIME-02",
+    "TIME-03",
+    "TIME-04",
+    "MON-01",
+    "MON-02",
+    "MON-03",
+    "MON-04",
+    "MON-05",
+    "MON-06",
+    "MON-07",
+    "MON-08",
+    "MON-09",
+    "MON-10",
+    "TEST-01",
+    "TEST-02",
+    "TEST-03",
+    "TEST-04",
+    "TEST-05",
+    "TEST-06",
+    "TEST-07",
+    "TEST-08",
+    "LOG-01",
+    "LOG-02",
+    "LOG-03",
+    "DEL-01",
+    "DEL-02",
+    "DEL-03",
+    "DEL-04",
+    "DEL-05",
+    "DEL-06"
+  ],
+  "identifier_count": 54,
+  "languages_match": true,
+  "markdown_fences_and_local_links_valid": true,
+  "hardware_restored": true,
+  "files": {
+    "Requirements.md": {
+      "bytes": 20970,
+      "sha256": "dff803acc4ddd7ef98a264953844b116c582773d02499d48d8a56b6328e16589"
+    },
+    "\u0422\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f.md": {
+      "bytes": 36471,
+      "sha256": "2319c8851c353db233d47578dc24eefbd5018035e7e1fed13cdf975920708ae2"
+    },
+    "Preliminary_Telemetry_Report.md": {
+      "bytes": 11570,
+      "sha256": "39356b27b4737f1ba1468a9e7397f94ea0b19070d0648c838e5e558bdf5f3916"
+    },
+    "\u041e\u0442\u0447\u0451\u0442_\u043e_\u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0439_\u0442\u0435\u043b\u0435\u043c\u0435\u0442\u0440\u0438\u0438.md": {
+      "bytes": 18150,
+      "sha256": "72026bb5835c48916de49f98c1469c0fbae304d85583be36eefcebeba37cdb3c"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "utc": "2026-12-03T11:17:10.223698+00:00",
+  "target": "192.168.1.60",
+  "port": 8080,
+  "source_ip": "192.168.1.32",
+  "interface_index": null,
+  "whitelist_confirmed": true,
+  "tests": [
+    {
+      "bytes": 1,
+      "index": 0,
+      "attempt": 1,
+      "rtt_ms": 0.188,
+      "exact_echo": true
+    },
+    {
+      "bytes": 1,
+      "index": 1,
+      "attempt": 1,
+      "rtt_ms": 0.107,
+      "exact_echo": true
+    },
+    {
+      "bytes": 1,
+      "index": 2,
+      "attempt": 1,
+      "rtt_ms": 0.103,
+      "exact_echo": true
+    },
+    {
+      "bytes": 16,
+      "index": 0,
+      "attempt": 1,
+      "rtt_ms": 0.152,
+      "exact_echo": true
+    },
+    {
+      "bytes": 16,
+      "index": 1,
+      "attempt": 1,
+      "rtt_ms": 0.153,
+      "exact_echo": true
+    },
+    {
+      "bytes": 16,
+      "index": 2,
+      "attempt": 1,
+      "rtt_ms": 0.152,
+      "exact_echo": true
+    },
+    {
+      "bytes": 64,
+      "index": 0,
+      "attempt": 1,
+      "rtt_ms": 0.153,
+      "exact_echo": true
+    },
+    {
+      "bytes": 64,
+      "index": 1,
+      "attempt": 1,
+      "rtt_ms": 0.152,
+      "exact_echo": true
+    },
+    {
+      "bytes": 64,
+      "index": 2,
+      "attempt": 1,
+      "rtt_ms": 0.153,
+      "exact_echo": true
+    },
+    {
+      "bytes": 256,
+      "index": 0,
+      "attempt": 1,
+      "rtt_ms": 0.153,
+      "exact_echo": true
+    },
+    {
+      "bytes": 256,
+      "index": 1,
+      "attempt": 1,
+      "rtt_ms": 0.175,
+      "exact_echo": true
+    },
+    {
+      "bytes": 256,
+      "index": 2,
+      "attempt": 1,
+      "rtt_ms": 0.133,
+      "exact_echo": true
+    },
+    {
+      "bytes": 512,
+      "index": 0,
+      "attempt": 1,
+      "rtt_ms": 0.155,
+      "exact_echo": true
+    },
+    {
+      "bytes": 512,
+      "index": 1,
+      "attempt": 1,
+      "rtt_ms": 0.151,
+      "exact_echo": true
+    },
+    {
+      "bytes": 512,
+      "index": 2,
+      "attempt": 1,
+      "rtt_ms": 0.124,
+      "exact_echo": true
+    }
+  ],
+  "before": {
+    "ip": "192.168.1.60",
+    "mask": "255.255.255.0",
+    "gateway": "192.168.1.1",
+    "server": "192.168.1.1",
+    "lease_seconds": 25200,
+    "discovers": 43,
+    "offers": 13,
+    "acks": 1,
+    "udp_rx": 1063,
+    "udp_tx": 1063,
+    "rx0_frames": 21040,
+    "rx1_frames": 0,
+    "tx_frames": 1300,
+    "rx0_bad_fcs": 6,
+    "rx1_bad_fcs": 0,
+    "arp_failures": 0,
+    "uptime_seconds": 4221,
+    "bound": true
+  },
+  "local_socket": [
+    "192.168.1.32",
+    57801
+  ],
+  "after": {
+    "ip": "192.168.1.60",
+    "mask": "255.255.255.0",
+    "gateway": "192.168.1.1",
+    "server": "192.168.1.1",
+    "lease_seconds": 25200,
+    "discovers": 43,
+    "offers": 13,
+    "acks": 1,
+    "udp_rx": 1078,
+    "udp_tx": 1078,
+    "rx0_frames": 21055,
+    "rx1_frames": 0,
+    "tx_frames": 1315,
+    "rx0_bad_fcs": 6,
+    "rx1_bad_fcs": 0,
+    "arp_failures": 0,
+    "uptime_seconds": 4221,
+    "bound": true
+  },
+  "success": true
+}

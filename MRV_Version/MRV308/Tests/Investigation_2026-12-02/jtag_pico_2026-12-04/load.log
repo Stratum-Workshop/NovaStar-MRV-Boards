@@ -1,0 +1,63 @@
+The device was asked to reboot into BOOTSEL mode so the command can be executed.
+
+Loading into RAM:     [                              ]  0%
+Loading into RAM:     [                              ]  3%
+Loading into RAM:     [==                            ]  7%
+Loading into RAM:     [===                           ]  11%
+Loading into RAM:     [====                          ]  15%
+Loading into RAM:     [=====                         ]  18%
+Loading into RAM:     [======                        ]  22%
+Loading into RAM:     [=======                       ]  26%
+Loading into RAM:     [=========                     ]  30%
+Loading into RAM:     [==========                    ]  34%
+Loading into RAM:     [===========                   ]  37%
+Loading into RAM:     [============                  ]  41%
+Loading into RAM:     [=============                 ]  45%
+Loading into RAM:     [==============                ]  49%
+Loading into RAM:     [===============               ]  53%
+Loading into RAM:     [================              ]  56%
+Loading into RAM:     [==================            ]  60%
+Loading into RAM:     [===================           ]  64%
+Loading into RAM:     [====================          ]  68%
+Loading into RAM:     [=====================         ]  72%
+Loading into RAM:     [======================        ]  75%
+Loading into RAM:     [=======================       ]  79%
+Loading into RAM:     [========================      ]  83%
+Loading into RAM:     [==========================    ]  87%
+Loading into RAM:     [===========================   ]  91%
+Loading into RAM:     [============================  ]  94%
+Loading into RAM:     [============================= ]  98%
+Loading into RAM:     [==============================]  100%
+
+Verifying RAM:        [                              ]  0%
+Verifying RAM:        [                              ]  3%
+Verifying RAM:        [==                            ]  7%
+Verifying RAM:        [===                           ]  11%
+Verifying RAM:        [====                          ]  15%
+Verifying RAM:        [=====                         ]  18%
+Verifying RAM:        [======                        ]  22%
+Verifying RAM:        [=======                       ]  26%
+Verifying RAM:        [=========                     ]  30%
+Verifying RAM:        [==========                    ]  34%
+Verifying RAM:        [===========                   ]  37%
+Verifying RAM:        [============                  ]  41%
+Verifying RAM:        [=============                 ]  45%
+Verifying RAM:        [==============                ]  49%
+Verifying RAM:        [===============               ]  53%
+Verifying RAM:        [================              ]  56%
+Verifying RAM:        [==================            ]  60%
+Verifying RAM:        [===================           ]  64%
+Verifying RAM:        [====================          ]  68%
+Verifying RAM:        [=====================         ]  72%
+Verifying RAM:        [======================        ]  75%
+Verifying RAM:        [=======================       ]  79%
+Verifying RAM:        [========================      ]  83%
+Verifying RAM:        [==========================    ]  87%
+Verifying RAM:        [===========================   ]  91%
+Verifying RAM:        [============================  ]  94%
+Verifying RAM:        [============================= ]  98%
+Verifying RAM:        [==============================]  100%
+
+  OK
+
+The device was rebooted to start the application.
