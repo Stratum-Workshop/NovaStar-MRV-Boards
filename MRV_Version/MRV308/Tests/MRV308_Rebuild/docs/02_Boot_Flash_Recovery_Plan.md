@@ -6,11 +6,11 @@ Status: **plan. Nothing in this document has been executed.** It must be reviewe
 
 | Item | Location | Evidence |
 |---|---|---|
-| GD32 internal Flash, full 64 KiB, two equal reads | `Investigation_2026-12-02/dumps/mcu_pico_swd/` | `SWD_PICO_REPORT_RU.md` |
+| GD32 internal Flash, full 64 KiB, two equal reads | `Investigation_2026-12-02/dumps/mcu_pico_swd/` | `SWD_PICO_REPORT.md` |
 | GD32 option bytes (SPC=A5, no read protection) | same | same |
 | External GD25Q32 4 MiB, two equal reads, SHA-256 `01bf5f9a…87c0` | `dumps/external_spi/` | `analysis/external_flash/summary.json` |
-| FPGA SRAM restore SVF, verified | `dumps/fpga_original_sram_restore_VERIFIED.svf` | `REPORT_RU.md` |
-| Pico original Flash | full backup archive | `README_BACKUPS_RU.md` |
+| FPGA SRAM restore SVF, verified | `dumps/fpga_original_sram_restore_VERIFIED.svf` | `REPORT.md` |
+| Pico original Flash | full backup archive | `README_BACKUPS.md` |
 | Combined archive | `MRV308_full_backups_with_MCU_PicoSWD_20261202.zip` | `SHA256SUMS.txt` |
 
 ### 1.1 Factory boot chain as reconstructed

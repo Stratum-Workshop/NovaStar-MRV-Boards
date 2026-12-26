@@ -1,70 +1,86 @@
-# MRV308: подготовка проверки четырёх линий JH5
+# MRV308: preparation for the four-line JH5 test
 
-Дата: 28.11.2026, московское время.
+Date: 2026-11-28, Moscow time. This is a historical session report.
 
-## Реально выполнено
+## Work actually completed
 
-- Подтверждён доступ к FPGA SL2-12E-8F256C через USB Blaster: IDCODE `0x0C1307FD`, состояние перед проверкой `0x002341A0`.
-- Pico обнаружен первоначально на COM23. В его Flash находилась программа `q4e16v8_6_pico`, с выводом строки `Q4E16V8.6 grayscale test: 6-bit gamma ramp, all columns lit`.
-- Считан дамп Flash Pico размером 16 777 216 байт, выполнена встроенная проверка picotool с результатом `OK`. Все 90 блоков известного исходного UF2 Q4E16V8.6 совпали с соответствующими байтами дампа.
-- Собран наблюдатель на C, Pico SDK 2.3.0, `PICO_NO_FLASH=1`. Проверено, что все блоки UF2 адресованы только в RAM: `0x20000000`–`0x20007F00`.
-- ELF загружен в RAM через picotool, RAM проверена, результат `OK`. Во Flash наблюдатель не записывался.
-- Наблюдатель заработал на COM24, USB serial `EEEEEEEEEEEEEEEE`.
-- GPIO10–13 настроены входами без подтяжек. В течение пяти секунд все четыре входа показывали 0, фронтов не зарегистрировано. Исходные данные: `pico_baseline.log`.
-- Подготовлен и проверен синтезом исходник FPGA `fpga/gpio_test.v` с четырьмя различающимися частотами.
+- USB-Blaster access to SL2-12E-8F256C was confirmed: IDCODE `0x0C1307FD`, pre-test status `0x002341A0`.
+- Pico was initially found on COM23. Its Flash contained `q4e16v8_6_pico`, printing `Q4E16V8.6 grayscale test: 6-bit gamma ramp, all columns lit`.
+- A 16,777,216-byte Pico Flash dump passed picotool's built-in verification (`OK`). All 90 blocks of the known original Q4E16V8.6 UF2 matched the dump.
+- The C observer was built with Pico SDK 2.3.0 and `PICO_NO_FLASH=1`. Every UF2 block was checked to target RAM only: `0x20000000`-`0x20007F00`.
+- The ELF was loaded into RAM and verified (`OK`); the observer was not written to Flash.
+- The observer appeared on COM24 with USB serial `EEEEEEEEEEEEEEEE`.
+- GPIO10-13 were inputs without pulls. All four stayed low for five seconds, with no detected edges. Raw data: `pico_baseline.log`.
+- `fpga/gpio_test.v`, a four-frequency test-signal generator, was prepared and passed synthesis.
 
-**Управление этими выводами со стороны FPGA пока не проверено. Новый GPIO-проект в FPGA не загружался.** Нулевая активность входов Pico не подтверждает исправность каждого провода или преобразователя уровней: управляемый тестовый сигнал ещё не сформирован.
+**FPGA control of these outputs has not been tested. The new GPIO design was not
+loaded into the FPGA.** Zero activity at Pico inputs does not prove that every wire
+or level shifter works: no controlled test signal has been generated yet.
 
-## Подключение, уточнённое пользователем
+## User-confirmed connections
 
-| Сигнал JH5 | Вход Pico | Вывод BGA FPGA |
+| JH5 signal | Pico input | FPGA BGA ball |
 |---|---|---|
-| HLAT5 | GPIO10 | Не определён |
-| HD3 | GPIO11 | Не определён |
-| HB3 | GPIO12 | Не определён |
-| HE3 | GPIO13 | Не определён |
+| HLAT5 | GPIO10 | Unknown |
+| HD3 | GPIO11 | Unknown |
+| HB3 | GPIO12 | Unknown |
+| HE3 | GPIO13 | Unknown |
 
-Подключение идёт через преобразователь уровней пользователя. Имеющиеся фотографии показывают в основном узел JTAG, а не полные трассы JH5 к FPGA. В документации на разъёмы не найдено соответствие сигналов конкретным шарам BGA.
+Connections pass through the user's level shifter. Available photographs mainly
+show JTAG, not the complete JH5-to-FPGA routes. Connector documents did not establish
+the corresponding FPGA BGA balls.
 
-## Что нужно для завершения
+## Work required to finish
 
-Нужны четыре достоверных соответствия `сигнал JH5 → шар BGA256 FPGA` либо исходная схема. Первый практический шаг — чёткие фотографии всей платы с обеих сторон, участка JH5, буферов и FPGA. По ним можно выбрать доступные точки для прозвонки.
+Obtain four reliable `JH5 signal -> FPGA BGA256 ball` mappings or the original
+schematic. Clear photographs of both board sides, JH5, buffers and FPGA can identify
+accessible continuity-test points.
 
-Если сигнал идёт через буфер, необходимо установить обе части соединения: JH5 к выходу буфера, затем соответствующий вход буфера к FPGA. Прозвонку проводят при выключенном питании платы и отсоединённых внешних источниках сигналов. Прозвонка только до выхода буфера ещё не даёт номер шара FPGA.
+For a buffered signal, establish both JH5-to-buffer-output and the matching
+buffer-input-to-FPGA connection. Perform continuity tests with board power off and
+all external signal sources disconnected. Tracing only to the buffer output does
+not identify the FPGA ball.
 
-Без этого соответствия автоматическое назначение четырёх выходов компилятором проверило бы случайные линии платы. `fpga/build.tcl` поэтому останавливается с `PIN_MAP_REQUIRED`, пока значения в `fpga/pinmap.tcl` пустые.
+Without this map, automatic compiler pin assignment would test unrelated board
+nets. Therefore `fpga/build.tcl` stops with `PIN_MAP_REQUIRED` while entries in
+`fpga/pinmap.tcl` are blank.
 
-После восстановления разводки:
+After establishing the routing:
 
-1. Записать четыре шара BGA в `fpga/pinmap.tcl` и проверить электрический стандарт соответствующих банков.
-2. Выполнить размещение, трассировку и генерацию SRAM-образа.
-3. Экспортировать и адаптировать SVF по уже проверенной процедуре из `SVF_OpenOCD_Test`.
-4. Сначала убедиться, что Pico продолжает работать как наблюдатель с входами, затем загрузить FPGA после перезапуска питания MRV308.
-5. Проверить Pico: четыре выхода имеют частотные отношения 1:2:4:8. При номинальных 2,03 МГц внутреннего генератора частоты приблизительно 0,97; 1,94; 3,87; 7,74 Гц. Точная частота внутреннего генератора не проверялась.
+1. Enter the four BGA balls in `fpga/pinmap.tcl` and verify their bank electrical standards.
+2. Run placement, routing and SRAM image generation.
+3. Export/adapt SVF using the verified `Programming/SVF_OpenOCD_Test` procedure.
+4. Confirm Pico is still running the input observer, then load the FPGA after a board power cycle.
+5. Check the four frequencies have ratios 1:2:4:8. At a nominal 2.03 MHz internal oscillator, expected rates are approximately 0.97, 1.94, 3.87 and 7.74 Hz. The actual oscillator frequency was not measured.
 
-## Повторный запуск наблюдателя
+## Restart the observer
 
-Наблюдатель временный: при перезапуске питания Pico снова запускается прежний код Q4E16V8.6 из Flash. В нём GPIO11–13 используются как выходы. Перед дальнейшими тестами FPGA нужно снова загрузить RAM-наблюдатель и проверить его отклик.
+The observer is temporary. Power-cycling Pico restarts the previous Q4E16V8.6
+Flash program, which uses GPIO11-13 as outputs. Reload and verify the RAM observer
+before further FPGA tests.
 
-На проверенном ПК:
+Historical tested-PC commands:
 
 ```powershell
-& 'C:\Users\globi\.pico-sdk\picotool\2.3.0\picotool\picotool.exe' reboot -u -f
-& 'C:\Users\globi\.pico-sdk\picotool\2.3.0\picotool\picotool.exe' load -v -x '.\pico\mrv308_pin_observer.elf'
-& 'E:\Thonny\python.exe' '.\capture_pico.py' --seconds 5
+& 'C:/Users/globi/.pico-sdk/picotool/2.3.0/picotool/picotool.exe' reboot -u -f
+& 'C:/Users/globi/.pico-sdk/picotool/2.3.0/picotool/picotool.exe' load -v -x './pico/mrv308_pin_observer.elf'
+& 'E:/Thonny/python.exe' './capture_pico.py' --seconds 5
 ```
 
-На этом ПК `picotool info -a` аварийно завершался при чтении метаданных прежней прошивки. Команды сохранения Flash и загрузки RAM отработали и прошли проверку. При фильтрации устройства нельзя полагаться на сохранённое имя COM-порта; RAM-образ имеет USB serial `EEEEEEEEEEEEEEEE`.
+On this PC, `picotool info -a` crashed while reading old firmware metadata. Flash
+backup and RAM loading succeeded and passed verification. Do not rely on a saved
+COM port number; the RAM image uses USB serial `EEEEEEEEEEEEEEEE`.
 
-Наблюдатель считает события GPIO IRQ, а не выполняет точный высокочастотный логический захват. Он подходит для подготовленного медленного теста четырёх выходов; при высоких частотах фронты могут пропускаться.
+The observer counts GPIO IRQ events; it is not an accurate high-frequency logic
+analyzer. It suits the prepared slow four-output test and can miss fast edges.
 
-## Файлы
+## Files
 
-- `pico/main.c`, `pico/CMakeLists.txt`: исходники RAM-наблюдателя.
-- `pico/mrv308_pin_observer.elf`, `pico/mrv308_pin_observer.uf2`: проверенные RAM-образы.
-- `capture_pico.py`: чтение измерений через pyserial.
-- `pico_baseline.log`: фактические измерения четырёх входов.
-- `fpga/`: исходник генератора тестовых сигналов, шаблон карты выводов, скрипты и журнал синтеза. Этот проект не загружен в FPGA.
-- `backup/pico_original_flash.bin`: исходный проверенный дамп Pico; SHA-256 `a79e99ef78d57cd579c4fb0af7df978ea665122a799a6cf733878bd08ecd6b35`.
+- `pico/main.c`, `pico/CMakeLists.txt`: RAM observer sources.
+- `pico/mrv308_pin_observer.elf`, `.uf2`: verified local RAM artifacts.
+- `capture_pico.py`: acquisition through pyserial.
+- `pico_baseline.log`: actual four-input measurements.
+- `fpga/`: generator source, pin-map template, scripts and synthesis log. Not loaded into FPGA.
+- `backup/pico_original_flash.bin`: verified original Pico dump, SHA-256 `a79e99ef78d57cd579c4fb0af7df978ea665122a799a6cf733878bd08ecd6b35`.
 
-Flash MRV308, eFuse и Flash Pico в этой проверке не записывались.
+MRV308 Flash, eFuse and Pico Flash were not written in this test.

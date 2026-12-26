@@ -1,16 +1,25 @@
-# MRV308: актуальные результаты
+# MRV308 investigation results
 
-**Ethernet, 03.12.2026:** [проверка первого RJ и PHY](network_2026-12-03/NETWORK_REPORT_RU.md): Link Up, 1000BASE-T Full Duplex; второй PHY без линка.
+Historical session summary. Current repository layout and operating instructions
+are in the [board README](../../Readme.md).
 
-**Успешное прямое чтение MCU через Pico SWD:** [SWD_PICO_REPORT_RU.md](SWD_PICO_REPORT_RU.md).
+**Ethernet, 2026-12-03:** [first RJ/PHY check](network_2026-12-03/NETWORK_REPORT.md):
+Link Up, 1000BASE-T Full Duplex; the second PHY had no link.
 
-- Правильные выводы Pico: **GP10=SWDIO, GP11=SWCLK**. Обратная распиновка проверена и не работает.
-- Вся внутренняя Flash MCU 64 КиБ прочитана дважды, дампы совпали; сохранены загрузчик, приложение, option bytes, системная ROM и UID.
-- Приложение MCU побайтно совпадает с MRV308_MCU_V1.1.3.0 из внешней Flash. Защита чтения отключена, unlock не выполнялся.
-- Полная внешняя Flash 4 МиБ и SRAM FPGA также сохранены и проверены на первом этапе.
-- **Новый полный архив:** `MRV308_full_backups_with_MCU_PicoSWD_20261202.zip`.
-- Главные MCU-дампы: `dumps/mcu_pico_swd/`; контрольные суммы всех файлов: `SHA256SUMS.txt`.
+**Successful direct MCU readout through Pico SWD:** [SWD_PICO_REPORT.md](SWD_PICO_REPORT.md).
 
-Первоначальный подробный разбор платы: [REPORT_RU.md](REPORT_RU.md); первоначальный неизменённый текст — `REPORT_INITIAL_STAGE_BEFORE_PICO_SWD.md`. Старый архив `MRV308_original_backups_20261202.zip` и его `backup_manifest.json` описывают первый этап до прямого чтения MCU; новый архив имеет отдельный manifest.
+- Correct Pico pins: **GP10=SWDIO, GP11=SWCLK**. Reversed wiring was tested and did not work.
+- All 64 KiB of internal MCU Flash were read twice and matched. Bootloader, application, option bytes, system ROM and UID were saved.
+- The MCU application matched MRV308_MCU_V1.1.3.0 from external Flash byte for byte. Read protection was disabled; no unlock was performed.
+- All 4 MiB of external Flash and FPGA SRAM were saved and verified during the first stage.
+- **New complete archive:** `MRV308_full_backups_with_MCU_PicoSWD_20261202.zip`.
+- Main MCU dumps originally lived in `dumps/mcu_pico_swd/`; they are now local under `../../Programming/Backups/original/mcu_pico_swd/`. Original checksums remain in `SHA256SUMS.txt`.
 
-Текущий Pico: RAM-only SWD-зонд, сигнальные выводы отпущены во вход. ST-Link полностью отключён пользователем. MCU не стирался и не перепрошивался. Плата прошла контрольную штатную загрузку, VTOR=0x08000D00.
+Detailed first-stage investigation: [REPORT.md](REPORT.md). The initial-stage
+report is retained in `REPORT_INITIAL_STAGE_BEFORE_PICO_SWD.md`. The old
+`MRV308_original_backups_20261202.zip` archive and `backup_manifest.json` describe
+the stage before direct MCU readout; the new archive has a separate manifest.
+
+At the end of this historical session, Pico ran a RAM-only SWD probe with signal
+pins released as inputs. The user had fully disconnected ST-Link. MCU Flash was
+neither erased nor rewritten; normal boot was checked with VTOR=0x08000D00.

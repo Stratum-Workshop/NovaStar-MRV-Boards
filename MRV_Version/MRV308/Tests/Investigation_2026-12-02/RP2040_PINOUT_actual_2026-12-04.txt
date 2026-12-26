@@ -23,4 +23,4 @@ ST-Link and USB-Blaster disconnected. No pin swaps needed for the new JTAG wirin
 JTAG: 32 IDCODE checks, 16 BYPASS patterns; full 1125-row SRAM read/program/verify passed.
 Final: original FPGA boot, MCU running, NRST high, bridge-6.0 in Pico RAM.
 JTAG and SWD pins released after the check. Flash Pico remains SpectraPico 1.3.0.
-See root report Отчёт_Pico_JTAG_2026-12-04.md for usage and all evidence.
+See root report Pico_JTAG_Report_2026-12-04.md for usage and all evidence.

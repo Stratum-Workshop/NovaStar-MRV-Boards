@@ -1,12 +1,12 @@
 # MRV308_Rebuild — implementation requirements
 
-Version 1.0 · 2026-12-03 · English version. The equivalent Russian version is [Требования.md](Требования.md).
+Version 1.0 · 2026-12-03 · English edition.
 
 ## 1. Objective and scope
 
 Implement the smallest practical Ethernet/IP subsystem for the existing MRV308 board while retaining all mandatory functions: a basic web interface for five simultaneous users, network time, truthful system telemetry, ICMP ping, interoperable iperf3 throughput tests, and a test journal.
 
-This document is an implementation assignment, not a declaration that these functions already exist. Preliminary hardware findings are in [Preliminary_Telemetry_Report.md](Preliminary_Telemetry_Report.md). The working baseline currently provides DHCP/ARP/IPv4/UDP echo; HTTP, TCP, SNTP, ping and iperf3 have not yet been implemented or accepted.
+This document is an implementation assignment, not a declaration that these functions already exist. Preliminary hardware findings are in [Preliminary_Telemetry_Report.md](Reports/Preliminary_Telemetry_Report.md). The working baseline currently provides DHCP/ARP/IPv4/UDP echo; HTTP, TCP, SNTP, ping and iperf3 have not yet been implemented or accepted.
 
 ## 2. Platform and architectural constraints
 
@@ -113,8 +113,8 @@ Acceptance includes: cold boot with Pico/PC absent; DHCP name `MRV308_Rebuild` v
 | Full original backups and verified restoration | `Investigation_2026-12-02/MRV308_full_backups_with_MCU_PicoSWD_20261202.zip`, `dumps/` |
 | Working FPGA network sources and evidence | `Investigation_2026-12-02/dhcp_fpga_2026-12-03/`, `MRV308_DHCP_FPGA_verified_20261203.zip` |
 | Confirmed wiring | `FPGA-Connection-Workbench-v4/RX708_3.fpgamap.json`; `Investigation_2026-12-02/analysis/FPGA_CONFIRMED_PINOUT.csv` |
-| Local datasheets and MCU/FPGA analysis | `Documents/`; `Investigation_2026-12-02/analysis/`; `SWD_PICO_REPORT_RU.md` |
-| Preliminary telemetry evidence | `Investigation_2026-12-02/telemetry_2026-12-03/` and the separate bilingual reports |
+| Local datasheets and MCU/FPGA analysis | `Documents/`; `Investigation_2026-12-02/analysis/`; `SWD_PICO_REPORT.md` |
+| Preliminary telemetry evidence | `Investigation_2026-12-02/telemetry_2026-12-03/` and the separate English reports |
 | Existing development tools | HqFPGA, the board-specific `SVF_OpenOCD_Test` bundle/DLL, Pico SDK/toolchain/picotool, Python/pyserial, Icarus Verilog; record exact versions |
 
 `SL2-12E-8F256C_pinout.html` includes development-board overlays: only verified MRV308 connections may be used. The old Pico pinout text says GP29→J12(2); the user corrected this to **GP28**. GP0 is connected through a level shifter and is not an analog supply measurement path.

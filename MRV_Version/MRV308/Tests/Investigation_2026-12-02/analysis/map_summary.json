@@ -72,7 +72,7 @@
       "BodyWidth": 28,
       "BodyHeight": 28,
       "ShowPhoto": false,
-      "Dimension": "4 × 4 мм",
+      "Dimension": "4 × 4 mm",
       "PhotoId": "201615",
       "PhotoLeft": 0.405,
       "PhotoTop": 0.508,
@@ -96,7 +96,7 @@
       "BodyWidth": 31,
       "BodyHeight": 32,
       "ShowPhoto": false,
-      "Dimension": "5 × 5 мм",
+      "Dimension": "5 × 5 mm",
       "PhotoId": "201642",
       "PhotoLeft": 0.443,
       "PhotoTop": 0.48,
@@ -120,7 +120,7 @@
       "BodyWidth": 31,
       "BodyHeight": 32,
       "ShowPhoto": false,
-      "Dimension": "5 × 5 мм",
+      "Dimension": "5 × 5 mm",
       "PhotoId": "201637",
       "PhotoLeft": 0.438,
       "PhotoTop": 0.41,
@@ -450,7 +450,7 @@
     },
     {
       "Ref": "U35",
-      "Name": "Питание · U35",
+      "Name": "Power · U35",
       "Package": "SOP",
       "Count": 8,
       "X": 213,
@@ -474,7 +474,7 @@
     },
     {
       "Ref": "U36",
-      "Name": "Питание · U36",
+      "Name": "Power · U36",
       "Package": "SOP",
       "Count": 6,
       "X": 369,
@@ -498,7 +498,7 @@
     },
     {
       "Ref": "U37",
-      "Name": "Питание · U37",
+      "Name": "Power · U37",
       "Package": "SOP",
       "Count": 6,
       "X": 370,
@@ -522,7 +522,7 @@
     },
     {
       "Ref": "J6",
-      "Name": "Площадка J6 · 2 × 5",
+      "Name": "J6 pads · 2 × 5",
       "Package": "HEADER",
       "Count": 10,
       "X": 209,
@@ -546,7 +546,7 @@
     },
     {
       "Ref": "J11",
-      "Name": "Площадка J11 · 3 контакта",
+      "Name": "J11 pads · 3 contacts",
       "Package": "LINE",
       "Count": 3,
       "X": 117.5,
@@ -570,7 +570,7 @@
     },
     {
       "Ref": "J12",
-      "Name": "Площадка J12 · 3 контакта",
+      "Name": "J12 pads · 3 contacts",
       "Package": "LINE",
       "Count": 3,
       "X": 117.5,
@@ -594,7 +594,7 @@
     },
     {
       "Ref": "J9",
-      "Name": "Разъём J9 · 5 контактов",
+      "Name": "J9 header · 5 contacts",
       "Package": "LINE",
       "Count": 5,
       "X": 239.5,
@@ -618,7 +618,7 @@
     },
     {
       "Ref": "S1",
-      "Name": "Кнопка S1",
+      "Name": "Button S1",
       "Package": "BUTTON",
       "Count": 4,
       "X": 315,
@@ -642,7 +642,7 @@
     },
     {
       "Ref": "D1",
-      "Name": "Светодиод D1",
+      "Name": "LED D1",
       "Package": "LED",
       "Count": 2,
       "X": 285.5,
@@ -666,7 +666,7 @@
     },
     {
       "Ref": "D2",
-      "Name": "Светодиод D2",
+      "Name": "LED D2",
       "Package": "LED",
       "Count": 2,
       "X": 253.5,
@@ -954,7 +954,7 @@
     "U1.A2": {
       "Net": "",
       "Status": "confirmed",
-      "Note": "на R23(33) - остальная цепь"
+      "Note": "to R23(33) - remaining circuit"
     },
     "U1.B1": {
       "Net": "",
@@ -1064,7 +1064,7 @@
     "U5.17": {
       "Net": "",
       "Status": "draft",
-      "Note": "ADC (с делителем 2)"
+      "Note": "ADC (divide-by-2 divider)"
     },
     "U5.11": {
       "Net": "",
@@ -1074,7 +1074,7 @@
     "U5.16": {
       "Net": "",
       "Status": "draft",
-      "Note": "на J12 pin A"
+      "Note": "to J12 pin A"
     },
     "U5.5": {
       "Net": "",
@@ -1084,7 +1084,7 @@
     "U5.15": {
       "Net": "",
       "Status": "draft",
-      "Note": "С8 - GND\r\nRT1(4.7k(?)) - GND\r\nR56(4.7k(?)) - VCC"
+      "Note": "C8 - GND\r\nRT1(4.7k(?)) - GND\r\nR56(4.7k(?)) - VCC"
     },
     "U5.3": {
       "Net": "",
@@ -1244,22 +1244,22 @@
     "U35.2": {
       "Net": "",
       "Status": "draft",
-      "Note": "59Ом на GND"
+      "Note": "59 ohms to GND"
     },
     "U35.4": {
       "Net": "",
       "Status": "draft",
-      "Note": "49Ом на GND"
+      "Note": "49 ohms to GND"
     },
     "U37.6": {
       "Net": "",
       "Status": "draft",
-      "Note": "нет, это 5-ти пиновый корпус"
+      "Note": "No: this is a five-pin package"
     },
     "U36.6": {
       "Net": "",
       "Status": "draft",
-      "Note": "нет, это 5-ти пиновый корпус"
+      "Note": "No: this is a five-pin package"
     }
   },
   "archived_connections_excluded": [

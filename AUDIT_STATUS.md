@@ -1,10 +1,11 @@
-# Статус NovaStar MRV Boards
+# NovaStar MRV Boards status
 
-Статус ведётся отдельно для каждой модели платы:
+Acceptance is tracked separately for each board model:
 
-| Плата | Последняя аппаратная проверка | Подробности |
+| Board | Latest hardware verification | Details |
 |---|---|---|
-| MRV308 | 15.12.2026, образ `0x6B218499`: CPU/EBR PASS; полная сеть ещё не принята | [AUDIT_STATUS](MRV_Version/MRV308/AUDIT_STATUS.md) |
+| MRV308 | 2026-12-15, image `0x6B218499`: CPU/EBR PASS; full network acceptance remains open | [AUDIT_STATUS](MRV_Version/MRV308/AUDIT_STATUS.md) |
 
-Оформление репозитория не является новой аппаратной проверкой. Офлайн-тесты
-и проверку сохранённых аппаратных трасс можно запустить по [инструкции](MRV_Version/MRV308/Tests/Readme.md).
+Repository organization and documentation translation are not new hardware tests.
+Offline tests and verification of saved hardware traces are described in the
+[test instructions](MRV_Version/MRV308/Tests/Readme.md).

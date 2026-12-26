@@ -7,7 +7,7 @@ It uses its own USB CDC command transport with `jtag_host.py`.
 JTAG: GP20=TMS, GP18=TDO, GP19=TCK, GP21=TDI, common GND.
 Existing SWD: GP10=SWDIO, GP11=SWCLK, GP6=NRST. No signal swaps were needed.
 
-See `Отчёт_Pico_JTAG_2026-12-04.md` for the detailed report and PowerShell commands.
+See `Pico_JTAG_Report_2026-12-04.md` for the detailed report and PowerShell commands.
 The compiled ELF/UF2 files in `pico_bridge/artifacts/` are RAM-only. Load the ELF
 with picotool `load -f -v -x`; the device currently already runs this RAM bridge.
 After Pico loses USB power its unchanged SpectraPico Flash firmware starts again.

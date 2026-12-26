@@ -1,29 +1,29 @@
 # NovaStar MRV308
 
-Первая исследованная плата в проекте [NovaStar MRV Boards](../../Readme.md).
-Основные компоненты: FPGA **SL2-12E-8F256C**, MCU **GD32F330G8U6**,
-два Ethernet PHY **RTL8211FD**, внешняя SPI Flash **GD25Q32**.
+The first investigated board in [NovaStar MRV Boards](../../Readme.md).
+Main components: **SL2-12E-8F256C** FPGA, **GD32F330G8U6** MCU,
+two **RTL8211FD** Ethernet PHYs and **GD25Q32** external SPI Flash.
 
-| Раздел | Содержание |
+| Directory | Contents |
 |---|---|
-| [Board Image](Board%20Image/) | Фотографии платы и участков монтажа |
-| [Pinout](Pinout/Readme.md) | Подтверждённые соединения, BGA-карта, подключение Pico |
-| [Programming](Programming/Readme.md) | Загрузка SRAM, восстановление и границы проверенных операций |
-| [Tests](Tests/Readme.md) | DHCP/UDP-пример, Rebuild, симуляции и аппаратные доказательства |
-| [Pico_Programmer](Pico_Programmer/Readme.md) | Сервисный мост rebuild-6.2 и RAM-диагностика |
-| [Datasheets](Datasheets/) | Документы FPGA, MCU, PHY и платы |
+| [Board Image](Board%20Image/) | Board and wiring photographs |
+| [Pinout](Pinout/Readme.md) | Confirmed connections, BGA map and Pico wiring |
+| [Programming](Programming/Readme.md) | SRAM loading, recovery and verified operating limits |
+| [Tests](Tests/Readme.md) | DHCP/UDP example, Rebuild, simulations and hardware evidence |
+| [Pico_Programmer](Pico_Programmer/Readme.md) | rebuild-6.2 service bridge and RAM diagnostic tools |
+| [Datasheets](Datasheets/) | FPGA, MCU, PHY and board reference documents |
 
-Последний подтверждённый этап — образ **`0x6B218499` от 15.12.2026**:
-clean direct JTAG-загрузка, все 1125 строк конфигурации совпали, `DONE=1`,
-CPU запускается без перезапусков, hostname и MAC-окно работают. Это не означает
-завершённую сетевую приёмку Rebuild. Полный статус: [AUDIT_STATUS.md](AUDIT_STATUS.md).
+Latest verified milestone: **image `0x6B218499`, 2026-12-15**. Clean direct JTAG
+loading passed, all 1125 configuration rows matched, `DONE=1`, the CPU booted
+without restarts, and hostname/MAC-window checks passed. Full Rebuild network
+acceptance remains open. See [AUDIT_STATUS.md](AUDIT_STATUS.md).
 
-Отдельный проект DHCP/UDP от 03.12.2026 действительно получал адрес от роутера
-и обменивался UDP-пакетами. Его результаты относятся к тому образу, а не
-автоматически к текущему Rebuild.
+The separate DHCP/UDP design from 2026-12-03 obtained a router lease and exchanged
+UDP packets on hardware. Those results apply to that image and do not automatically
+qualify the current Rebuild design.
 
-Текущие проверенные условия JTAG: прямое соединение с Pico и остановленный GD32.
-Перед повторением аппаратных команд прочитайте раздел `Programming`.
-Пути к оборудованию и COM-порт из старых отчётов описывают конкретный сеанс.
-Архивы и исходные дампы сохранены локально; при организации проекта файлы перемещены,
-новая копия дерева не создавалась.
+Verified JTAG conditions require direct Pico wiring and a halted GD32. Read
+`Programming` before repeating hardware commands. COM port numbers and device
+states in older reports describe the recorded session, not a permanent setup.
+Original archives and dumps remain available locally. Repository organization moved
+the existing files without creating another copy of the project tree.

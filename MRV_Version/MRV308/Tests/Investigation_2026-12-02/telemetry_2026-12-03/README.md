@@ -1,8 +1,10 @@
 # MRV308 preliminary telemetry evidence — 2026-12-03
 
-The four bilingual Markdown documents at the MRV308 root are the primary deliverables.
-Their copies here make this evidence directory self-contained. Requirements describe
-future implementation; the preliminary report describes measurements already performed.
+The English Requirements.md and Preliminary_Telemetry_Report.md are the primary
+documents. Requirements describe future implementation; the preliminary report
+describes measurements already performed. Original bilingual archive manifests
+are retained as historical records. The generator now writes only the English
+report, and document validation writes fresh results under ignored test-results/.
 The requested DHCP/router name is exactly `MRV308_Rebuild`; the current diagnostic
 image has not yet been changed to advertise it.
 

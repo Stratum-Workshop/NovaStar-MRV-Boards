@@ -1,23 +1,23 @@
-# Загрузка и восстановление MRV308
+# MRV308 programming and recovery
 
-Этот раздел называется **Programming**: он объединяет инструкции прошивки,
-временной загрузки конфигурации и восстановления платы.
+The **Programming** section covers firmware installation, volatile configuration
+loading and board recovery.
 
-| Способ | Состояние |
+| Method | Status |
 |---|---|
-| Pico + clean direct JTAG → SRAM FPGA | Проверен на образе `0x6B218499`; основной путь Rebuild |
-| USB-Blaster + OpenOCD → SRAM FPGA | Проверен для пустого probe и отдельного DHCP/UDP-образа |
-| Старый vendor burst | Не принят: завершался DONE=0 |
-| Постоянная установка нового MCU/FPGA во Flash | Не принята; полноценный установщик ещё не готов |
+| Pico + clean direct JTAG -> FPGA SRAM | Verified with image `0x6B218499`; primary Rebuild path |
+| USB-Blaster + OpenOCD -> FPGA SRAM | Verified for the blank probe and the separate DHCP/UDP image |
+| Former vendor burst path | Not accepted: completed with DONE=0 |
+| Persistent installation of new MCU/FPGA firmware in Flash | Not accepted; a complete installer is not ready |
 
-Перед загрузкой нужны правильная [распиновка](../Pinout/Readme.md), остановленный
-GD32 и прямое JTAG-соединение. Сервисный Pico и его клиенты описаны в
-[Pico_Programmer](../Pico_Programmer/Readme.md). Старые имена COM-портов не являются
-постоянными идентификаторами устройства.
+Before loading, verify the [pinout](../Pinout/Readme.md), halt the GD32 and use direct
+JTAG wiring. The service Pico and clients are described in
+[Pico_Programmer](../Pico_Programmer/Readme.md). Historical COM port names are not
+permanent device identifiers.
 
-## Получение проверяемого direct SVF
+## Prepare a validated direct SVF
 
-Следующие команды работают **офлайн**, без подключения к плате. Из корня репозитория:
+These commands run **offline**, without contacting a board. From the repository root:
 
 ```powershell
 $rebuild = Resolve-Path MRV_Version/MRV308/Tests/MRV308_Rebuild
@@ -27,46 +27,46 @@ pwsh -File "$rebuild/host/prepare_direct_svf.ps1" `
   -BuildDir $build -OutDir $out -Python python
 ```
 
-Нужен локальный `Apps/HQFPGA/build/hqdnload/cable.exe` либо параметр `-Cable`.
-Выходной каталог должен быть новым. Конвертер и валидатор проверяют строки SRAM,
-EBR-адреса/слова и поддерживаемую последовательность команд. Сами эти команды
-ничего не загружают в FPGA.
+Install `Apps/HQFPGA/build/hqdnload/cable.exe` locally, or pass `-Cable`.
+The output directory must be new. The converter and validator check SRAM rows,
+EBR addresses/words and the permitted command sequence. Preparation itself does
+not load the FPGA.
 
-Для аппаратной загрузки сначала выполните квалификацию JTAG и остановку MCU,
-затем используйте `jtag_host.py direct` с явными `--record`, `--svf`, `--khz`
-и `--result`. Пошаговые условия и завершённые прогоны — в
-[отчёте загрузчика](../Tests/MRV308_Rebuild/docs/10_FPGA_Fixes_RU_2026-12-15.md)
-и [CPU/EBR-отчёте](../Tests/MRV308_Rebuild/docs/11_CPU_EBR_Diagnostics_RU_2026-12-15.md).
-Не подменяйте direct-команду историческим burst-путём.
+For hardware loading, qualify JTAG and halt the MCU first. Use `jtag_host.py direct`
+with explicit `--record`, `--svf`, `--khz` and `--result` arguments. Operating
+conditions and completed runs are documented in the
+[loader report](../Tests/MRV308_Rebuild/docs/10_FPGA_Fixes_EN_2026-12-15.md) and
+[CPU/EBR report](../Tests/MRV308_Rebuild/docs/11_CPU_EBR_Diagnostics_EN_2026-12-15.md).
+Use the validated direct workflow rather than the historical burst path.
 
-Результат оценивается по **полному STATUS `0x002341A0`**, сравнению всех строк
-и функциональным проверкам CPU/hostname/MAC. Один DONE=1 не подтверждает EBR/CPU.
-Воспроизводимый стендовый runner `evidence/fpga_research_2026-12-14/run_experiment.ps1`
-использует GP14-реле и в `finally` возвращает заводскую конфигурацию; его нельзя
-прерывать до завершения восстановления. Параметр `-PreparePhy` подготавливает
-временный режим PHY TX=0109/RX=0011 для финального образа.
+Acceptance requires **full STATUS `0x002341A0`**, comparison of every row, and
+functional CPU/hostname/MAC checks. DONE=1 alone does not qualify EBR/CPU operation.
+The saved bench runner `evidence/fpga_research_2026-12-14/run_experiment.ps1` uses
+the GP14 relay and restores the factory configuration in `finally`; allow this
+cleanup to finish. `-PreparePhy` applies the volatile TX=0109/RX=0011 PHY mode
+required by the final image.
 
 ## USB-Blaster / OpenOCD
 
-[SVF_OpenOCD_Test](SVF_OpenOCD_Test/README.md) содержит исходники DLL-моста,
-конфигурацию, минимальный RTL, успешный SVF и журнал полной проверки.
-Локальные OpenOCD/DLL не входят в Git; их версии и SHA-256 перечислены в
-`SVF_OpenOCD_Test/runtime_manifest.json`. Тестировалась изолированная поставка
-OpenOCD с мостом к установленному драйверу Altera. Путь к Altera DLL в исходнике
-относится к проверенному ПК и требует настройки при сборке для другой установки.
+[SVF_OpenOCD_Test](SVF_OpenOCD_Test/README.md) contains the DLL bridge source,
+configuration, minimal RTL, successful SVF and full-comparison log. Local OpenOCD/DLL
+binaries are excluded from Git; exact versions and SHA-256 values are recorded in
+`SVF_OpenOCD_Test/runtime_manifest.json`. Testing used an isolated OpenOCD package
+with a bridge to the installed Altera driver. The Altera DLL path in the bridge
+source belongs to the tested PC and must be adjusted when rebuilding elsewhere.
 
-`run.ps1` по умолчанию **загружает пустой probe**, а не читает состояние платы.
-Для DHCP используется его собственный `mrv308_ip_sram_verified_sequence.svf`.
-Успешная проверка: `SRAM_FULL_READBACK_AND_DONE_PASSED`, 0 ошибок сравнения.
+By default, `run.ps1` **loads the blank probe**; it is not a read-only status check.
+The DHCP design uses its own `mrv308_ip_sram_verified_sequence.svf`.
+Success requires `SRAM_FULL_READBACK_AND_DONE_PASSED` with zero comparison errors.
 
-## Резервные копии и возврат заводской конфигурации
+## Backups and factory recovery
 
-Исходные дампы без изменения содержимого перемещены в локальный
-`Programming/Backups/original`; Git их игнорирует. Исходные манифесты остаются в
-`Tests/Investigation_2026-12-02/backup_manifest*.json`. Их старые пути — сведения
-о происхождении; не используйте их как актуальные команды записи.
+Original dumps were moved without content changes to the local
+`Programming/Backups/original` directory, which Git ignores. Original manifests
+remain under `Tests/Investigation_2026-12-02/backup_manifest*.json`. Paths in those
+manifests record provenance and are not current programming commands.
 
-После SRAM-эксперимента предусмотрены освобождение debug/SPI/JTAG и полный цикл
-питания MRV308. Заводская конфигурация загружается из неизменённой Flash.
-Это восстановление после временной загрузки; оно не восстановит произвольно
-перезаписанную Flash. Проверенные дампы нужно хранить отдельно от репозитория.
+After an SRAM experiment, release debug/SPI/JTAG and fully power-cycle MRV308.
+Factory firmware then loads the configuration from unchanged Flash. This restores
+operation after volatile loading; it does not repair arbitrarily overwritten Flash.
+Keep verified recovery dumps separately from the Git repository.

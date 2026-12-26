@@ -1,6 +1,6 @@
 # JTAG stability evidence — 2026-12-14
 
-Outcome: [Russian report](../../docs/09_JTAG_Stability_RU_2026-12-14.md).
+Outcome: [English report](../../docs/09_JTAG_Stability_EN_2026-12-14.md).
 
 - `summary.json`, `summarize.py`: strict totals, verified against all four raw readbacks.
 - `baseline_running.json`, `baseline_halted_2.json`: original wiring, running/halted MCU.

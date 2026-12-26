@@ -24,7 +24,7 @@ with (base/'Pinout/connections.csv').open('w',encoding='utf-8-sig',newline='') a
     w=csv.writer(f);w.writerow(['From','To','Status','Net','Note','Series_element_not_direct_net'])
     for c in m['Connections']:
         a,b=c['From']['Key'],c['To']['Key']; note=c.get('Note','')
-        series=bool(re.search(r'через|R\d+.*-| - R\d+',note,re.I))
+        series=bool(re.search(r'through|\u0447\u0435\u0440\u0435\u0437|R\d+.*-| - R\d+',note,re.I))
         w.writerow([a,b,c['Status'],c.get('Net',''),note,series])
         # Connectivity paths, not necessarily equipotential nets: preserve series warnings separately.
         union(a,b)

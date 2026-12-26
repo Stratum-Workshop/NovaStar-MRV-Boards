@@ -1,20 +1,20 @@
-# Тесты MRV308
+# MRV308 tests
 
-| Каталог | Содержание и статус |
+| Directory | Contents and status |
 |---|---|
-| [MRV308_Rebuild](MRV308_Rebuild/README.md) | RTL, прошивки MCU/RV32, Web UI и модели; CPU/EBR проверены на плате, полная сеть ещё открыта |
-| [DHCP/UDP](Investigation_2026-12-02/dhcp_fpga_2026-12-03/DHCP_ETHERNET_REPORT_RU.md) | Отдельный аппаратно проверенный пример 03.12 |
-| [Телеметрия](Investigation_2026-12-02/telemetry_2026-12-03/README.md) | ADC/PHY-измерения и контролируемый UDP-трафик |
-| [Pin_Control_Test](Pin_Control_Test/README.md) | Наблюдатель проверен; тест выходов FPGA ещё не выполнен |
-| [Reports](Reports/) | Ранние отчёты и история исследования |
+| [MRV308_Rebuild](MRV308_Rebuild/README.md) | RTL, MCU/RV32 firmware, Web UI and models; CPU/EBR verified on hardware, full networking still open |
+| [DHCP/UDP](Investigation_2026-12-02/dhcp_fpga_2026-12-03/DHCP_ETHERNET_REPORT.md) | Separate hardware-verified example from 2026-12-03 |
+| [Telemetry](Investigation_2026-12-02/telemetry_2026-12-03/README.md) | ADC/PHY measurements and controlled UDP traffic |
+| [Pin_Control_Test](Pin_Control_Test/README.md) | Observer verified; FPGA output test not completed |
+| [Reports](Reports/) | Early reports and investigation history |
 
-Сводный статус: [AUDIT_STATUS](../AUDIT_STATUS.md). Слова «PASS» в моделях
-не означают автоматического прохождения аппаратной приёмки всей системы.
-Результаты повторения после переноса: [REPOSITORY_VALIDATION.md](REPOSITORY_VALIDATION.md).
+Board-wide status: [AUDIT_STATUS](../AUDIT_STATUS.md). A model's PASS result does
+not automatically qualify the complete system on hardware.
+Post-move results: [REPOSITORY_VALIDATION.md](REPOSITORY_VALIDATION.md).
 
-## Офлайн-проверки из корня репозитория
+## Offline checks from the repository root
 
-Python 3.12; Python-тестам ниже не нужен `pyserial` или подключённая плата:
+Use Python 3.12. These Python checks do not need `pyserial` or a connected board:
 
 ```powershell
 $rebuild = Resolve-Path MRV_Version/MRV308/Tests/MRV308_Rebuild
@@ -26,13 +26,12 @@ python -B "$rebuild/evidence/fpga_research_2026-12-14/verify_cpu_fix.py" `
   --out "$env:TEMP/mrv308_cpu_verification.json"
 ```
 
-Проверка CPU использует сохранённые неизменяемые сборки в `fixtures` и сырые
-аппаратные JSONL-трассы. Она сопоставляет хеши, JTAG-план, прочитанные данные,
-память прошивки и результаты функциональных проверок; новое обращение к плате
-не выполняется. Прежние абсолютные пути в оригинальных build records сохранены
-как происхождение, валидатор находит данные внутри репозитория.
+CPU verification uses immutable build snapshots in `fixtures` and raw hardware
+JSONL traces. It compares hashes, the JTAG plan, readback data, firmware memory and
+functional results without contacting hardware. Original absolute paths in build
+records retain provenance; the verifier resolves inputs within this repository.
 
-Для C и RTL нужны [компиляторы и Icarus](../../../Apps/Readme.md):
+C and RTL tests need [compilers and Icarus](../../../Apps/Readme.md):
 
 ```powershell
 pwsh -File "$rebuild/fw/test/run_tests.ps1" -Cc gcc
@@ -44,15 +43,14 @@ pwsh -File "$rebuild/tb/run_rv32_core.ps1" -IcarusBin C:/iverilog/bin
 pwsh -File "$rebuild/tb/run_mrv_soc.ps1" -IcarusBin C:/iverilog/bin
 ```
 
-Последний тест собирает RISC-V-прошивку; настройте `MRV308_RISCV_BIN` или установите
-toolchain по ожидаемому пути. Набор C-тестов `fpga_fw` сам создаёт заголовок busy503
-из текстового источника; предварительная FPGA-сборка для него не требуется.
-Выходные файлы и журналы новых запусков игнорируются Git.
-Если политика Windows требует подписи, добавьте к запуску локального проверенного
-скрипта `pwsh -NoProfile -ExecutionPolicy Bypass -File ...`; это действует только
-на дочерний процесс и не меняет постоянную политику системы.
+The last test builds RISC-V firmware; set `MRV308_RISCV_BIN` or install the toolchain
+at the expected location. The `fpga_fw` C runner generates its busy503 header from
+the text source, without a prior FPGA build. New test outputs and logs are ignored.
+If Windows requires signed scripts, use
+`pwsh -NoProfile -ExecutionPolicy Bypass -File ...` for the reviewed local script.
+This applies only to the child process and leaves system policy unchanged.
 
-Для полной FPGA-сборки служит `MRV308_Rebuild/build/run_build.ps1`.
-Используются HqFPGA, совместимый RTL из соседнего DHCP-проекта и backend `byte9`.
-Сохранённый каталог `fixtures/20261215_105350_cpu_hostname_fixed_1215`
-подтверждает модель, а не завершённую маршрутизацию той промежуточной сборки.
+Full FPGA builds use `MRV308_Rebuild/build/run_build.ps1`, HqFPGA, the compatible
+RTL from the adjacent DHCP project, and the `byte9` backend. The saved
+`fixtures/20261215_105350_cpu_hostname_fixed_1215` directory qualifies a completed
+model check, not successful routing of that interrupted intermediate build.

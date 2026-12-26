@@ -1,7 +1,7 @@
 # pico_jtag — Pico FPGA JTAG for MRV308 (bridge-6.2)
 
 2026-12-14: GP14 supply relay added (HIGH = ON). JTAG timing and pin assignment are
-unchanged. See [the stability report](../docs/09_JTAG_Stability_RU_2026-12-14.md).
+unchanged. See [the stability report](../../Tests/MRV308_Rebuild/docs/09_JTAG_Stability_EN_2026-12-14.md).
 Always halt the factory GD32 before qualifying or using the configuration link.
 
 Audit 07 (2026-12-05) findings 2 and 4: the vendor row SVF does not load EBR, and the

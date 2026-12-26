@@ -1,4 +1,4 @@
-﻿FPGA_ball,Package_function,Bank,Configuration_function,Other_endpoint,Status,Measured_note
+FPGA_ball,Package_function,Bank,Configuration_function,Other_endpoint,Status,Measured_note
 B1,IO,B1,,U6.26,confirmed,
 C2,IO,B1,,U6.25,confirmed,
 D1,IO,B1,,U6.22,confirmed,
@@ -42,7 +42,7 @@ A5,IO,B8,,U25.15,confirmed,
 B5,IO,B8,,U25.16,confirmed,
 A6,IO,B8,,U25.17,confirmed,
 B6,IO,B8,,U25.18,confirmed,
-A2,IO,B8,,J9.2,confirmed,через R24(100)
-A2,IO,B8,,J9.5,confirmed,через R20(33)
-A2,IO,B8,,D1.K,confirmed,через R19(360) - R23
-A2,IO,B8,,S1.3,confirmed,на подтяжку R33  и на R24
+A2,IO,B8,,J9.2,confirmed,through R24(100)
+A2,IO,B8,,J9.5,confirmed,through R20(33)
+A2,IO,B8,,D1.K,confirmed,through R19(360) - R23
+A2,IO,B8,,S1.3,confirmed,to pull-up R33 and R24

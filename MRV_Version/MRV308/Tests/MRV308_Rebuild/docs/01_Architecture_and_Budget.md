@@ -8,10 +8,10 @@ Status: **design, not measured.** Written 2026-12-03 on a machine without HqFPGA
 |---|---|
 | FPGA U1 SL2-12E-8F256C: 12032 LE, 48 EBR of 9 Kbit (8192 data bits) each, 2 PLL | Requirements ARC-01; Sealion 2000 data sheet §memory |
 | Existing diagnostic build: 7968 LE, 9 EBR, 1 PLL; without frame capture 7478 LE, 7 EBR | OPT-02, `dhcp_fpga_2026-12-03/build*.log` |
-| Existing core clock: 62.5 MHz, 8-bit AXI-Stream (verilog-ethernet `udp_complete`). MAC/GMII at 125 MHz. Setup WNS 755 ps, hold WNS 80 ps (internal STA only) | `DHCP_ETHERNET_REPORT_RU.md`, `rtl/mrv308_ip.v` |
+| Existing core clock: 62.5 MHz, 8-bit AXI-Stream (verilog-ethernet `udp_complete`). MAC/GMII at 125 MHz. Setup WNS 755 ps, hold WNS 80 ps (internal STA only) | `DHCP_ETHERNET_REPORT.md`, `rtl/mrv308_ip.v` |
 | E1 receives 25 MHz CLKOUT from U6; PLL makes 125 MHz | same |
 | GD32F330G8U6: Cortex-M4, 64 KiB Flash, 8 KiB SRAM | GD32F330 data sheet |
-| GD32 ↔ FPGA: SPI0 PA5 SCK→M6, PA7 MOSI→L6, PA6 MISO←N5, **PA4 → P8 = FPGA chip select** (factory firmware uses it) | `SWD_PICO_REPORT_RU.md`, `REPORT_RU.md` |
+| GD32 ↔ FPGA: SPI0 PA5 SCK→M6, PA7 MOSI→L6, PA6 MISO←N5, **PA4 → P8 = FPGA chip select** (factory firmware uses it) | `SWD_PICO_REPORT.md`, `REPORT.md` |
 | Same SPI0 bus also drives external Flash GD25Q32 (4 MiB), CS = PA15 | same |
 | GD32 configures the FPGA in Passive Serial: PB4 = DCLK (also PHY MDC, FPGA H1), PF0 = DATA0 (H2), PF1 = nCONFIG (H5) | same |
 | GD32 owns PHY management: PB7 = MDIO (both PHYs), PB5 = PHYRSTB (both PHYs). FPGA has no MDIO pin | same |

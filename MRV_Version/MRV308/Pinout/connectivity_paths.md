@@ -62,7 +62,7 @@ Source measurements retained. Paths can include resistors; these groups are not 
 
 # Pin notes
 
-- U1.A2 [confirmed]:  на R23(33) - остальная цепь
+- U1.A2 [confirmed]:  to R23(33) - remaining circuit
 - U6.29 [confirmed]: VCC DVDD33
 - U6.28 [confirmed]: VCC DVDD_RG
 - U6.21 [hypothesis]:  DVDD10
@@ -71,12 +71,14 @@ Source measurements retained. Paths can include resistors; these groups are not 
 - U1.F4 [draft]:  R95(2k) - VCC
 - U1.H2 [draft]:  R99(1.5k) - VCC 
 - U5.21 [draft]:  J11 - pin S
-- U5.17 [draft]:  ADC (с делителем 2)
+- U5.17 [draft]:  ADC (divide-by-2 divider)
 - U5.11 [draft]:  R27(2.1) - VCC
-- U5.16 [draft]:  на J12 pin A
+- U5.16 [draft]:  to J12 pin A
 - U5.5 [confirmed]:  VCC
-- U5.15 [draft]:  С8 - GND
+- U5.15 [draft]:  C8 - GND
+
 RT1(4.7k(?)) - GND
+
 R56(4.7k(?)) - VCC
 - U5.3 [draft]:  R96(2.1k(?)) - VCC
 - U1.J3 [confirmed]:  GND
@@ -106,7 +108,7 @@ R56(4.7k(?)) - VCC
 - U35.7 [draft]:  5V
 - U35.6 [draft]:  5V
 - U35.5 [draft]:  5V
-- U35.2 [draft]:  59Ом на GND
-- U35.4 [draft]:  49Ом на GND
-- U37.6 [draft]:  нет, это 5-ти пиновый корпус
-- U36.6 [draft]:  нет, это 5-ти пиновый корпус
+- U35.2 [draft]:  59 ohms to GND
+- U35.4 [draft]:  49 ohms to GND
+- U37.6 [draft]:  No: this is a five-pin package
+- U36.6 [draft]:  No: this is a five-pin package

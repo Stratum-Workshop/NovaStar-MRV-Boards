@@ -1,41 +1,42 @@
 # NovaStar MRV Boards
 
-Разбор плат **NovaStar MRV** и их использование в качестве отладочных плат FPGA.
-Имя Git-репозитория: **`NovaStar-MRV-Boards`**. Каждая модель имеет отдельный раздел
-в `MRV_Version`; общие приложения находятся в `Apps`.
+Reverse engineering of **NovaStar MRV** receiver cards for use as FPGA development boards.
+Git repository: **`NovaStar-MRV-Boards`**. Each board model has its own directory under
+`MRV_Version`; shared applications live in `Apps`.
 
 ```text
 MRV_Version/
   MRV308/
-    Board Image/       фотографии платы
-    Pinout/            распиновка и подтверждённые соединения
-    Programming/       загрузка конфигурации, восстановление, локальные резервные копии
-    Tests/             исходники FPGA/MCU, тесты и результаты проверок
-    Pico_Programmer/   сервисный мост Pico, SWD/JTAG и диагностические программы
-    Datasheets/        справочные документы компонентов
+    Board Image/       board and wiring photographs
+    Pinout/            pin assignments and confirmed connections
+    Programming/       configuration loading, recovery and local backups
+    Tests/             FPGA/MCU sources, tests and verification results
+    Pico_Programmer/   Pico service bridge, SWD/JTAG and diagnostic tools
+    Datasheets/        component reference documents
     Readme.md
 Apps/
-  HQFPGA/              описание версии и локальная установка HqFPGA
+  HQFPGA/              HqFPGA version notes and local installation
 Readme.md
 AUDIT_STATUS.md
 ```
 
-| Плата | Состояние |
+| Board | Status |
 |---|---|
-| [MRV308](MRV_Version/MRV308/Readme.md) | Проверены Pico/JTAG/SWD, отдельный DHCP/UDP-пример и автозапуск RV32 CPU с EBR. Полная сетевая приёмка Rebuild продолжается. |
+| [MRV308](MRV_Version/MRV308/Readme.md) | Pico/JTAG/SWD, a standalone DHCP/UDP example and RV32 CPU autoboot with EBR have been verified. Full Rebuild network acceptance remains open. |
 
-Начните с README нужной платы и её раздела `Programming`. Временная загрузка FPGA
-в SRAM и постоянная запись Flash — разные операции; подтверждённые результаты
-и ограничения перечислены в [статусе MRV308](MRV_Version/MRV308/AUDIT_STATUS.md).
+Start with the board README and its `Programming` section. Volatile FPGA SRAM
+loading and persistent Flash programming are separate operations. Verified results
+and limitations are listed in the [MRV308 status](MRV_Version/MRV308/AUDIT_STATUS.md).
 
-Для новой модели создайте `MRV_Version/<модель>` с той же структурой и собственными
-распиновкой, ограничениями, инструкциями восстановления и результатами тестов.
-Параметры MRV308 нельзя автоматически переносить на другую модель или ревизию.
+For another model, create `MRV_Version/<model>` with the same structure and its own
+pinout, constraints, recovery instructions and test results. MRV308 parameters do
+not automatically apply to another board model or revision.
 
-Исходники, ограничения FPGA, тестовые данные, выбранные журналы, фотографии
-и datasheets входят в Git. Установки приложений, SDK, компиляторы, резервные дампы,
-архивы и промежуточные сборки остаются локально и исключены через `.gitignore`.
-Сведения об инструментах: [Apps](Apps/Readme.md).
+Git contains sources, FPGA constraints, test fixtures, selected logs, photographs
+and datasheets. Application installations, SDKs, compilers, backup dumps, archives
+and intermediate builds remain local and are excluded by `.gitignore`.
+Tool versions and setup: [Apps](Apps/Readme.md).
 
-Лицензия проекта: [EUPL v. 1.2](LICENSE). Уведомления об авторстве и лицензии
-стороннего RTL сохранены рядом с исходниками.
+Project license: [EUPL v. 1.2](LICENSE). Third-party RTL retains its original
+copyright and license notices beside the sources. Original capture logs,
+checksum manifests and vendor documents are preserved in their source language.

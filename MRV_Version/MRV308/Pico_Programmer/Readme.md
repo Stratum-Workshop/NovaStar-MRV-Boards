@@ -1,19 +1,19 @@
-# Программатор и диагностика через Pico
+# Pico programmer and diagnostic tools
 
-| Каталог | Назначение |
+| Directory | Purpose |
 |---|---|
-| [pico_bridge6](pico_bridge6/) | Сервисный мост **rebuild-6.2**: SWD, SPI, MDIO, JTAG и GP14-реле |
-| [pico_jtag](pico_jtag/) | Исходный bridge-4 baseline, JTAG/relay-добавки, генератор и модель TAP |
-| [diagnostics/pico](diagnostics/pico/) | RAM-наблюдатель GPIO, SPI Flash reader, SWD probe |
-| [diagnostics/swd_pico](diagnostics/swd_pico/README.md) | Проверки SWD и чтение MCU |
-| [pico_writer](pico_writer/) | Экспериментальный writer; постоянная установка им ещё не принята |
+| [pico_bridge6](pico_bridge6/) | **rebuild-6.2** service bridge: SWD, SPI, MDIO, JTAG and GP14 relay |
+| [pico_jtag](pico_jtag/) | Original bridge-4 baseline, JTAG/relay additions, source generator and TAP model |
+| [diagnostics/pico](diagnostics/pico/) | RAM GPIO observer, SPI Flash reader and SWD probe |
+| [diagnostics/swd_pico](diagnostics/swd_pico/README.md) | SWD checks and MCU readout |
+| [pico_writer](pico_writer/) | Experimental writer; persistent installation is not accepted yet |
 
-Хостовые клиенты, связанные с регистровой картой Rebuild, находятся в одном месте:
+Host clients tied to the Rebuild register map remain in one location:
 [Tests/MRV308_Rebuild/host](../Tests/MRV308_Rebuild/host/).
-Основные команды — `rebuild_bridge.py`, `jtag_host.py`, `jtag_stability.py`.
-Python-клиентам оборудования нужен `pyserial`.
+Main clients: `rebuild_bridge.py`, `jtag_host.py`, `jtag_stability.py`.
+Hardware Python clients require `pyserial`.
 
-Сборка RAM-варианта моста из корня репозитория, после настройки Pico SDK:
+Build the RAM service bridge from the repository root after setting up the Pico SDK:
 
 ```powershell
 cmake --fresh -S MRV_Version/MRV308/Pico_Programmer/pico_bridge6 `
@@ -22,15 +22,16 @@ cmake --fresh -S MRV_Version/MRV308/Pico_Programmer/pico_bridge6 `
 cmake --build MRV_Version/MRV308/Pico_Programmer/pico_bridge6/build
 ```
 
-`PICO_SDK_PATH`, `PICO_TOOLCHAIN_PATH`, Python и `picotool_DIR` должны соответствовать
-вашей установке. Версии проверенного окружения — в [Apps](../../../Apps/Readme.md).
-ELF/UF2 и кэши CMake сохранены локально и исключены из Git.
-После перемещения проекта используйте `--fresh`: старый CMakeCache содержит
-абсолютный путь к прежнему каталогу. Это пересоздаёт конфигурацию сборки.
+Set `PICO_SDK_PATH`, `PICO_TOOLCHAIN_PATH`, Python and `picotool_DIR` for your
+installation. Verified versions are listed in [Apps](../../../Apps/Readme.md).
+ELF/UF2 files and CMake caches remain local and are excluded from Git.
+After moving the project, use `--fresh`: an old CMakeCache contains the previous
+absolute source path. This recreates the build configuration.
 
-Для временного запуска применяется `picotool load -v -x <проверенный ELF>` в RAM.
-Команда меняет запущенную программу Pico: сначала проверьте тип образа и подключение.
-Flash-вариант включается отдельным `MRV_BRIDGE_FLASH=ON`; это уже постоянная запись.
-Факт установки rebuild-6.2 в Pico 14.12 не означает, что требуется повторная установка.
+Temporary execution uses `picotool load -v -x <verified ELF>` in RAM. This changes
+the program running on the Pico: first verify the image type and wiring.
+`MRV_BRIDGE_FLASH=ON` selects a separate Flash build for persistent installation.
+The existing rebuild-6.2 Flash installation from December 14 does not need to be
+repeated merely to use the bridge.
 
-Дальнейшие шаги: [Programming](../Programming/Readme.md).
+Next steps: [Programming](../Programming/Readme.md).

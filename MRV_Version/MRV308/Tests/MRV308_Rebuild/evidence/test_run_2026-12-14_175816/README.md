@@ -1,12 +1,17 @@
-# MRV308_Rebuild — повторное тестирование 14.12.2026
+# MRV308 Rebuild repeat testing, 2026-12-14
 
-20/20 наборов тестов и моделей прошли. Аппаратная приёмка нового образа не пройдена: vendor burst завершилась DONE=0 на поставленном release_w3 и на свежей сборке. Заводская конфигурация восстановлена, MCU освобождён, питание включено. Постоянная память не записывалась.
+Historical run: 20/20 test/model suites passed. Hardware acceptance failed because
+vendor burst ended at DONE=0 for both supplied release_w3 and the fresh image.
+Factory configuration was restored, MCU released and power left on. Persistent
+memory was not written. Later CPU/EBR acceptance is recorded separately in the
+[board status](../../../../AUDIT_STATUS.md).
 
-## Тесты исходников
+## Source tests
 
-Выполнена пересборка перед запуском: GCC 16.2.0, Arm GCC 15.2.1, RISC-V GCC 15.2.0, Icarus 13.0; Python 3.8.10. Точные версии — `tools.txt`.
+Everything was rebuilt before execution: host GCC 16.2.0, Arm GCC 15.2.1, RISC-V
+GCC 15.2.0, Icarus 13.0, Python 3.8.10. Exact versions: tools.txt.
 
-| Набор | Проверок | Результат |
+| Suite | Checks | Result |
 |---|---:|---|
 | test_sntp | 199 | PASS |
 | test_journal | 218 | PASS |
@@ -19,58 +24,74 @@
 | test_jobs | 124 | PASS |
 | test_main | 92 | PASS |
 | test_fw | 150 | PASS |
-| tb_spi_regs_slave | сценарии | PASS |
-| tb_icmp_engine | сценарии | PASS |
-| tb_dhcp_client | сценарии | PASS |
+| tb_spi_regs_slave | scenarios | PASS |
+| tb_icmp_engine | scenarios | PASS |
+| tb_dhcp_client | scenarios | PASS |
 | tb_tcp_engine | 1001 | PASS |
 | tb_fast_path | 362 | PASS |
 | tb_rv32_core | 24306 | PASS |
 | tb_mrv_soc | 39 | PASS |
-| test_jtag_extra | сценарии | PASS |
-| test_jtag_burst | сценарии | PASS |
+| test_jtag_extra | scenarios | PASS |
+| test_jtag_burst | scenarios | PASS |
 
-GD32: **2164 проверок**, без ошибок. Всего явно пронумеровано **28022 проверок**, дополнительно выполнены сценарии SPI/ICMP/DHCP и модели JTAG.
+GD32: **2164 checks**, zero failures. **28022 numbered checks** in total, plus
+SPI/ICMP/DHCP scenarios and JTAG models.
 
-## Сборки и упаковка
+## Builds and packaging
 
-- GD32: приложение 54848 Б из 60160 Б; резерв стека **1796 Б**, требование 1536 Б. `app.elf`, `app.map`, `app.bin`, `gd32_build.log`, `gd32_size.txt`. Тестовая сборка использует FW_BUILD=0 и не устанавливалась.
-- RISC-V: код 17864 Б, BSS 1412 Б; сформированы восемь EBR lane-файлов. `riscv_build.log`.
-- Web: HTML 44468 Б, gzip 15322 Б, образ 16384 Б из 40960 Б. Проверены CRC-32C, gzip и заполнение. `web_part.bin`, `make_web.log`.
-- Пакет MCU: 62464 Б; бинарный пакет и Intel HEX совпали, маркеры и checksum проверены. Упаковщик прошёл контроль по заводскому дампу. `mrv308_rebuild_mcu.bin`, `.hex`, `make_package.log`.
-- 577/577 файлов в SHA256SUMS совпали: `backup_verify.json`. Синтаксис 20 Python-файлов проверен.
+- GD32: application 54848/60160 bytes; stack reserve **1796 bytes**, requirement 1536. app.elf/app.map/app.bin, gd32_build.log, gd32_size.txt. Test FW_BUILD=0; not installed.
+- RISC-V: code 17864 bytes, BSS 1412; eight EBR lane files generated, riscv_build.log.
+- Web: HTML 44468 bytes, gzip 15322, image 16384/40960. CRC-32C, gzip and padding checked; web_part.bin/make_web.log.
+- MCU package: 62464 bytes; binary and Intel HEX matched, markers/checksum checked; packer passed factory-dump control. mrv308_rebuild_mcu.bin/.hex, make_package.log.
+- 577/577 SHA256SUMS files matched: backup_verify.json. Syntax of 20 Python files checked.
 
-## Свежая FPGA-сборка
+## Fresh FPGA build
 
-Путь: `build\out\20261214_145940_test_run_1214`. BUILD_ID **0x6B20045C**. Все шаги HqFPGA завершились; трассировка выполнена, **10573/12032 LE, 45/48 EBR**, 324 строки инициализации EBR. Источники и lane-файлы сверены с записью сборки.
+Original path build/out/20261214_145940_test_run_1214; the bitstream regression
+fixture is now under fixtures. BUILD_ID **0x6B20045C**. All HqFPGA steps completed,
+routing finished: **10573/12032 LE, 45/48 EBR**, 324 EBR initialization lines.
+Source/lane hashes matched the build record.
 
-| Домен | Setup WNS, пс | Hold WNS, пс |
+| Domain | Setup WNS, ps | Hold WNS, ps |
 |---|---:|---:|
 | ref25 | 38991 | 514 |
 | sys125 | 151 | 124 |
 | sys62 | 630 | 391 |
 | rx0 | 511 | -619 |
 
-TX skew 0 пс. `timing_accepted=false`, `timing_accepted_with_waivers=true`: остаётся RX hold −619 пс с W-RXHOLD-1. Обязательный B-RXH на плате не выполнен, release-слот не создавался. `fresh_build_record.json`, `fresh_route_report.txt`, `fpga_build_runner.log`.
+TX skew 0 ps. timing_accepted=false, timing_accepted_with_waivers=true: RX hold
+-619 ps requires W-RXHOLD-1. Mandatory B-RXH hardware test was not performed, and
+no release slot was created. Original files: fresh_build_record.json,
+fresh_route_report.txt, fpga_build_runner.log.
 
-## Подключённая плата
+## Connected board
 
-1. Начальная проверка: 512/512 IDCODE правильные, BYPASS без битовых ошибок, но STATUS 0x002352A0 с DONE=0. Все 512 сравнений с заводским STATUS не прошли; чтение конфигурации корректно остановлено. Причина начального состояния не установлена. `jtag_qualification.json`, `.jsonl`, `.log`.
-2. После штатного GP14 цикла питания: 512 пар ID/STATUS и 524288 бит Pause-DR BYPASS на 10/100/500/1000 кГц без ошибок. Полный дамп: 1125/1125 строк совпали с заводским эталоном; SHA-256 `d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12`. `jtag_after_power_cycle.json`, `.jsonl`, `.bin`, `.log`.
-3. Поставленный release_w3: перед попыткой выполнен новый цикл питания, MCU остановлен, 8 пар ID/STATUS совпали с заводскими. Vendor burst при 100 кГц: **1499/1499 команд**, 1478 строк, 2841864 бита, включая 324 строки EBR; **STATUS 0x068340a0, DONE=0**. `vendor_burst_result.json`, `volatile_transport.jsonl`, `volatile_summary.json`.
-4. Свежая сборка: отдельный цикл питания и тот же контроль, затем штатная vendor burst при 100 кГц: **1499/1499 команд**, 1478 строк, 2841864 бита, включая 324 строки EBR; **STATUS 0x068340a0, DONE=0**. `fresh_image/vendor_burst_result.json`, `fresh_image/volatile_transport.jsonl`, `fresh_image/volatile_summary.json`.
+1. Initial qualification: 512/512 correct IDCODEs, error-free BYPASS, but STATUS=0x002352A0/DONE=0. All 512 factory-status comparisons failed, so configuration readout correctly stopped. Initial-state cause unknown. jtag_qualification.json/.jsonl/.log.
+2. After GP14 power cycle: 512 ID/STATUS pairs and 524288 Pause-DR BYPASS bits at 10/100/500/1000 kHz without errors. All 1125 readback rows matched factory reference, SHA-256 `d3bff90603ac7bc36e7a27c1e99576ec9f2110b0a5883293664c1f73e9eadf12`. jtag_after_power_cycle artifacts.
+3. Supplied release_w3: new power cycle, MCU halt, eight factory ID/status pairs verified. Vendor burst at 100 kHz executed **1499/1499 commands, 1478 lines, 2841864 bits**, including 324 EBR lines; **STATUS=0x068340a0, DONE=0**. vendor_burst_result.json, volatile_transport.jsonl, volatile_summary.json.
+4. Fresh image: separate power cycle/same qualification, then vendor burst at 100 kHz. Same counts and **STATUS=0x068340a0, DONE=0**; fresh_image/vendor_burst_result.json and volatile trace/summary.
 
-Функциональная проверка EBR/CPU, DHCP, нового HTTP/SNTP/телеметрии и iperf3 на аппаратуре не выполнялась после отказа DONE. Успешная модель burst не является доказательством её работы на FPGA. Корневая причина отказа загрузки в рамках этого прогона не установлена.
+Hardware EBR/CPU, DHCP, new HTTP/SNTP/telemetry and iperf3 checks were not run after
+DONE failure. Passing burst simulation does not establish hardware behavior.
+This run did not determine the root cause of loading failure.
 
-## Конечное состояние
+## Final state
 
-После последней попытки питание выключено на 1 с, включено, выдержано 3 с. Под остановленным MCU восемь пар ID/STATUS снова дали 0x0C1307FD/0x00234180, DONE=1. Затем JTAG-выходы освобождены, debug catch снят, MCU освобождён. Итоговый запрос моста: `halted=false`, `nrst_low=false`, GP14 `on=true`. Pico остался на rebuild-6.2 Flash. Команд записи Flash GD32, внешней Flash, Flash Pico и option bytes не выдавалось. Программные сбросы AIRCR не использовались.
+After the final attempt: power off 1 s, on, wait 3 s. Under halted MCU, eight
+ID/status pairs again returned 0x0C1307FD/0x00234180, DONE=1. JTAG outputs, debug
+catch and MCU were released. Final bridge halted=false, nrst_low=false, GP14 on=true.
+Pico remained rebuild-6.2 Flash. No GD32/external/Pico Flash or option-byte write
+commands were issued; AIRCR software resets were not used.
 
-## Примечания запуска
+## Run notes
 
-- Windows PowerShell 5.1 теряет кавычки макроса BUSY_ROM в `run_tcp_engine.ps1`: компиляция падает. Тот же скрипт под PowerShell 7.7.0 прошёл без изменений RTL. Оба журнала сохранены: `rtl_tcp_runner.log`, `rtl_tcp_pwsh_runner.log`.
-- Скрипты запускались с разрешением выполнения только для дочернего процесса PowerShell; постоянная политика Windows не изменялась.
-- В тестовом C-коде GCC выдаёт предупреждения форматирования; в Icarus есть предупреждения timescale. Ошибок проверок нет. GD32 target build собрался без предупреждений.
-- В документации имя заводского MCU-дампа без `_read1` устарело; использован проверенный `GD32F330G8U6_internal_flash_08000000_64KiB_read1.bin`.
-- Рабочие исходники не редактировались. Созданы доказательства и локальные артефакты сборки/тестов; папка не является Git-репозиторием.
+- At this historical run, Windows PowerShell 5.1 lost BUSY_ROM macro quoting in run_tcp_engine.ps1, causing compilation failure. PowerShell 7.7.0 passed without RTL changes. Both logs were retained: rtl_tcp_runner.log/rtl_tcp_pwsh_runner.log. A later source fix addressed quoting.
+- Execution-policy changes applied only to child PowerShell processes, not permanent Windows policy.
+- Existing GCC test-code formatting and Icarus timescale warnings remained; no assertion failures. GD32 target build had no warnings.
+- Older documentation omitted _read1 from the factory MCU dump filename. The verified GD32F330G8U6_internal_flash_08000000_64KiB_read1.bin was used.
+- This run did not edit working sources; it created evidence/build outputs. The directory was not yet a Git repository at that date.
 
-Полная машинная сводка — `summary.json`. Воспроизводимые вспомогательные команды — `verify_offline.py`, `run_volatile.py`, `make_report.py`; полные команды/ответы платы сохранены в JSONL.
+Full machine summary: summary.json. Historical reproduction helpers:
+verify_offline.py, run_volatile.py, make_report.py; complete board commands/replies
+were saved in JSONL. Only selected evidence is tracked; intermediate build files
+remain in the local archive.

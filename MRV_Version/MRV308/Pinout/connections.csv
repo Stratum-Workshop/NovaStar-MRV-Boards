@@ -1,4 +1,4 @@
-﻿From,To,Status,Net,Note,Series_element_not_direct_net
+From,To,Status,Net,Note,Series_element_not_direct_net
 U6.26,U1.B1,confirmed,,,False
 U6.25,U1.C2,confirmed,,,False
 U6.22,U1.D1,confirmed,,,False
@@ -70,10 +70,10 @@ U1.A5,U25.15,confirmed,,,False
 U1.B5,U25.16,confirmed,,,False
 U1.A6,U25.17,confirmed,,,False
 U1.B6,U25.18,confirmed,,,False
-J9.2,U1.A2,confirmed,,через R24(100),True
-J9.5,U1.A2,confirmed,,через R20(33),True
-D1.K,U1.A2,confirmed,,через R19(360) - R23,True
-S1.3,U1.A2,confirmed,,на подтяжку R33  и на R24,False
+J9.2,U1.A2,confirmed,,through R24(100),True
+J9.5,U1.A2,confirmed,,through R20(33),True
+D1.K,U1.A2,confirmed,,through R19(360) - R23,True
+S1.3,U1.A2,confirmed,,to pull-up R33 and R24,False
 J6.10,U35.1,confirmed,,,False
 U35.3,U35.1,confirmed,,,False
 U36.1,U37.1,confirmed,,,False

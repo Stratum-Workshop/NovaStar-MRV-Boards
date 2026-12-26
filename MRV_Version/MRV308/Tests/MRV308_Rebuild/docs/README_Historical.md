@@ -1,21 +1,21 @@
 # MRV308_Rebuild — offline design package (2026-12-03)
 
-Latest follow-up (2026-12-15): [clean FPGA loading and corrected RX timing](docs/10_FPGA_Fixes_RU_2026-12-15.md).
-Previous offline fixes: [test-run analysis and verification](evidence/fixes_2026-12-14/README.md).
-Latest bench update: [JTAG stability, direct wiring and GP14 relay](docs/09_JTAG_Stability_RU_2026-12-14.md).
+Latest follow-up (2026-12-15): [clean FPGA loading and corrected RX timing](10_FPGA_Fixes_EN_2026-12-15.md).
+Previous offline fixes: test-run analysis and verification (local archive: `../evidence/fixes_2026-12-14/README.md`).
+Latest bench update: [JTAG stability, direct wiring and GP14 relay](09_JTAG_Stability_EN_2026-12-14.md).
 The original offline description below is historical; FPGA burst/EBR and network acceptance remain open.
 
-This package answers [Requirements.md](../Requirements.md) as far as it can be answered **without the board, HqFPGA or a simulator**. It was produced on a PC that has none of them: the E:\ drive with HqFPGA, Python/pyserial, Icarus Verilog, iperf3, the Pico, the USB-Blaster and a wired link to the board are all absent. Nothing here has been compiled, simulated, synthesized, programmed or measured, and **no requirement is claimed as accepted.** Nothing was written to the board.
+This package answers [Requirements.md](../../Requirements.md) as far as it can be answered **without the board, HqFPGA or a simulator**. It was produced on a PC that has none of them: the E:\ drive with HqFPGA, Python/pyserial, Icarus Verilog, iperf3, the Pico, the USB-Blaster and a wired link to the board are all absent. Nothing here has been compiled, simulated, synthesized, programmed or measured, and **no requirement is claimed as accepted.** Nothing was written to the board.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| [docs/01_Architecture_and_Budget.md](docs/01_Architecture_and_Budget.md) | DEL-02 design input: slow path + line-rate fast path, TCP engine (8 slots, stateless 503), LE/EBR estimates, OPT-03 ablation matrix, counter-width derivation |
-| [docs/02_Boot_Flash_Recovery_Plan.md](docs/02_Boot_Flash_Recovery_Plan.md) | DEL-01 plan: factory boot chain, partition map, manifest, boot sequence, install/rollback, journal storage, MAC policy |
-| [docs/03_Interfaces_Registers_API.md](docs/03_Interfaces_Registers_API.md) | SPI protocol, FPGA register map, FIFO ports, activity-ratio definitions, HTTP API, telemetry value convention, journal record |
-| [docs/04_Acceptance_Test_Plan.md](docs/04_Acceptance_Test_Plan.md) | Every test traced to a requirement ID, with pass criteria and required raw evidence |
-| [docs/05_Lab_Run_Checklist.md](docs/05_Lab_Run_Checklist.md) | The run sheet for the lab machine. Phases A–H with gates (backups re-hashed, simulations, builds, volatile test = R2, writer scratch test = R0, upper-Flash check, persistent install, acceptance tests), exact commands, expected output, evidence files, stop conditions, rollback table, open blockers |
+| [docs/01_Architecture_and_Budget.md](01_Architecture_and_Budget.md) | DEL-02 design input: slow path + line-rate fast path, TCP engine (8 slots, stateless 503), LE/EBR estimates, OPT-03 ablation matrix, counter-width derivation |
+| [docs/02_Boot_Flash_Recovery_Plan.md](02_Boot_Flash_Recovery_Plan.md) | DEL-01 plan: factory boot chain, partition map, manifest, boot sequence, install/rollback, journal storage, MAC policy |
+| [docs/03_Interfaces_Registers_API.md](03_Interfaces_Registers_API.md) | SPI protocol, FPGA register map, FIFO ports, activity-ratio definitions, HTTP API, telemetry value convention, journal record |
+| [docs/04_Acceptance_Test_Plan.md](04_Acceptance_Test_Plan.md) | Every test traced to a requirement ID, with pass criteria and required raw evidence |
+| [docs/05_Lab_Run_Checklist.md](05_Lab_Run_Checklist.md) | The run sheet for the lab machine. Phases A–H with gates (backups re-hashed, simulations, builds, volatile test = R2, writer scratch test = R0, upper-Flash check, persistent install, acceptance tests), exact commands, expected output, evidence files, stop conditions, rollback table, open blockers |
 | `rtl/dhcp_client.v` | Replaces `dhcp_endpoint.v`: option 12 `MRV308_Rebuild`, renew/rebind/expiry, backoff, INIT-REBOOT on link return, NAK, static fallback |
 | `rtl/icmp_engine.v` | Echo responder (checksum verified, RFC 1624 reply), board-initiated ping with µs RTT ring |
 | `rtl/tcp_engine.v`, `rtl/busy503.hex` | 8-slot TCP engine: handshakes both ways, sequence-addressed TX/RX rings (go-back-N retransmission without a retransmit buffer), RTO/idle timers, FIN states, stateless 503 / ACCESS_DENIED busy responder, fast-path handoff and resume |
@@ -107,7 +107,7 @@ Legend: **Spec** = specified in docs only · **Draft** = source written, unsimul
 
 ## Next steps, in order, on the lab machine
 
-The detailed run sheet with gates, commands and stop conditions is [docs/05_Lab_Run_Checklist.md](docs/05_Lab_Run_Checklist.md). The list below is the summary.
+The detailed run sheet with gates, commands and stop conditions is [docs/05_Lab_Run_Checklist.md](05_Lab_Run_Checklist.md). The list below is the summary.
 
 **Done on 2026-12-04, without the board** (fixes from `06_Audit_EN_2026-12-04.md`):
 * All five RTL benches pass (step 2, and the bench part of step 5).
